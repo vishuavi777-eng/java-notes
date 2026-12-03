@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" role="img" aria-labelledby="title description">
+  <title id="title">Spring Boot startup</title>
+  <desc id="description">SpringApplication.run prepares the environment and context. Scanning, configuration, and auto-configuration contribute bean definitions. The context creates beans and injects dependencies during refresh. Boot calls startup runners and signals readiness.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="368" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g stroke-width="1.5">
+    <rect x="62" y="22" width="556" height="62" rx="12" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="62" y="110" width="556" height="62" rx="12" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="62" y="198" width="556" height="62" rx="12" fill="#fff9e5" stroke="#977435"/>
+    <rect x="62" y="286" width="556" height="62" rx="12" fill="#f0fdf4" stroke="#4f8264"/>
+  </g>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 340 88 V 105"/>
+    <path d="M 340 176 V 193"/>
+    <path d="M 340 264 V 281"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif">
+    <g font-size="18" font-weight="700" fill="#172c44">
+      <text x="340" y="48">Start the app</text>
+      <text x="340" y="136">Register bean definitions</text>
+      <text x="340" y="224">Create and connect beans</text>
+      <text x="340" y="312">Finish startup</text>
+    </g>
+    <g font-size="15" fill="#365370">
+      <text x="340" y="70">SpringApplication.run prepares the environment and context</text>
+      <text x="340" y="158">Component scan · @Bean methods · Auto-configuration</text>
+      <text x="340" y="246">Context refresh creates beans and injects dependencies</text>
+      <text x="340" y="334">Call startup runners, then signal readiness</text>
+    </g>
+  </g>
+</svg>

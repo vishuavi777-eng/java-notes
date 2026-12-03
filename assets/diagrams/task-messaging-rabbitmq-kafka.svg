@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="365" viewBox="0 0 680 365" role="img" aria-labelledby="title description">
+  <title id="title">One task event in RabbitMQ and Kafka</title>
+  <desc id="description">RabbitMQ routes the task event through an exchange to a queue shared by workers. A worker acknowledges delivery after processing. Kafka appends the event to a partition. Notifications and audit read the same log with separate group offsets.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="363" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <path d="M 26 172 H 654" stroke="#c9d4e4"/>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 193 83 H 252"/>
+    <path d="M 421 83 H 480"/>
+    <path d="M 193 258 H 252"/>
+    <path d="M 421 258 H 450 V 231 H 480"/>
+    <path d="M 421 258 H 450 V 295 H 480"/>
+  </g>
+  <g fill="#eaf1ff" stroke="#617fac">
+    <rect x="26" y="54" width="161" height="58" rx="10"/>
+    <rect x="258" y="54" width="157" height="58" rx="10"/>
+    <rect x="26" y="229" width="161" height="58" rx="10"/>
+    <rect x="258" y="229" width="157" height="58" rx="10"/>
+  </g>
+  <g fill="#f0fdf4" stroke="#4f8264">
+    <rect x="486" y="54" width="168" height="58" rx="10"/>
+    <rect x="486" y="206" width="168" height="50" rx="10"/>
+    <rect x="486" y="270" width="168" height="50" rx="10"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172c44">
+    <g font-size="19" font-weight="700">
+      <text x="26" y="34" text-anchor="start">RabbitMQ queues</text>
+      <text x="26" y="202" text-anchor="start">Kafka topic</text>
+    </g>
+    <g font-size="15" font-weight="700">
+      <text x="106" y="80">TaskAssigned</text>
+      <text x="336" y="80">Direct exchange</text>
+      <text x="570" y="80">Notification queue</text>
+      <text x="106" y="255">TaskAssigned</text>
+      <text x="336" y="255">Partition</text>
+      <text x="570" y="228">Notification group</text>
+      <text x="570" y="292">Audit group</text>
+    </g>
+    <g font-size="12">
+      <text x="106" y="99">Routing key: task.assigned</text>
+      <text x="336" y="99">Binding matches the key</text>
+      <text x="570" y="99">One worker per delivery</text>
+      <text x="106" y="274">Record key: task-42</text>
+      <text x="336" y="274">Ordered, retained log</text>
+      <text x="570" y="245">Its own committed offset</text>
+      <text x="570" y="309">Its own committed offset</text>
+    </g>
+    <g font-size="14" font-weight="600">
+      <text x="340" y="144">A worker acknowledges after processing, and the queue can remove its delivery.</text>
+      <text x="340" y="345">A commit moves one group's position. Retention controls when records go away.</text>
+    </g>
+  </g>
+</svg>

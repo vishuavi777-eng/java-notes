@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="285" viewBox="0 0 680 285" role="img" aria-labelledby="title description">
+  <title id="title">From commit to verified image and production</title>
+  <desc id="description">Jenkins checks out a commit, runs Maven verify, builds an image from the verified JAR, and smoke tests the running app. For release, publish that image and record its digest, verify it in staging, and promote the same digest to production.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="283" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 158 80 H 190"/>
+    <path d="M 324 80 H 356"/>
+    <path d="M 490 80 H 522"/>
+    <path d="M 591 115 V 139 H 116 V 192"/>
+    <path d="M 213 231 H 242"/>
+    <path d="M 438 231 H 467"/>
+  </g>
+  <g fill="#eaf1ff" stroke="#617fac">
+    <rect x="26" y="50" width="126" height="59" rx="10"/>
+    <rect x="196" y="50" width="122" height="59" rx="10"/>
+    <rect x="362" y="50" width="122" height="59" rx="10"/>
+    <rect x="528" y="50" width="126" height="59" rx="10"/>
+  </g>
+  <g fill="#f0fdf4" stroke="#4f8264">
+    <rect x="26" y="198" width="181" height="62" rx="10"/>
+    <rect x="248" y="198" width="184" height="62" rx="10"/>
+    <rect x="473" y="198" width="181" height="62" rx="10"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172c44">
+    <text x="26" y="33" text-anchor="start" font-size="18" font-weight="700">CI and smoke test</text>
+    <g font-size="15" font-weight="700">
+      <text x="89" y="77">Checkout</text>
+      <text x="257" y="77">Maven verify</text>
+      <text x="423" y="77">Build image</text>
+      <text x="591" y="77">Smoke test</text>
+      <text x="116" y="224">Registry</text>
+      <text x="340" y="224">Staging</text>
+      <text x="563" y="224">Production</text>
+    </g>
+    <g font-size="12">
+      <text x="89" y="96">Use the commit</text>
+      <text x="257" y="96">Test and package</text>
+      <text x="423" y="96">Copy the tested JAR</text>
+      <text x="591" y="96">Check a real request</text>
+      <text x="116" y="245">Record the image digest</text>
+      <text x="340" y="245">Verify the running release</text>
+      <text x="563" y="245">Promote the same digest</text>
+    </g>
+    <text x="355" y="169" font-size="14" font-weight="600">For a release, publish the verified image</text>
+  </g>
+</svg>

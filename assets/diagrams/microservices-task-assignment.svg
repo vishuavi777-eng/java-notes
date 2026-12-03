@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="313" viewBox="0 0 680 313" role="img" aria-labelledby="title description">
+  <title id="title">Task assignment across two microservices</title>
+  <desc id="description">The client creates a task. Task Service calls Employee Service to check the assignee. Active employees allow a save and 201. Missing or inactive employees give 422. An unavailable dependency gives 503.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="311" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g fill="#eaf1ff" stroke="#617fac">
+    <rect x="25" y="25" width="176" height="69" rx="11"/>
+    <rect x="252" y="25" width="176" height="69" rx="11"/>
+    <rect x="479" y="25" width="176" height="69" rx="11"/>
+  </g>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 207 59 H 246"/>
+    <path d="M 434 59 H 473"/>
+    <path d="M 567 101 V 120 H 340 V 144"/>
+    <path d="M 340 187 V 213 H 122 V 230"/>
+    <path d="M 340 187 V 230"/>
+    <path d="M 340 187 V 213 H 558 V 230"/>
+  </g>
+  <rect x="203" y="150" width="274" height="31" rx="9" fill="#fff9e5" stroke="#977435"/>
+  <rect x="25" y="237" width="194" height="52" rx="10" fill="#f0fdf4" stroke="#4f8264"/>
+  <rect x="243" y="237" width="194" height="52" rx="10" fill="#fff2f0" stroke="#a9615b"/>
+  <rect x="461" y="237" width="194" height="52" rx="10" fill="#fff2f0" stroke="#a9615b"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172c44">
+    <g font-size="17" font-weight="700">
+      <text x="113" y="53">Client</text>
+      <text x="340" y="53">Task Service</text>
+      <text x="567" y="53">Employee Service</text>
+    </g>
+    <g font-size="15">
+      <text x="113" y="76">POST /tasks</text>
+      <text x="340" y="76">Feign status check</text>
+      <text x="567" y="76">Owns employee status</text>
+      <text x="340" y="171" font-weight="700">Task Service handles the result</text>
+      <text x="122" y="258" font-weight="700">Active assignee</text>
+      <text x="340" y="258" font-weight="700">Missing or inactive</text>
+      <text x="558" y="258" font-weight="700">Service unavailable</text>
+      <text x="122" y="279">201 · Task saved</text>
+      <text x="340" y="279">422 · No task saved</text>
+      <text x="558" y="279">503 · No task saved</text>
+    </g>
+  </g>
+</svg>

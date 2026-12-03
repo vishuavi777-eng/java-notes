@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="391" viewBox="0 0 680 391" role="img" aria-labelledby="title description">
+  <title id="title">Spring Security login and bearer request flow</title>
+  <desc id="description">Login checks the stored password hash and returns an access JWT. On a protected request, Spring verifies the token and checks permissions. Missing or invalid tokens get 401, callers without permission get 403, and allowed requests reach the controller.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="389" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <path d="M 29 153 H 651" stroke="#c9d4e4"/>
+  <g stroke-width="1.5">
+    <rect x="29" y="61" width="174" height="67" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="253" y="61" width="174" height="67" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="477" y="61" width="174" height="67" rx="11" fill="#f0fdf4" stroke="#4f8264"/>
+    <rect x="29" y="213" width="174" height="67" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="253" y="213" width="174" height="67" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+    <rect x="477" y="213" width="174" height="67" rx="11" fill="#fff9e5" stroke="#977435"/>
+    <rect x="29" y="311" width="174" height="51" rx="10" fill="#fff2f0" stroke="#a9615b"/>
+    <rect x="253" y="311" width="174" height="51" rx="10" fill="#fff2f0" stroke="#a9615b"/>
+    <rect x="477" y="311" width="174" height="51" rx="10" fill="#f0fdf4" stroke="#4f8264"/>
+  </g>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 209 94 H 246"/>
+    <path d="M 433 94 H 470"/>
+    <path d="M 209 246 H 246"/>
+    <path d="M 433 246 H 470"/>
+    <path d="M 311 286 V 295 H 116 V 305"/>
+    <path d="M 532 286 V 295 H 340 V 305"/>
+    <path d="M 596 286 V 305"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#172c44">
+    <g font-size="19" font-weight="700">
+      <text x="29" y="42">Login</text>
+      <text x="29" y="194">Protected API request</text>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="16" font-weight="700">
+        <text x="116" y="89">Send credentials</text>
+        <text x="340" y="89">Check password</text>
+        <text x="564" y="89">Issue access JWT</text>
+        <text x="116" y="241">Send Bearer token</text>
+        <text x="340" y="241">Validate the JWT</text>
+        <text x="564" y="241">Check permissions</text>
+        <text x="116" y="333">401 Unauthorized</text>
+        <text x="340" y="333">403 Forbidden</text>
+        <text x="564" y="333">Controller runs</text>
+      </g>
+      <g font-size="14" fill="#365370">
+        <text x="116" y="111">Username and password</text>
+        <text x="340" y="111">Match the stored hash</text>
+        <text x="564" y="111">Sign a short-lived token</text>
+        <text x="116" y="263">Authorization header</text>
+        <text x="340" y="263">Signature and claims</text>
+        <text x="564" y="263">Apply the endpoint rule</text>
+        <text x="116" y="352">Missing or invalid token</text>
+        <text x="340" y="352">Permission is missing</text>
+        <text x="564" y="352">Permission is granted</text>
+      </g>
+    </g>
+  </g>
+</svg>

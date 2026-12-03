@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="254" viewBox="0 0 680 254" role="img" aria-labelledby="title description">
+  <title id="title">Filtering a LEFT JOIN in ON or WHERE</title>
+  <desc id="description">For departments left joined to employees, putting the employee active test in ON keeps Support with a count of zero. Putting it in WHERE removes Support.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="252" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <rect x="140" y="19" width="400" height="52" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+  <rect x="28" y="112" width="299" height="115" rx="11" fill="#f0fdf4" stroke="#4f8264"/>
+  <rect x="353" y="112" width="299" height="115" rx="11" fill="#fff2f0" stroke="#a9615b"/>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 340 76 V 90 H 178 V 105"/>
+    <path d="M 340 76 V 90 H 502 V 105"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172c44">
+    <g font-size="17" font-weight="700">
+      <text x="340" y="51">Departments LEFT JOIN Employees</text>
+      <text x="178" y="141">Active filter in ON</text>
+      <text x="502" y="141">Active filter in WHERE</text>
+    </g>
+    <g font-size="15" fill="#365370">
+      <text x="178" y="168">Engineering 4 · Operations 3</text>
+      <text x="502" y="168">Engineering 4 · Operations 3</text>
+      <text x="178" y="198">Support stays with 0</text>
+      <text x="502" y="198">Support is removed by the filter</text>
+    </g>
+  </g>
+</svg>
