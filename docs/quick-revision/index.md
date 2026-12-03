@@ -15,6 +15,8 @@ Use this section before interviews for fast revision. These pages do not replace
 - [Backend System Design](backend-system-design.md)
 - [Design Patterns and SOLID](design-patterns-solid.md)
 
+For topic-by-topic compact notes and practice questions based on the extracted chats, open [Technical Interview Prep](../technical-interview-prep/index.md).
+
 ## How to Use
 
 - Read one revision page at a time.

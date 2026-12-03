@@ -152,6 +152,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     source: "java/multithreading/race-condition-sleep-wait/"
   },
   {
+    id: "java-thread-pool-admission-001",
+    skill: "Java",
+    topic: "Multithreading",
+    level: "Mid",
+    question: "A busy thread pool has one core worker, at most two workers, and one queue slot. What happens to the first four tasks?",
+    answer: [
+      "The first starts the core worker. If it stays busy, the second queues. With the queue full, the third task can start the second worker.",
+      "If both workers remain busy and the queue is still full, the fourth task goes to the rejection policy."
+    ],
+    keyPoints: ["Core workers first, then the queue, then extra workers.", "Rejection behavior comes from the configured policy."],
+    followUps: ["What changes with an unbounded queue?", "What does CallerRunsPolicy do?"],
+    source: "technical-interview-prep/java-multithreading/tutorial/"
+  },
+  {
+    id: "java-thread-future-timeout-001",
+    skill: "Java",
+    topic: "Multithreading",
+    level: "Senior",
+    question: "A timed Future.get throws TimeoutException. Has the underlying task stopped?",
+    answer: [
+      "The timeout ends the wait for a result. The underlying task can keep running.",
+      "A regular Future can request cancellation with interruption. The task needs to cooperate. For I/O I would also configure a timeout on the operation itself."
+    ],
+    keyPoints: ["A wait timeout and task cancellation are separate.", "The worker must cooperate with interruption."],
+    followUps: ["How does CompletableFuture cancellation differ?", "When would you restore the interrupt flag?"],
+    source: "technical-interview-prep/java-multithreading/deep/"
+  },
+  {
     id: "java-thread-volatile-001",
     skill: "Java",
     topic: "Multithreading",
@@ -204,6 +232,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     source: "spring/core/dependency-injection/"
   },
   {
+    id: "spring-core-conditions-001",
+    skill: "Spring Boot",
+    topic: "Core",
+    level: "Mid",
+    question: "You expected Spring Boot to create a default bean, but it did not. How would you check why?",
+    answer: [
+      "I'd start the app with --debug and read the conditions report for that auto-configuration.",
+      "I'd check whether the required library is present, whether the property values match, and whether the application already supplies a bean of that type."
+    ],
+    keyPoints: ["Read the conditions report.", "Check dependencies, properties, and existing beans."],
+    followUps: ["What can happen if you define your own DataSource bean?"],
+    source: "technical-interview-prep/spring-boot-foundations/deep/"
+  },
+  {
+    id: "spring-core-missing-component-001",
+    skill: "Spring Boot",
+    topic: "Core",
+    level: "Mid",
+    question: "You added @Service, but Spring says the bean is missing. What would you check first?",
+    answer: [
+      "I'd check the service's package. By default, component scanning starts in the package of the application class and includes its subpackages.",
+      "If the service is outside those packages, I'd move the application class to the root package or register the service through an explicit scan or import."
+    ],
+    keyPoints: ["Check the scan root.", "Check how the service is registered."],
+    followUps: ["How would you check whether a profile prevented the bean from being registered?"],
+    source: "technical-interview-prep/spring-boot-foundations/compact/"
+  },
+  {
     id: "spring-rest-controller-001",
     skill: "Spring Boot",
     topic: "REST API",
@@ -228,6 +284,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     keyPoints: ["Controller should stay thin.", "Service owns business rules.", "Repository talks to database."],
     followUps: ["Why not put business logic in controller?", "DTO vs entity?"],
     source: "spring/rest-api/layered-architecture/"
+  },
+  {
+    id: "spring-rest-conversion-validation-001",
+    skill: "Spring Boot",
+    topic: "REST API",
+    level: "Mid",
+    question: "An Employee API returns 400 for broken JSON and for a blank name. Where does each request fail?",
+    answer: [
+      "Broken JSON fails in the message converter before Spring can create the request DTO.",
+      "A blank name can be read into the DTO. Bean Validation then rejects it before the controller method runs."
+    ],
+    keyPoints: ["Conversion runs before DTO validation.", "Both requests can return 400.", "Field errors help clients fix validation failures."],
+    followUps: ["When could the API return 415 instead?", "Where would you check for a duplicate email?"],
+    source: "technical-interview-prep/spring-mvc-rest/deep/"
+  },
+  {
+    id: "spring-rest-update-idempotency-001",
+    skill: "Spring Boot",
+    topic: "REST API",
+    level: "Mid",
+    question: "What does idempotent mean, and can a second DELETE return 404?",
+    answer: [
+      "An idempotent request has the same intended effect when repeated. After one DELETE or the same DELETE sent twice, the employee is gone.",
+      "The status can change. The first call can return 204 and the second can return 404."
+    ],
+    keyPoints: ["Focus on the intended effect.", "The response status can differ."],
+    followUps: ["What does PUT replace?", "How can the operation in a PATCH affect whether it is idempotent?"],
+    source: "technical-interview-prep/spring-mvc-rest/compact/"
   },
   {
     id: "spring-validation-001",
@@ -282,6 +366,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     source: "spring/data-jpa/transactional/"
   },
   {
+    id: "spring-jpa-flush-rollback-001",
+    skill: "Spring Boot",
+    topic: "JPA",
+    level: "Mid",
+    question: "Hibernate already logged an UPDATE. A runtime exception then leaves the transactional service method. What happens to that update?",
+    answer: [
+      "Flush can send the UPDATE while the transaction is still open. With the default rollback rule for a runtime exception, Spring rolls back that transaction.",
+      "A later transaction can read the old value. Check it with a fresh read after rollback."
+    ],
+    keyPoints: ["Flush sends SQL.", "Commit makes the change permanent.", "Rollback can discard a flushed update."],
+    followUps: ["What happens if the method returns normally after flushing?", "Where would you catch the exception to let Spring see it first?"],
+    source: "technical-interview-prep/spring-data-jpa/tutorial/"
+  },
+  {
+    id: "spring-jpa-managed-detached-001",
+    skill: "Spring Boot",
+    topic: "JPA",
+    level: "Mid",
+    question: "You load an employee, detach it, and change its name. Will Hibernate write the change automatically?",
+    answer: [
+      "Dirty checking tracks managed entities. After detaching the employee, a setter changes only the Java object in memory.",
+      "To write the change, I'd load the employee inside a write transaction and update that managed instance, or merge the detached state and use the returned managed object."
+    ],
+    keyPoints: ["Know whether the object is managed.", "Merge returns the managed instance."],
+    followUps: ["When can findById avoid a second SELECT for the same ID?", "Why can calling save twice be unnecessary for a managed update?"],
+    source: "technical-interview-prep/spring-data-jpa/compact/"
+  },
+  {
     id: "spring-jpa-nplusone-001",
     skill: "Spring Boot",
     topic: "JPA",
@@ -308,6 +420,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     source: "spring/security/jwt-flow/"
   },
   {
+    id: "spring-security-jwt-status-001",
+    skill: "Spring Boot",
+    topic: "Security",
+    level: "Mid",
+    question: "A user has a valid JWT but gets 403 on an admin route. What would you check?",
+    answer: [
+      "The API has verified the user's identity, so I'd check the authorization rule and the authorities Spring created from the token.",
+      "For hasRole(\"ADMIN\"), the usual authority is ROLE_ADMIN. I'd check that the converter reads the issuer's roles claim and gives it the expected prefix."
+    ],
+    keyPoints: ["A valid token can still lack permission.", "Check the claim-to-authority mapping."],
+    followUps: ["What would the API return if the token were missing?", "Would the controller run if Spring Security denies the request?"],
+    source: "technical-interview-prep/spring-security-jwt/tutorial/"
+  },
+  {
+    id: "spring-security-jwt-logout-001",
+    skill: "Spring Boot",
+    topic: "Security",
+    level: "Senior",
+    question: "Why can a JWT keep working after logout, and how would you stop it immediately?",
+    answer: [
+      "An API that validates a JWT locally can accept it until expiry while its signature and claims are valid. Revoking the refresh token prevents new tokens for that session.",
+      "For immediate revocation, the API can check a shared denylist using the issuer and token ID. Keep the entry until the token can no longer be accepted."
+    ],
+    keyPoints: ["Distinguish refresh revocation from access-token revocation.", "Set the entry lifetime to cover the remaining accepted lifetime."],
+    followUps: ["What state does a denylist add?", "What is refresh token rotation?"],
+    source: "technical-interview-prep/spring-security-jwt/deep/"
+  },
+  {
     id: "spring-testing-mockmvc-001",
     skill: "Spring Boot",
     topic: "Testing",
@@ -319,6 +459,62 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     keyPoints: ["Good for controller tests.", "Service can be mocked.", "Tests API behavior."],
     followUps: ["@WebMvcTest vs @SpringBootTest?", "What should controller tests verify?"],
     source: "spring/testing/mockmvc-controller-test/"
+  },
+  {
+    id: "spring-testing-mock-or-bean-001",
+    skill: "Spring Boot",
+    topic: "Testing",
+    level: "Mid",
+    question: "A @WebMvcTest controller needs an EmployeeService. Why does a field annotated with plain @Mock fail to supply it?",
+    answer: [
+      "@Mock can create a Mockito object for the test class. Spring still needs a bean to inject when it creates the controller.",
+      "I can use @MockitoBean to supply a service mock inside the test's Spring context."
+    ],
+    keyPoints: ["A Mockito object and a Spring test bean serve different purposes.", "Keep MVC conversion and validation real."],
+    followUps: ["How would you prove an invalid request never reaches the service?"],
+    source: "technical-interview-prep/spring-testing/tutorial/"
+  },
+  {
+    id: "spring-testing-random-port-transaction-001",
+    skill: "Spring Boot",
+    topic: "Testing",
+    level: "Senior",
+    question: "Why can rows remain after a @Transactional test calls a Spring Boot app on a random port?",
+    answer: [
+      "The server handles the HTTP request on a different thread and uses its own transaction. The transaction on the test method only controls work done inside the test transaction.",
+      "I use a dedicated test database or explicitly clean up the writes made by the server."
+    ],
+    keyPoints: ["Real HTTP requests run on server threads.", "Plan how to isolate or clean up test data."],
+    followUps: ["What does @DataJpaTest roll back by default?", "When would you use a container for the database?"],
+    source: "technical-interview-prep/spring-testing/deep/"
+  },
+  {
+    id: "spring-resilience-execution-order-001",
+    skill: "Spring Boot",
+    topic: "Resilience4j",
+    level: "Senior",
+    question: "A Feign lookup fails once and then succeeds on retry. How many outcomes does the circuit breaker record?",
+    answer: [
+      "If CircuitBreaker wraps Retry, it records one successful logical call. The time spent on both attempts and backoff can also make that call slow.",
+      "If Retry wraps CircuitBreaker, the breaker records one failure and one success when both attempts are permitted and the first exception counts as a failure."
+    ],
+    keyPoints: ["Identify the outer wrapper.", "Separate requests from downstream attempts.", "Verify the order using downstream invocations and breaker events."],
+    followUps: ["What happens if the breaker opens after the first attempt?", "How does a bulkhead outside Retry affect concurrency during backoff?"],
+    source: "technical-interview-prep/resilience4j/deep/"
+  },
+  {
+    id: "spring-resilience-required-lookup-001",
+    skill: "Spring Boot",
+    topic: "Resilience4j",
+    level: "Mid",
+    question: "Employee Service times out during task assignment. How should Task Service handle the dependency failure?",
+    answer: [
+      "I'd enforce Feign client timeouts and allow a bounded retry of the employee lookup for transient failures, provided the caller's deadline allows it.",
+      "If validation is still unavailable, I'd return a dependency error such as HTTP 503 before persisting the assignment. I'd use a circuit breaker and bulkhead to protect Task Service during sustained failures."
+    ],
+    keyPoints: ["Retry the read-only lookup within the request budget.", "Require validation before saving.", "Differentiate dependency failures from business outcomes."],
+    followUps: ["How would you handle a confirmed missing employee?", "What would change if the dependency call were a write?"],
+    source: "technical-interview-prep/resilience4j/compact/"
   },
   {
     id: "rest-stateless-001",
@@ -397,6 +593,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     keyPoints: ["INNER means matching only.", "LEFT keeps all left rows.", "Useful for optional relationships."],
     followUps: ["When would you use LEFT JOIN?", "How to find records without match?"],
     source: "sql-mysql/joins/"
+  },
+  {
+    id: "sql-left-join-empty-count-001",
+    skill: "SQL / MySQL",
+    topic: "Joins",
+    level: "Mid",
+    question: "How do you count active employees and still include departments with zero active employees?",
+    answer: [
+      "Start from Department and LEFT JOIN Employee. Add the active condition to the ON clause so the left side is preserved even when no active employee matches.",
+      "Group by department and count the employee ID. The null employee ID for an empty department is skipped by COUNT."
+    ],
+    keyPoints: ["Preserve departments with a LEFT JOIN.", "Use ON for the active filter.", "Count a non-null key from the matched side."],
+    followUps: ["What would COUNT(*) return for an empty department?", "What changes if the active filter moves to WHERE?"],
+    source: "technical-interview-prep/mysql/tutorial/"
+  },
+  {
+    id: "sql-plan-estimate-actual-001",
+    skill: "SQL / MySQL",
+    topic: "Query Optimization",
+    level: "Mid",
+    question: "What is the difference between EXPLAIN and EXPLAIN ANALYZE in MySQL?",
+    answer: [
+      "EXPLAIN gives a plan with estimates, such as the chosen index and the estimated rows it will examine.",
+      "EXPLAIN ANALYZE runs the query and reports actual row counts, timing, and loops. I compare those results to the estimates on a SELECT I can safely run."
+    ],
+    keyPoints: ["Distinguish plan estimates from execution measurements.", "Check which index was chosen and the access method."],
+    followUps: ["What is possible_keys compared with key?", "When can a table scan be a reasonable choice?"],
+    source: "technical-interview-prep/mysql/deep/"
   },
   {
     id: "sql-index-001",
@@ -542,6 +766,34 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     source: "backend-system-design/scalability-basics/"
   },
   {
+    id: "system-microservices-discovery-001",
+    skill: "Backend System Design",
+    topic: "Microservices",
+    level: "Mid",
+    question: "How do Eureka, a load balancer, and a gateway fit into a request to Task Service?",
+    answer: [
+      "The gateway routes the client request to Task Service. Eureka provides registered service addresses, and a load balancer chooses an instance when an application calls by service name.",
+      "Task Service can use the same discovery setup to call Employee Service directly for the assignee check."
+    ],
+    keyPoints: ["Discovery finds instances.", "Load balancing selects an instance.", "The gateway handles client-facing routing."],
+    followUps: ["Why can a registered instance still fail a call?", "How does a configured URL change the Feign lookup?"],
+    source: "technical-interview-prep/microservices-architecture/deep/"
+  },
+  {
+    id: "system-microservices-task-failure-001",
+    skill: "Backend System Design",
+    topic: "Microservices",
+    level: "Senior",
+    question: "What changes if an employee lookup fails before Task Service saves, compared with a task response lost after the save?",
+    answer: [
+      "If the required lookup fails first, Task Service can return a dependency error without saving the task.",
+      "If the save already committed, a retry can create a duplicate. The API can store an idempotency key with the write and return the earlier result when the client repeats the key."
+    ],
+    keyPoints: ["Identify whether the write committed.", "Make retries safe at the service that owns the write."],
+    followUps: ["How would you avoid losing an event after the task commits?", "Which Task Service read could stay available during the lookup outage?"],
+    source: "technical-interview-prep/microservices-architecture/deep/"
+  },
+  {
     id: "system-cache-001",
     skill: "Backend System Design",
     topic: "Caching",
@@ -553,6 +805,90 @@ window.INTERVIEW_PRACTICE_QUESTIONS = [
     keyPoints: ["Improves speed.", "Reduces repeated database queries.", "Need invalidation strategy."],
     followUps: ["What can go wrong with cache?", "What is cache invalidation?"],
     source: "backend-system-design/caching/"
+  },
+  {
+    id: "system-redis-cache-stale-001",
+    skill: "Backend System Design",
+    topic: "Caching",
+    level: "Senior",
+    question: "How can Redis contain an old value even when you evict after the database commits?",
+    answer: [
+      "A reader can miss the cache and read the old row before the write commits. If it fills Redis after the writer evicts the key, the old value is cached again.",
+      "A TTL limits the lifetime of that copy. When stale reads could break a business rule, use a version check or read from the source."
+    ],
+    keyPoints: ["Evict after commit.", "A concurrent fill can restore old data.", "Choose a freshness guarantee for the business rule."],
+    followUps: ["How can an outbox help after a failed eviction?", "What race can happen when eviction happens before commit?"],
+    source: "technical-interview-prep/redis-caching/deep/"
+  },
+  {
+    id: "system-redis-ttl-eviction-001",
+    skill: "Backend System Design",
+    topic: "Caching",
+    level: "Mid",
+    question: "Why might an entry with a 30-second TTL be missing after five seconds?",
+    answer: [
+      "An update may have invalidated the entry. Redis may also have evicted it under memory pressure if the policy allows it.",
+      "I would check for source updates, evicted key counts, and memory use. The next cache-aside miss can load the value again from the source."
+    ],
+    keyPoints: ["TTL sets when a key expires.", "Invalidation or eviction can remove a key sooner.", "A cache hit does not reset this TTL."],
+    followUps: ["What do TTL values -1 and -2 mean?", "What happens if Redis reaches its memory limit with noeviction?"],
+    source: "technical-interview-prep/redis-caching/tutorial/"
+  },
+  {
+    id: "system-rabbitmq-confirm-return-001",
+    skill: "Backend System Design",
+    topic: "Messaging",
+    level: "Mid",
+    question: "How can RabbitMQ confirm a publish that no queue receives?",
+    answer: [
+      "A positive publisher confirm says the broker handled the publish. The exchange can handle the publish without finding a matching queue.",
+      "With mandatory publishing, the broker returns the unroutable message. Track the return and the confirm together. The consumer sends a separate acknowledgement after processing a delivery."
+    ],
+    keyPoints: ["Confirm reports broker handling.", "A mandatory unroutable publish is returned.", "Consumer acknowledgement records processing."],
+    followUps: ["What happens if the producer loses the confirm?", "How would you test a missing binding?"],
+    source: "technical-interview-prep/rabbitmq-kafka/tutorial/"
+  },
+  {
+    id: "system-kafka-group-offset-001",
+    skill: "Backend System Design",
+    topic: "Messaging",
+    level: "Senior",
+    question: "A Kafka consumer writes to the database and crashes before committing. What happens after restart?",
+    answer: [
+      "The group resumes from its committed offset. It can read the record again even though the first database write succeeded.",
+      "Store a unique processed event ID with the business write in one database transaction. A retry can then acknowledge the repeated event without applying a second change."
+    ],
+    keyPoints: ["A commit records where the group resumes.", "A crash before the commit can repeat work.", "Make the business effect idempotent."],
+    followUps: ["What if the consumer commits before the database write?", "Can a different group still read that record?"],
+    source: "technical-interview-prep/rabbitmq-kafka/deep/"
+  },
+  {
+    id: "system-docker-compose-redis-001",
+    skill: "Backend System Design",
+    topic: "Deployment",
+    level: "Mid",
+    question: "The Spring Boot app works on the host but cannot reach Redis at localhost in Compose. What would you check?",
+    answer: [
+      "Inside the app container, localhost points to the app itself. I would use the Redis Compose service name and container port, such as redis:6379.",
+      "I would check that both containers share a network, Redis is healthy, and the app got the expected host and port settings."
+    ],
+    keyPoints: ["Use a service name on the Compose network.", "Use the container port for service calls.", "Check the dependency's health and app settings."],
+    followUps: ["Does Redis need a published host port?", "Would a startup health check prevent a later Redis outage?"],
+    source: "technical-interview-prep/docker-ci-cd/tutorial/"
+  },
+  {
+    id: "system-cicd-promote-rollback-001",
+    skill: "Backend System Design",
+    topic: "Deployment",
+    level: "Senior",
+    question: "How would you promote a tested Spring Boot image and recover from a failed rollout?",
+    answer: [
+      "I would publish the verified image, record its digest, and deploy the same digest to staging and production with runtime settings for each environment.",
+      "If the release fails its health or business checks, I can restore the previous image digest when the current schema and settings still support that version."
+    ],
+    keyPoints: ["Build once and promote the image digest.", "Verify health and a business request.", "Check data compatibility before rollback."],
+    followUps: ["Why can a tag be unreliable for rollback?", "How can an expand-and-contract migration help?"],
+    source: "technical-interview-prep/docker-ci-cd/deep/"
   },
   {
     id: "system-rate-limit-001",

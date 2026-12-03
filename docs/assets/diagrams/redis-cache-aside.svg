@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="354" viewBox="0 0 680 354" role="img" aria-labelledby="title description">
+  <title id="title">Redis cache-aside read and write paths</title>
+  <desc id="description">The app checks Redis. A hit returns the cached value. A miss reads the backing store, caches the value with a TTL, and then returns it. An update writes to the store first and evicts the key after success.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="352" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 340 70 V 90"/>
+    <path d="M 340 140 V 157 H 163 V 177"/>
+    <path d="M 340 140 V 157 H 517 V 177"/>
+    <path d="M 517 225 V 248"/>
+  </g>
+  <g fill="#eaf1ff" stroke="#617fac">
+    <rect x="210" y="25" width="260" height="44" rx="10"/>
+    <rect x="210" y="96" width="260" height="44" rx="10"/>
+    <rect x="380" y="183" width="274" height="42" rx="10"/>
+    <rect x="380" y="254" width="274" height="42" rx="10"/>
+  </g>
+  <rect x="26" y="183" width="274" height="42" rx="10" fill="#f0fdf4" stroke="#4f8264"/>
+  <rect x="26" y="312" width="628" height="27" rx="8" fill="#fff9e5" stroke="#977435"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172c44">
+    <g font-size="17" font-weight="700">
+      <text x="340" y="53">App receives a read</text>
+      <text x="340" y="124">Check the key in Redis</text>
+      <text x="163" y="210">Return the cached value</text>
+      <text x="517" y="210">Read from the backing store</text>
+      <text x="517" y="281">Cache with a TTL and return</text>
+    </g>
+    <g font-size="14" font-weight="600">
+      <text x="195" y="175">Hit</text>
+      <text x="483" y="175">Miss</text>
+      <text x="340" y="331">On update, write to the backing store first and then evict the key.</text>
+    </g>
+  </g>
+</svg>

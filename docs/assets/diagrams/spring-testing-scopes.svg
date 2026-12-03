@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="297" viewBox="0 0 680 297" role="img" aria-labelledby="title description">
+  <title id="title">Test scopes in the Employee API lab</title>
+  <desc id="description">Unit tests run a service with a mock repository. MVC slice tests run a controller with a mock service using MockMvc. JPA slice tests run a repository with H2. Full application tests send HTTP through the controller, service, repository, and H2.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+    <style>
+      .row { fill: #fff; stroke: #d8e0ed; }
+      .real { fill: #eaf1ff; stroke: #617fac; }
+      .mock { fill: #fff9e5; stroke: #977435; }
+      .client { fill: #f3f0ff; stroke: #7765a2; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="678" height="295" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g class="row">
+    <rect x="15" y="17" width="650" height="58" rx="11"/>
+    <rect x="15" y="85" width="650" height="58" rx="11"/>
+    <rect x="15" y="153" width="650" height="58" rx="11"/>
+    <rect x="15" y="221" width="650" height="58" rx="11"/>
+  </g>
+  <g class="real">
+    <rect x="368" y="26" width="88" height="40" rx="7"/>
+    <rect x="268" y="94" width="88" height="40" rx="7"/>
+    <rect x="468" y="162" width="88" height="40" rx="7"/>
+    <rect x="568" y="162" width="88" height="40" rx="7"/>
+    <rect x="268" y="230" width="88" height="40" rx="7"/>
+    <rect x="368" y="230" width="88" height="40" rx="7"/>
+    <rect x="468" y="230" width="88" height="40" rx="7"/>
+    <rect x="568" y="230" width="88" height="40" rx="7"/>
+  </g>
+  <g class="mock">
+    <rect x="468" y="26" width="88" height="40" rx="7"/>
+    <rect x="368" y="94" width="88" height="40" rx="7"/>
+  </g>
+  <g class="client">
+    <rect x="168" y="94" width="88" height="40" rx="7"/>
+    <rect x="168" y="230" width="88" height="40" rx="7"/>
+  </g>
+  <g fill="none" stroke="#426081" stroke-width="1.3" marker-end="url(#arrow)">
+    <path d="M 458 46 H 466"/>
+    <path d="M 258 114 H 266"/>
+    <path d="M 358 114 H 366"/>
+    <path d="M 558 182 H 566"/>
+    <path d="M 258 250 H 266"/>
+    <path d="M 358 250 H 366"/>
+    <path d="M 458 250 H 466"/>
+    <path d="M 558 250 H 566"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#172c44">
+    <g font-size="16" font-weight="700">
+      <text x="28" y="51">Unit test</text>
+      <text x="28" y="119">MVC slice</text>
+      <text x="28" y="187">JPA slice</text>
+      <text x="28" y="255">Full app</text>
+    </g>
+    <g font-size="13" text-anchor="middle" font-weight="600">
+      <text x="412" y="51">Service</text>
+      <text x="512" y="43">Repository</text>
+      <text x="512" y="57">mock</text>
+      <text x="212" y="119">MockMvc</text>
+      <text x="312" y="119">Controller</text>
+      <text x="412" y="111">Service</text>
+      <text x="412" y="125">mock</text>
+      <text x="512" y="187">Repository</text>
+      <text x="612" y="187">H2 database</text>
+      <text x="212" y="255">HTTP client</text>
+      <text x="312" y="255">Controller</text>
+      <text x="412" y="255">Service</text>
+      <text x="512" y="255">Repository</text>
+      <text x="612" y="255">H2 database</text>
+    </g>
+  </g>
+</svg>

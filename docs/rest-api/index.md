@@ -1,5 +1,9 @@
 # REST API Roadmap
 
+## Spring MVC interview notes
+
+[Deep notes and Employee API example](../technical-interview-prep/spring-mvc-rest/deep.md) · [Compact notes](../technical-interview-prep/spring-mvc-rest/compact.md) · [Request flow diagram](../technical-interview-prep/spring-mvc-rest/diagrams.md)
+
 ## Definition
 
 REST API is a way for applications to communicate over HTTP using resources, URLs, HTTP methods, status codes, and structured request/response data.

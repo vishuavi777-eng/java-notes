@@ -1,5 +1,9 @@
 # SQL and MySQL Roadmap
 
+## MySQL interview notes and lab
+
+[Deep notes](../technical-interview-prep/mysql/deep.md) · [Compact notes](../technical-interview-prep/mysql/compact.md) · [Join diagram](../technical-interview-prep/mysql/diagrams.md) · [Runnable SQL exercises](../technical-interview-prep/mysql/tutorial.md)
+
 ## Definition
 
 SQL is used to store, read, filter, join, update, and analyze data in relational databases. MySQL is a popular relational database used in many backend applications.

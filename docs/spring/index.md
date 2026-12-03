@@ -1,5 +1,16 @@
 # Spring Boot Roadmap
 
+## Interview notes and labs
+
+| Topic | Deep preparation | Compact review | Visual revision |
+| --- | --- | --- | --- |
+| Spring Boot foundations | [Theory and example](../technical-interview-prep/spring-boot-foundations/deep.md) | [Notes](../technical-interview-prep/spring-boot-foundations/compact.md) | [Diagram](../technical-interview-prep/spring-boot-foundations/diagrams.md) |
+| Spring MVC and REST APIs | [Theory and Employee API](../technical-interview-prep/spring-mvc-rest/deep.md) | [Notes](../technical-interview-prep/spring-mvc-rest/compact.md) | [Diagram](../technical-interview-prep/spring-mvc-rest/diagrams.md) |
+| Spring Data JPA and transactions | [Theory](../technical-interview-prep/spring-data-jpa/deep.md) · [Lab](../technical-interview-prep/spring-data-jpa/tutorial.md) | [Notes](../technical-interview-prep/spring-data-jpa/compact.md) | [Diagram](../technical-interview-prep/spring-data-jpa/diagrams.md) |
+| Spring Security and JWT | [Theory](../technical-interview-prep/spring-security-jwt/deep.md) · [Lab](../technical-interview-prep/spring-security-jwt/tutorial.md) | [Notes](../technical-interview-prep/spring-security-jwt/compact.md) | [Diagram](../technical-interview-prep/spring-security-jwt/diagrams.md) |
+| JUnit, Mockito, and Spring testing | [Theory](../technical-interview-prep/spring-testing/deep.md) · [Lab](../technical-interview-prep/spring-testing/tutorial.md) | [Notes](../technical-interview-prep/spring-testing/compact.md) | [Diagram](../technical-interview-prep/spring-testing/diagrams.md) |
+| Docker and CI/CD | [Theory](../technical-interview-prep/docker-ci-cd/deep.md) · [Lab](../technical-interview-prep/docker-ci-cd/tutorial.md) | [Notes](../technical-interview-prep/docker-ci-cd/compact.md) | [Diagram](../technical-interview-prep/docker-ci-cd/diagrams.md) |
+
 ## Definition
 
 Spring Boot is a Java framework that helps build production-ready applications quickly using auto-configuration, embedded servers, and Spring ecosystem integration.

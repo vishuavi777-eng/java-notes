@@ -1,5 +1,9 @@
 # Multithreading Fundamentals and Thread Lifecycle
 
+## Interview notes and lab
+
+[Deep notes](../../technical-interview-prep/java-multithreading/deep.md) · [Compact notes](../../technical-interview-prep/java-multithreading/compact.md) · [Visual revision](../../technical-interview-prep/java-multithreading/diagrams.md) · [Runnable Java examples](../../technical-interview-prep/java-multithreading/tutorial.md)
+
 ## Definition
 
 Multithreading means running multiple threads inside one process so different tasks can make progress independently.

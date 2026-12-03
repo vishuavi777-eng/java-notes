@@ -1,5 +1,14 @@
 # Backend System Design Roadmap
 
+## Interview notes and labs
+
+| Topic | Deep preparation | Compact review | Visual revision |
+| --- | --- | --- | --- |
+| Microservices | [Theory](../technical-interview-prep/microservices-architecture/deep.md) · [Lab](../technical-interview-prep/microservices-architecture/tutorial.md) | [Notes](../technical-interview-prep/microservices-architecture/compact.md) | [Diagram](../technical-interview-prep/microservices-architecture/diagrams.md) |
+| Redis and caching | [Theory](../technical-interview-prep/redis-caching/deep.md) · [Lab](../technical-interview-prep/redis-caching/tutorial.md) | [Notes](../technical-interview-prep/redis-caching/compact.md) | [Diagram](../technical-interview-prep/redis-caching/diagrams.md) |
+| RabbitMQ and Kafka | [Theory](../technical-interview-prep/rabbitmq-kafka/deep.md) · [Lab](../technical-interview-prep/rabbitmq-kafka/tutorial.md) | [Notes](../technical-interview-prep/rabbitmq-kafka/compact.md) | [Diagram](../technical-interview-prep/rabbitmq-kafka/diagrams.md) |
+| Resilience4j | [Deep notes](../technical-interview-prep/resilience4j/deep.md) | [Notes](../technical-interview-prep/resilience4j/compact.md) | [Diagrams](../technical-interview-prep/resilience4j/diagrams.md) |
+
 ## Definition
 
 Backend system design means planning how APIs, databases, services, caching, queues, security, and deployment work together to solve a business problem.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410" role="img" aria-labelledby="title description">
+  <title id="title">Circuit breaker state transitions</title>
+  <desc id="description">Closed admits calls. A rate meeting its threshold after the minimum sample opens the breaker. Open rejects calls. After waiting, half open allows a few probes. Probe rates below both thresholds return the breaker to closed. A probe rate meeting either threshold reopens it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="408" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <g fill="#f0fdf4" stroke="#4f8264" stroke-width="1.5">
+    <rect x="30" y="38" width="188" height="82" rx="12"/>
+  </g>
+  <rect x="462" y="38" width="188" height="82" rx="12" fill="#fff2f0" stroke="#a9615b" stroke-width="1.5"/>
+  <rect x="246" y="257" width="188" height="82" rx="12" fill="#fff9e5" stroke="#977435" stroke-width="1.5"/>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 226 79 H 454"/>
+    <path d="M 577 128 V 272 Q 577 284 565 284 H 443"/>
+    <path d="M 443 318 H 610 Q 623 318 623 305 V 128"/>
+    <path d="M 238 296 H 136 Q 124 296 124 284 V 128"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#172c44">
+    <g font-weight="700" font-size="19">
+      <text x="124" y="73">CLOSED</text>
+      <text x="556" y="73">OPEN</text>
+      <text x="340" y="291">HALF_OPEN</text>
+    </g>
+    <g font-size="16">
+      <text x="124" y="99">Admit calls</text>
+      <text x="556" y="99">Reject new calls</text>
+      <text x="340" y="317">Admit limited probes</text>
+    </g>
+    <g font-size="15" fill="#365370">
+      <text x="340" y="59">Minimum sample reached</text>
+      <text x="340" y="104">Either rate meets threshold</text>
+      <text x="507" y="269">Wait elapses</text>
+      <text x="545" y="347">Either probe rate</text>
+      <text x="545" y="368">meets threshold</text>
+      <text x="131" y="329">Both probe rates</text>
+      <text x="131" y="350">below threshold</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 355" width="680" height="355" role="img" aria-labelledby="title description">
+  <title id="title">Why circuit breaker and retry order matters</title>
+  <desc id="description">Feign fails on the first attempt and succeeds on the second. A circuit breaker outside retry records one success. A circuit breaker inside retry records one failure and one success when both attempts are permitted.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#426081"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="353" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <path d="M 30 177 H 650" stroke="#c9d4e4"/>
+  <g fill="#eaf1ff" stroke="#617fac" stroke-width="1.5">
+    <rect x="30" y="63" width="178" height="48" rx="10"/>
+    <rect x="251" y="221" width="178" height="48" rx="10"/>
+  </g>
+  <g fill="#fff9e5" stroke="#977435" stroke-width="1.5">
+    <rect x="251" y="63" width="178" height="48" rx="10"/>
+    <rect x="30" y="221" width="178" height="48" rx="10"/>
+  </g>
+  <g fill="#fff" stroke="#7a90aa" stroke-width="1.5">
+    <rect x="472" y="63" width="178" height="48" rx="10"/>
+    <rect x="472" y="221" width="178" height="48" rx="10"/>
+  </g>
+  <g fill="none" stroke="#426081" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 215 87 H 242"/>
+    <path d="M 436 87 H 463"/>
+    <path d="M 215 245 H 242"/>
+    <path d="M 436 245 H 463"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#172c44">
+    <g font-size="19" font-weight="700">
+      <text x="30" y="43">Circuit breaker wraps Retry</text>
+      <text x="30" y="201">Retry wraps the circuit breaker</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="600">
+      <text x="119" y="93">CircuitBreaker</text>
+      <text x="340" y="93">Retry</text>
+      <text x="561" y="93">Feign lookup</text>
+      <text x="119" y="251">Retry</text>
+      <text x="340" y="251">CircuitBreaker</text>
+      <text x="561" y="251">Feign lookup</text>
+    </g>
+    <g font-size="16" fill="#365370">
+      <text x="30" y="137">Feign attempts  ·  failure, then success</text>
+      <text x="30" y="295">Feign attempts  ·  failure, then success</text>
+    </g>
+    <g font-size="16" font-weight="650">
+      <text x="30" y="158">Breaker records one success</text>
+      <text x="30" y="316">Breaker records one failure and one success</text>
+    </g>
+  </g>
+</svg>

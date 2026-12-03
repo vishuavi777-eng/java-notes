@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="338" viewBox="0 0 680 338" role="img" aria-labelledby="title description">
+  <title id="title">ThreadPoolExecutor with one queue slot</title>
+  <desc id="description">The first task starts the core worker. The second fills the queue. The third starts the extra worker. The fourth task is rejected, leaving two workers and one queued task.</desc>
+  <rect x="1" y="1" width="678" height="336" rx="20" fill="#f6f8fc" stroke="#c9d4e4"/>
+  <rect x="21" y="18" width="638" height="49" rx="11" fill="#eaf1ff" stroke="#617fac"/>
+  <g fill="#fff" stroke="#d8e0ed">
+    <rect x="21" y="110" width="638" height="43" rx="9"/>
+    <rect x="21" y="165" width="638" height="43" rx="9"/>
+    <rect x="21" y="220" width="638" height="43" rx="9"/>
+    <rect x="21" y="275" width="638" height="43" rx="9" fill="#fff2f0" stroke="#d09a94"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#172c44" font-size="15">
+    <text x="340" y="48" text-anchor="middle" font-size="17" font-weight="700">Core 1 · Maximum 2 · Queue capacity 1</text>
+    <g font-weight="700">
+      <text x="37" y="95">Task</text>
+      <text x="143" y="95">Pool decision</text>
+      <text x="493" y="95" text-anchor="middle">Workers</text>
+      <text x="604" y="95" text-anchor="middle">Queued</text>
+      <text x="37" y="137">First</text>
+      <text x="37" y="192">Second</text>
+      <text x="37" y="247">Third</text>
+      <text x="37" y="302">Fourth</text>
+    </g>
+    <text x="143" y="137">Start the core worker</text>
+    <text x="143" y="192">Put the task in the queue</text>
+    <text x="143" y="247">Queue is full. Start one more worker.</text>
+    <text x="143" y="302">Reject the task</text>
+    <g text-anchor="middle">
+      <text x="493" y="137">1</text>
+      <text x="604" y="137">0</text>
+      <text x="493" y="192">1</text>
+      <text x="604" y="192">1</text>
+      <text x="493" y="247">2</text>
+      <text x="604" y="247">1</text>
+      <text x="493" y="302">2</text>
+      <text x="604" y="302">1</text>
+    </g>
+  </g>
+</svg>
