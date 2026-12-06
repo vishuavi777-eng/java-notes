@@ -412,3 +412,7 @@ See [JPA_TRANSACTIONS_AUDIT.md](JPA_TRANSACTIONS_AUDIT.md) for the concept-level
 ## Milestone 7 — Spring Security and JWT
 
 See [SECURITY_JWT_AUDIT.md](SECURITY_JWT_AUDIT.md) for the concept-level audit, seven rewritten lessons, seven new lessons, five diagrams and separate Employee security lab with refresh rotation checks. Full Spring HTTP runtime and Redis integration limitations are recorded. Baseline inventory above remains historical.
+
+## Milestone 8 — JUnit, Mockito and Spring Boot Testing
+
+See [SPRING_TESTING_AUDIT.md](SPRING_TESTING_AUDIT.md) for the concept-level audit, six rewritten lessons, eight added lessons, three diagrams and separate Employee test project. Dependency-free checks passed; full Maven/JUnit and Docker runtime limitations recorded.

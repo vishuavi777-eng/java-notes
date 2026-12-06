@@ -1,63 +1,41 @@
 # Testing Spring Boot Applications
 
-## Definition
+Tests provide evidence that a specified behavior works. Choose the smallest scope that exercises the behavior you want to protect. A unit test is not defined by using Mockito, and a full-context test is not automatically end-to-end.
 
-Testing Spring Boot applications means verifying business logic, REST APIs, database queries, and full application flow.
+![Testing scope](../../assets/diagrams/testing-scope-levels.svg)
 
-## Why It Matters
+| Scope | Real components | Typical target |
+|---|---|---|
+| Unit | Class/value under test | Validation, branching, domain rules |
+| MVC slice | MVC binding, validation, controller, filters as configured | HTTP contract, security policy |
+| JPA slice | ORM/repository and test DB | Mapping, SQL, constraints |
+| Full context mock web | Application wiring, MVC, services, DB | Cross-layer flow without socket |
+| Real HTTP | Embedded server and configured components | Network HTTP boundary, committed writes |
+| End-to-end | Deployed cooperating services | A few critical workflows |
 
-Tests protect refactoring and help prove that APIs, services, and database logic work correctly. Interviewers expect you to know when to use unit tests, slice tests, repository tests, and integration tests.
+A test pyramid is a heuristic, not a mandated proportion. Prefer fast deterministic tests plus enough boundary/integration coverage of risk. A contract test checks communication expectations independently of an entire deployed system.
 
-## Core Example
+## Version baseline
 
-```java
-@WebMvcTest(TaskController.class)
-class TaskControllerTest {
-    @Autowired
-    MockMvc mockMvc;
-}
-```
+Java 17, Spring Boot 4.1.0 manages JUnit Jupiter **6.0.3** and Mockito **5.23.0**. The familiar JUnit 5 Jupiter model (annotations, assertions, extensions, parameterized tests) applies; JUnit 6 requires Java 17+. Use the Boot-managed versions rather than forcing older JUnit artifacts. Boot 4 removed Boot's deprecated MockBean/SpyBean; use Spring Framework's MockitoBean/MockitoSpyBean. Boot 4 uses modular test starters and relocated slice packages.
 
-## Common Traps
+## Learning order (interview priority)
 
-- Using `@SpringBootTest` for every test.
-- Testing framework behavior instead of business logic.
-- Mocking too much in integration tests.
-- Ignoring error response tests.
-- Not testing database query methods.
+1. [JUnit foundations and assertions](junit-basics.md)
+2. [Test lifecycle and parameterized tests](junit-lifecycle-parameterized.md)
+3. [Mockito test doubles](mockito-core.md)
+4. [Stubbing, verification and captors](mockito-stubbing-verification.md)
+5. [Service unit test](service-unit-test.md)
+6. [MockMvc controller test](mockmvc-controller-test.md)
+7. [Repository test](repository-test.md)
+8. [Integration test](integration-test.md)
+9. [Security testing](security-testing.md)
+10. [Testcontainers and external boundaries](testcontainers.md)
+11. [Coverage and CI](coverage-and-ci.md), [common traps](common-testing-traps.md)
+12. [Employee testing lab](employee-testing-lab.md)
 
 ## Interview Answer
 
-Spring Boot testing can be done at different levels. Unit tests test plain Java business logic without Spring. `@WebMvcTest` tests the controller layer. `@DataJpaTest` tests repository and JPA behavior. `@SpringBootTest` loads the full application context for integration testing. The correct test type depends on what we want to verify.
+I test business rules with plain JUnit and Mockito, the HTTP contract with a web slice, mappings and queries with a database test, and critical workflows with the full application. I use actual infrastructure where behavior depends on it, and focus assertions on outcomes rather than test count.
 
-## Quick Revision
-
-- Unit test: fast, no Spring context.
-- `@WebMvcTest`: controller layer.
-- `@DataJpaTest`: repository layer.
-- `@SpringBootTest`: full application context.
-- Mock external dependencies.
-- Test both success and failure cases.
-
-## Deep Dive
-
-### Study Order
-
-1. Service unit test
-2. Controller test with MockMvc
-3. Repository test with DataJpaTest
-4. Integration test with SpringBootTest
-5. Common testing traps
-
-### Employee Task Project Connection
-
-In the Employee Task / Call Allocation System, tests can verify task assignment logic, employee validation, REST API responses, repository queries, and complete task creation flow.
-
-### Common Interview Questions
-
-- Unit test vs integration test?
-- What is `@WebMvcTest`?
-- What is `@DataJpaTest`?
-- When should we use `@SpringBootTest`?
-- Why should we avoid using full context for every test?
-
+[Boot 4.1 testing](https://docs.spring.io/spring-boot/4.1/reference/testing/spring-boot-applications.html) · [Boot 4.1.0 dependency BOM](https://central.sonatype.com/artifact/org.springframework.boot/spring-boot-dependencies/4.1.0)

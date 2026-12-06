@@ -314,6 +314,14 @@ nav:
           - Repository Test: spring/testing/repository-test.md
           - Integration Test: spring/testing/integration-test.md
           - Common Testing Traps: spring/testing/common-testing-traps.md
+          - JUnit Jupiter and Assertions: spring/testing/junit-basics.md
+          - JUnit Lifecycle and Parameterized Tests: spring/testing/junit-lifecycle-parameterized.md
+          - Mockito Core: spring/testing/mockito-core.md
+          - Stubbing Verification and Captors: spring/testing/mockito-stubbing-verification.md
+          - Security Testing: spring/testing/security-testing.md
+          - Testcontainers: spring/testing/testcontainers.md
+          - JaCoCo and CI: spring/testing/coverage-and-ci.md
+          - Employee Testing Lab: spring/testing/employee-testing-lab.md
       - Production Readiness:
           - Overview: spring/production/index.md
           - Profiles: spring/production/profiles.md

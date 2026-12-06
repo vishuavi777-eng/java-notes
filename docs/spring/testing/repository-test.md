@@ -1,71 +1,41 @@
 # Repository Test
 
-## Definition
+## Purpose
 
-A repository test verifies JPA entity mapping, query methods, and database behavior.
-
-## Why It Matters
-
-Repository tests catch query mistakes, mapping problems, and database-related issues.
-
-## Core Example
+A mock repository cannot prove that SQL, ORM mappings or constraints work. Use @DataJpaTest for a focused JPA slice with a test database. Boot 4.1 import is org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest and starter is spring-boot-starter-data-jpa-test.
 
 ```java
 @DataJpaTest
-class TaskRepositoryTest {
-    @Autowired
-    TaskRepository taskRepository;
+class EmployeeRepositoryTest {
+    @Autowired EmployeeRepository repository;
+    @PersistenceContext EntityManager em;
+
+    @Test
+    void findsEmployeeIgnoringCase() {
+        Long id = repository.saveAndFlush(new Employee("Asha")).getId();
+        em.clear();
+
+        Employee found = repository
+            .findFirstByNameIgnoreCaseOrderByIdAsc("aSHA").orElseThrow();
+        assertEquals(id, found.getId());
+        assertEquals("Asha", found.getName());
+    }
 }
 ```
 
-## Common Traps
+DataJpaTest configures JPA test infrastructure and generally an embedded DB when available under default replacement rules; test transactions roll back by default. flush sends SQL, clear detaches managed objects, so a read verifies persistence rather than merely the identity map. A constraint error can happen at persist, flush or commit; scope assertion to actual database operation. After a failed flush, don't continue using that transaction.
 
-- Not testing custom queries.
-- Assuming method-name queries always work.
-- Testing repository with mocked database only.
-- Ignoring entity relationship mappings.
-- Not testing constraints like unique email.
+## Important checks
+
+- Derived/JPQL/native query correctness including no matches and case boundaries.
+- Required columns, unique/FK constraints, entity relationships and cascade.
+- Stable sorting and pagination with ties; query count/SQL performance on realistic data.
+- Optimistic version conflicts, isolation and locks need separate transactions, not just two calls within the same context. See [JPA lessons](../data-jpa/index.md).
+
+H2 is quick, but does not prove MySQL/PostgreSQL dialect, locking or case collation. Use target-engine Testcontainers for database-specific behavior. Never target production. @AutoConfigureTestDatabase(replace = NONE) can keep explicitly configured test data source; check Boot replacement rules and use dedicated config. @Commit or TestTransaction can verify commit semantics but require cleanup.
 
 ## Interview Answer
 
-`@DataJpaTest` is used to test the JPA layer. It loads repository-related beans and usually uses an embedded test database by default. It is useful for testing query methods, custom queries, entity mappings, and persistence behavior.
+DataJpaTest verifies mappings and queries using a real test DB. I persist/flush, clear and query, assert actual rows and use default rollback for isolation. For production-specific SQL or locks I test the real engine.
 
-## Quick Revision
-
-- `@DataJpaTest`: JPA slice test.
-- Tests repositories and entity mappings.
-- Good for query methods.
-- Usually uses test database.
-- Faster than full integration test.
-
-## Deep Dive
-
-### Query Method Test
-
-```java
-@Test
-void findsTasksByStatus() {
-    taskRepository.save(new Task("Call customer", "OPEN"));
-    taskRepository.save(new Task("Send report", "DONE"));
-
-    List<Task> openTasks = taskRepository.findByStatus("OPEN");
-
-    assertEquals(1, openTasks.size());
-}
-```
-
-### What to Test
-
-- Query methods.
-- Custom `@Query`.
-- Entity relationships.
-- Unique constraints.
-- Sorting and pagination queries.
-
-### Common Interview Questions
-
-- What is `@DataJpaTest`?
-- What does repository test verify?
-- Why test query methods?
-- Difference between repository test and integration test?
-
+[Boot JPA testing](https://docs.spring.io/spring-boot/4.1/reference/testing/spring-boot-applications.html) · [Testcontainers](testcontainers.md)

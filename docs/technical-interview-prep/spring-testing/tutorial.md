@@ -1,12 +1,16 @@
 # JUnit, Mockito, and Spring Testing — Hands-on Tutorial
 
+This is the earlier, smaller manual lab. The checked-in project adds real JWT tests, rollback, JaCoCo and optional MySQL. All test counts below are expected, not observed.
+
+[Canonical testing roadmap](../../spring/testing/index.md) · [Checked-in Employee testing lab](../../spring/testing/employee-testing-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Test scope diagram](diagrams.md)
 
 This lab tests a small Employee API in four ways. You will check service behavior with Mockito, test the HTTP rules with MockMvc, run a real repository query in H2, and call the full app over HTTP. The same code runs under each test so you can see what each extra layer adds.
 
 ## 1. Set up the project
 
-Use Java 17 or newer. Place the application in `src/main/java/com/example/testinglab/EmployeeTestingApplication.java`. Place the four test classes under `src/test/java/com/example/testinglab/`. This `pom.xml` uses Spring Boot 4.1.0 and its managed versions of JUnit Jupiter and Mockito.
+Use Java 17 or newer. Place the application in `src/main/java/com/vishwambhar/microservices/employee_service/EmployeeTestingApplication.java`. Place the four test classes under `src/test/java/com/vishwambhar/microservices/employee_service/`. This `pom.xml` uses Spring Boot 4.1.0 and its managed versions of JUnit Jupiter and Mockito.
 
 ~~~xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -16,7 +20,7 @@ Use Java 17 or newer. Place the application in `src/main/java/com/example/testin
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.0</version>
     </parent>
-    <groupId>com.example</groupId>
+    <groupId>com.vishwambhar.microservices</groupId>
     <artifactId>employee-testing-lab</artifactId>
     <version>1.0.0</version>
     <properties>
@@ -59,7 +63,7 @@ The lab starts the server from the integration test. H2 is on the test classpath
 ## 2. Add the Employee API
 
 ~~~java
-package com.example.testinglab;
+package com.vishwambhar.microservices.employee_service;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -170,7 +174,7 @@ class EmployeeController {
 Save as `EmployeeServiceTest.java`. JUnit runs the test methods. Mockito creates the repository mock. The service is a normal Java object.
 
 ~~~java
-package com.example.testinglab;
+package com.vishwambhar.microservices.employee_service;
 
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -228,7 +232,7 @@ Read `savesCleanName` as arrange, act, and assert. The stub returns the object t
 Save as `EmployeeControllerTest.java`. `@WebMvcTest` loads the MVC setup and the chosen controller. `@MockitoBean` provides the service bean that the controller needs. MockMvc sends requests through Spring MVC without opening a network port.
 
 ~~~java
-package com.example.testinglab;
+package com.vishwambhar.microservices.employee_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -289,7 +293,7 @@ The blank-name test sends JSON through the real request validation. The service 
 Save as `EmployeeRepositoryTest.java`. This test writes a row to H2 and checks that the derived query finds it when the input uses different letter case.
 
 ~~~java
-package com.example.testinglab;
+package com.vishwambhar.microservices.employee_service;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -327,7 +331,7 @@ class EmployeeRepositoryTest {
 Save as `EmployeeApiIntegrationTest.java`. This test makes a real POST and a separate GET. The service and repository run normally. The test starts a server on a free port and uses a dedicated in-memory test database.
 
 ~~~java
-package com.example.testinglab;
+package com.vishwambhar.microservices.employee_service;
 
 import com.jayway.jsonpath.JsonPath;
 import java.net.URI;

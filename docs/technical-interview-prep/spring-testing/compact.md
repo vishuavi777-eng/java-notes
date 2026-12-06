@@ -1,5 +1,7 @@
 # JUnit, Mockito, and Spring Testing — Compact Interview Notes
 
+[Canonical testing roadmap](../../spring/testing/index.md) · [Checked-in Employee testing lab](../../spring/testing/employee-testing-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Test scope diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## What kind of test should you write?

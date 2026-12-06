@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-label="Choose scope by risk">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#475569"/></marker></defs>
+<rect width="760" height="410" rx="15" fill="#f8fafc"/>
+<text x="380.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172554">Choose scope by risk</text>
+<rect x="30" y="65" width="700" height="60" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="100.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Unit: business behavior, no Spring</text>
+<rect x="75" y="145" width="610" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="182.5" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Slice: MVC contract or JPA query, selected infrastructure</text>
+<rect x="120" y="230" width="520" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="267.5" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Full context: real wiring, transactions</text>
+<rect x="165" y="315" width="430" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="352.5" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Real HTTP / end-to-end: critical flows</text>
+</svg>

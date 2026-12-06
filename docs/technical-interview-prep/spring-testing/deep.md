@@ -1,5 +1,7 @@
 # JUnit, Mockito, and Spring Testing — Deep Preparation
 
+[Canonical testing roadmap](../../spring/testing/index.md) · [Checked-in Employee testing lab](../../spring/testing/employee-testing-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Test scope diagram](diagrams.md)
 
 The [Employee API lab](tutorial.md) tests one part of the system at a time, then runs a real HTTP request through the whole application. Its tests check different things. The service trims an employee's name. MVC turns invalid input into a 400 response. The repository runs a case-insensitive query. The full test creates an employee and reads it in a second request.

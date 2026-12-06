@@ -66,9 +66,13 @@
 
 ## Testing and Production
 
-- Unit test: service logic.
-- `@WebMvcTest`: controller.
-- `@DataJpaTest`: repository.
-- `@SpringBootTest`: integration.
+- JUnit Jupiter: AAA, assertThrows, lifecycle PER_METHOD, parameterized inputs. Boot 4.1.0 manages Jupiter 6.0.3, Mockito 5.23.0.
+- Mockito: mock collaborators, not subject; when/thenReturn, doReturn for spies, verify meaningful interactions, ArgumentCaptor.
+- @Mock (plain) vs @MockitoBean (Spring context override); Boot 4 uses modular test starters.
+- @WebMvcTest + MockMvc tests conversion/validation/status/JSON/security filters; @DataJpaTest flush/clear and real DB query, roll back by default.
+- @SpringBootTest MOCK vs RANDOM_PORT; actual server writes need cleanup, not test rollback.
+- Security jwt() checks authorization; signed bearer with real decoder checks token validation.
+- Testcontainers for target database behavior; H2 doesn't prove MySQL. JaCoCo execution coverage is not correctness.
+- [Testing roadmap and lab](../spring/testing/index.md).
 - Actuator, logging, profiles, timeouts, and external config matter in production.
 

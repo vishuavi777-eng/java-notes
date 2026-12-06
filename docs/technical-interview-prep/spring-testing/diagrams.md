@@ -1,5 +1,7 @@
 # JUnit, Mockito, and Spring Testing — Visual Revision
 
+[Canonical testing roadmap](../../spring/testing/index.md) · [Checked-in Employee testing lab](../../spring/testing/employee-testing-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md)
 
 ## What runs in each test?

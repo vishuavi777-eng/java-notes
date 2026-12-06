@@ -1,73 +1,50 @@
 # Service Unit Test
 
-## Definition
+## Goal
 
-A service unit test verifies business logic in the service layer without starting the Spring application context.
-
-## Why It Matters
-
-Service unit tests are fast and focus on business rules. They help test logic like task assignment, validation, and status changes.
-
-## Core Example
+Verify the service's business decisions in plain Java without loading Spring, Hibernate or a real repository. Use the [Employee lab](employee-testing-lab.md) to connect the examples.
 
 ```java
-class TaskServiceTest {
-    private TaskRepository taskRepository = mock(TaskRepository.class);
-    private EmployeeRepository employeeRepository = mock(EmployeeRepository.class);
-    private TaskService taskService = new TaskService(taskRepository, employeeRepository);
+@ExtendWith(MockitoExtension.class)
+class EmployeeServiceTest {
+    @Mock EmployeeRepository repository;
+    EmployeeService service;
+
+    @BeforeEach
+    void setUp() { service = new EmployeeService(repository); }
+
+    @Test
+    void rejectsBlankNameWithoutSaving() {
+        assertThrows(IllegalArgumentException.class, () -> service.create("  "));
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void reportsMissingEmployee() {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(EmployeeNotFound.class, () -> service.find(99L));
+    }
 }
 ```
 
-## Common Traps
+The real service calls EmployeeName.normalize before saving; that rule is tested independently and through the service. Stub persisted state accurately: if service consumes returned ID, return an entity with a fixture ID rather than claim the mock generated one.
 
-- Starting Spring context for simple business logic.
-- Mocking the class being tested.
-- Testing only happy path.
-- Not testing exceptions.
-- Writing tests that know too much about implementation.
+## Scenario selection
+
+| Behavior | Assertions and collaborators |
+|---|---|
+| Valid name | Normalized value, returned DTO, one save with correct fields |
+| Null/blank | Specific error, no save |
+| Missing employee | Domain exception, no writes |
+| Repository failure | Propagates/translates according to business contract |
+| Task assignment | Correct employee/status, missing task/owner, completed task rejection |
+
+A separate service unit test for a Task aggregate can assert actual entity state change, rather than verify setters on mocks. Mock network/DB collaborators at boundary, not DTOs, lists, value types or every helper. Assert public behavior; do not test private method by reflection.
+
+## Boundary limitation
+
+A plain service instance has no Spring transaction or method-security proxy. @Transactional, @PreAuthorize and container validation are not exercised by this test. Test those in context with a real proxy. Unit tests also cannot verify actual query, database ID generation or constraint enforcement.
 
 ## Interview Answer
 
-A service unit test tests business logic directly as plain Java. We usually mock repositories or external dependencies and verify the service behavior. It is fast because it does not load the Spring context.
-
-## Quick Revision
-
-- No Spring context needed.
-- Test business logic.
-- Mock repositories.
-- Test success and failure paths.
-- Keep tests fast.
-
-## Deep Dive
-
-### Employee Task Example
-
-```java
-@Test
-void assignsTaskToEmployee() {
-    Employee employee = new Employee(1L, "Amit");
-    Task task = new Task(10L, "Call customer");
-
-    when(employeeRepository.findById(1L)).thenReturn(Optional.of(employee));
-    when(taskRepository.findById(10L)).thenReturn(Optional.of(task));
-
-    taskService.assignTask(10L, 1L);
-
-    assertEquals(employee, task.getEmployee());
-}
-```
-
-### What to Test
-
-- Task is assigned to employee.
-- Missing employee throws exception.
-- Missing task throws exception.
-- Completed task cannot be reassigned.
-
-### Common Interview Questions
-
-- What is a unit test?
-- Why should service tests be fast?
-- Why do we mock repositories in service tests?
-- What is the difference between mock and real object?
-
+I instantiate the service with mocked collaborators, assert results and meaningful interactions, and test failure paths and no-side-effect conditions. Database queries, transaction and controller behavior need different tests.

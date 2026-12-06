@@ -103,3 +103,14 @@
 - [ ] [Sessions CSRF and CORS](../spring/security/web-security.md)
 - [ ] [OAuth 2.0 and OIDC](../spring/security/oauth-oidc.md)
 - [ ] [Employee Security Lab](../spring/security/employee-security-lab.md)
+
+## Testing advanced concepts (Milestone 8)
+
+- [ ] [JUnit Jupiter and Assertions](../spring/testing/junit-basics.md)
+- [ ] [JUnit Lifecycle and Parameterized Tests](../spring/testing/junit-lifecycle-parameterized.md)
+- [ ] [Mockito Core](../spring/testing/mockito-core.md)
+- [ ] [Stubbing Verification and Captors](../spring/testing/mockito-stubbing-verification.md)
+- [ ] [Security Testing](../spring/testing/security-testing.md)
+- [ ] [Testcontainers](../spring/testing/testcontainers.md)
+- [ ] [JaCoCo and CI](../spring/testing/coverage-and-ci.md)
+- [ ] [Employee Testing Lab](../spring/testing/employee-testing-lab.md)
