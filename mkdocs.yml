@@ -32,12 +32,12 @@ hooks:
   - scripts/chatgpt_archive.py
 
 extra_javascript:
-  - assets/javascripts/study-progress.js?v=20260519-1
-  - assets/javascripts/interview-question-bank.js?v=20261203-12
-  - assets/javascripts/interview-practice.js?v=20260515-1
+  - assets/javascripts/study-progress.js?v=20261206-audit
+  - assets/javascripts/interview-question-bank.js?v=20261206-audit
+  - assets/javascripts/interview-practice.js?v=20261206-audit
 
 extra_css:
-  - assets/stylesheets/study-progress.css?v=20260519-1
+  - assets/stylesheets/study-progress.css?v=20261206-audit
 
 theme:
   name: material
@@ -80,6 +80,28 @@ theme:
 nav:
   - Home: index.md
   - Java:
+      - Overview: learning/java.md
+      - Language fundamentals:
+          - Variable & Data Type: java/01-variables-and-data-types.md
+          - Type Conversion & Casting: java/02-type-conversion-and-casting.md
+          - Operators: java/03-operators.md
+          - Control Flow: java/04-control-flow.md
+          - Modern Switch: java/05-modern-switch.md
+          - Methods & Stack Frames: java/06-methods-and-stack-frames.md
+          - Method Overloading & Overriding: java/07-method-overloading-and-overriding.md
+          - Constructor: java/08-constructors.md
+          - Static vs Instance: java/09-static-vs-instance.md
+          - Final Keyword: java/10-final-keyword.md
+          - Access Modifiers: java/11-access-modifiers.md
+          - Abstract Class vs Interface: java/12-abstract-class-vs-interface.md
+          - String / Builder / Buffer: java/13-string-stringbuilder-stringbuffer.md
+          - Arrays and Wrapper Classes: java/14-arrays-and-wrapper-classes.md
+      - OOP:
+          - Pillars and Summary: java/oop/index.md
+          - Overriding, Dispatch, super, and Constructors: java/oop/overriding-dispatch-super-and-constructors.md
+          - Initialization and Constructor Traps: java/oop/initialization-and-constructor-traps.md
+          - equals, hashCode, and Identity: java/oop/equals-hashcode-and-identity.md
+          - Object Methods, toString, getClass, clone: java/oop/object-methods-tostring-getclass-clone.md
       - JVM Internals:
           - Overview and Runtime Flow: java/jvm/index.md
           - Memory Structure: java/jvm/memory-structure.md
@@ -89,24 +111,7 @@ nav:
           - Execution Engine and JIT: java/jvm/execution-engine-and-jit.md
           - Escape Analysis: java/jvm/escape-analysis.md
           - Memory Leaks and Diagnostics: java/jvm/memory-leaks-and-diagnostics.md
-      - Variable & Data Type: java/01-variables-and-data-types.md
-      - Type Conversion & Casting: java/02-type-conversion-and-casting.md
-      - Operators: java/03-operators.md
-      - Control Flow: java/04-control-flow.md
-      - Modern Switch: java/05-modern-switch.md
-      - Methods & Stack Frames: java/06-methods-and-stack-frames.md
-      - Method Overloading & Overriding: java/07-method-overloading-and-overriding.md
-      - Constructor: java/08-constructors.md
-      - Static vs Instance: java/09-static-vs-instance.md
-      - Final Keyword: java/10-final-keyword.md
-      - Access Modifiers: java/11-access-modifiers.md
-      - Abstract Class vs Interface: java/12-abstract-class-vs-interface.md
-      - String / Builder / Buffer: java/13-string-stringbuilder-stringbuffer.md
-      - Arrays and Wrapper Classes: java/14-arrays-and-wrapper-classes.md
-      - Modern Java Features (8–21): java/modern-java-features.md
-      - Functional Interfaces and Lambdas: java/functional-interfaces-and-lambdas.md
-      - Annotations, Reflection and Serialization: java/annotations-reflection-and-serialization.md
-      - Collections Framework Part 1:
+      - Collections Framework:
           - Overview and Interfaces: java/collections-framework/index.md
           - ArrayList Internals: java/collections-framework/arraylist-internals.md
           - LinkedList Internals: java/collections-framework/linkedlist-internals.md
@@ -117,18 +122,20 @@ nav:
           - Collection Utilities and Immutability: java/collections-framework/collection-utilities-and-immutability.md
           - Concurrent Collections: java/collections-framework/concurrent-collections.md
           - Generics and PECS: java/collections-framework/generics.md
-      - Collections Framework Part 2: java/15-collections-framework-part-2.md
-      - Stream API:
-          - Overview: java/stream-api/index.md
-          - Intermediate Operations: java/stream-api/intermediate-operations.md
-          - Terminal Operations: java/stream-api/terminal-operations.md
-          - Collectors and Grouping: java/stream-api/collectors-and-grouping.md
-          - Optional and Null Handling: java/stream-api/optional-and-null-handling.md
-          - Parallel Streams: java/stream-api/parallel-streams.md
-          - Primitive Streams and Numeric Aggregation: java/stream-api/primitive-streams.md
-          - Pipeline Internals and Spliterator: java/stream-api/pipeline-internals-and-spliterator.md
-          - Interview Traps and Best Practices: java/stream-api/interview-traps-and-best-practices.md
-          - Hands-on Stream Interview Problems: java/stream-api/hands-on-stream-interview-problems.md
+          - Collections Framework Part 2: java/15-collections-framework-part-2.md
+      - Functional Java:
+          - Functional Interfaces and Lambdas: java/functional-interfaces-and-lambdas.md
+          - Stream API:
+              - Overview: java/stream-api/index.md
+              - Intermediate Operations: java/stream-api/intermediate-operations.md
+              - Terminal Operations: java/stream-api/terminal-operations.md
+              - Collectors and Grouping: java/stream-api/collectors-and-grouping.md
+              - Optional and Null Handling: java/stream-api/optional-and-null-handling.md
+              - Parallel Streams: java/stream-api/parallel-streams.md
+              - Primitive Streams and Numeric Aggregation: java/stream-api/primitive-streams.md
+              - Pipeline Internals and Spliterator: java/stream-api/pipeline-internals-and-spliterator.md
+              - Interview Traps and Best Practices: java/stream-api/interview-traps-and-best-practices.md
+              - Hands-on Stream Interview Problems: java/stream-api/hands-on-stream-interview-problems.md
       - Multithreading:
           - Fundamentals and Thread Lifecycle: java/multithreading/index.md
           - Race Conditions, sleep, and wait: java/multithreading/race-condition-sleep-wait.md
@@ -152,441 +159,427 @@ nav:
           - catch, finally, and Interview Traps: java/exception-handling/catch-finally-and-interview-traps.md
           - try-with-resources: java/exception-handling/try-with-resources.md
           - Custom Exceptions: java/exception-handling/custom-exceptions.md
-
-      - OOP:
-          - Pillars and Summary: java/oop/index.md
-          - Overriding, Dispatch, super, and Constructors: java/oop/overriding-dispatch-super-and-constructors.md
-          - Initialization and Constructor Traps: java/oop/initialization-and-constructor-traps.md
-          - equals, hashCode, and Identity: java/oop/equals-hashcode-and-identity.md
-          - Object Methods, toString, getClass, clone: java/oop/object-methods-tostring-getclass-clone.md
-
-  - Technical Interview Prep:
-      - Overview: technical-interview-prep/index.md
-      - Spring Boot Foundations:
-          - Deep Preparation Notes: technical-interview-prep/spring-boot-foundations/deep.md
-          - Compact Interview Notes: technical-interview-prep/spring-boot-foundations/compact.md
-          - Visual Revision: technical-interview-prep/spring-boot-foundations/diagrams.md
-      - Spring MVC and REST APIs:
-          - Deep Preparation Notes: technical-interview-prep/spring-mvc-rest/deep.md
-          - Compact Interview Notes: technical-interview-prep/spring-mvc-rest/compact.md
-          - Visual Revision: technical-interview-prep/spring-mvc-rest/diagrams.md
-      - Spring Data JPA and Transactions:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/spring-data-jpa/deep.md
-              - Hands-on Tutorial: technical-interview-prep/spring-data-jpa/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/spring-data-jpa/compact.md
-          - Visual Revision: technical-interview-prep/spring-data-jpa/diagrams.md
-      - Spring Security and JWT:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/spring-security-jwt/deep.md
-              - Hands-on Tutorial: technical-interview-prep/spring-security-jwt/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/spring-security-jwt/compact.md
-          - Visual Revision: technical-interview-prep/spring-security-jwt/diagrams.md
-      - JUnit, Mockito, and Spring Testing:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/spring-testing/deep.md
-              - Hands-on Tutorial: technical-interview-prep/spring-testing/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/spring-testing/compact.md
-          - Visual Revision: technical-interview-prep/spring-testing/diagrams.md
-      - MySQL:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/mysql/deep.md
-              - Hands-on Tutorial: technical-interview-prep/mysql/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/mysql/compact.md
-          - Visual Revision: technical-interview-prep/mysql/diagrams.md
-      - Java Multithreading:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/java-multithreading/deep.md
-              - Hands-on Tutorial: technical-interview-prep/java-multithreading/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/java-multithreading/compact.md
-          - Visual Revision: technical-interview-prep/java-multithreading/diagrams.md
-      - Microservices Architecture and Communication:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/microservices-architecture/deep.md
-              - Hands-on Tutorial: technical-interview-prep/microservices-architecture/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/microservices-architecture/compact.md
-          - Visual Revision: technical-interview-prep/microservices-architecture/diagrams.md
+      - Modern Java and Reflection:
+          - Modern Java Features (8–21): java/modern-java-features.md
+          - Annotations, Reflection and Serialization: java/annotations-reflection-and-serialization.md
+  - Spring & Data:
+      - Overview: learning/backend.md
+      - Spring Boot:
+          - Overview: spring/index.md
+          - Core Fundamentals:
+              - Overview: spring/core/index.md
+              - SpringBootApplication: spring/core/springbootapplication.md
+              - Beans and ApplicationContext: spring/core/beans-and-application-context.md
+              - Dependency Injection: spring/core/dependency-injection.md
+              - Configuration Properties and Profiles: spring/core/configuration-properties.md
+              - Auto-configuration and Startup: spring/core/auto-configuration-and-startup.md
+              - AOP and Proxies: spring/core/aop-and-proxies.md
+          - REST API Development:
+              - Overview: spring/rest-api/index.md
+              - Controller and RestController: spring/rest-api/controller-restcontroller.md
+              - Request Mapping and HTTP Methods: spring/rest-api/request-mapping.md
+              - Request Body, ResponseEntity, and DTO: spring/rest-api/request-response-dto.md
+              - Layered Architecture: spring/rest-api/layered-architecture.md
+              - DispatcherServlet and Request Flow: spring/rest-api/dispatcher-servlet-and-request-flow.md
+              - Hands-on Employee API Lab: spring/rest-api/employee-api-lab.md
+          - Validation and Exception Handling:
+              - Overview: spring/validation-exception/index.md
+              - Validation DTO: spring/validation-exception/validation-dto.md
+              - Global Exception Handler: spring/validation-exception/global-exception-handler.md
+              - Custom Error Response: spring/validation-exception/custom-error-response.md
+              - HTTP Status Codes: spring/validation-exception/http-status-codes.md
+              - Common Traps: spring/validation-exception/common-traps.md
+          - Data Access with JPA:
+              - Overview: spring/data-jpa/index.md
+              - Entity and Repository: spring/data-jpa/entity-and-repository.md
+              - CrudRepository vs JpaRepository: spring/data-jpa/crudrepository-vs-jparepository.md
+              - Transactional: spring/data-jpa/transactional.md
+              - Lazy vs Eager Loading: spring/data-jpa/lazy-vs-eager-loading.md
+              - N+1 Query Problem: spring/data-jpa/n-plus-one-problem.md
+              - Persistence Context and Lifecycle: spring/data-jpa/persistence-context.md
+              - Relationships and Cascade: spring/data-jpa/relationships.md
+              - Propagation and Isolation: spring/data-jpa/propagation-isolation.md
+              - Optimistic and Pessimistic Locking: spring/data-jpa/locking.md
+              - Queries and Pagination: spring/data-jpa/query-methods.md
+              - Hibernate Performance and Schema: spring/data-jpa/performance-and-schema.md
+              - Employee JPA Lab: spring/data-jpa/employee-jpa-lab.md
+          - Security:
+              - Overview: spring/security/index.md
+              - Authentication vs Authorization: spring/security/authentication-vs-authorization.md
+              - Security Filter Chain: spring/security/security-filter-chain.md
+              - JWT Flow: spring/security/jwt-flow.md
+              - Password Hashing: spring/security/password-hashing.md
+              - Role-Based Access: spring/security/role-based-access.md
+              - Common Security Traps: spring/security/common-security-traps.md
+              - Authentication Internals: spring/security/authentication-internals.md
+              - Bearer Authentication and Resource Server: spring/security/bearer-authentication.md
+              - Access and Refresh Tokens: spring/security/refresh-token-lifecycle.md
+              - Logout and Revocation: spring/security/revocation.md
+              - Sessions CSRF and CORS: spring/security/web-security.md
+              - OAuth 2.0 and OIDC: spring/security/oauth-oidc.md
+              - Employee Security Lab: spring/security/employee-security-lab.md
+          - Testing:
+              - Overview: spring/testing/index.md
+              - Service Unit Test: spring/testing/service-unit-test.md
+              - MockMvc Controller Test: spring/testing/mockmvc-controller-test.md
+              - Repository Test: spring/testing/repository-test.md
+              - Integration Test: spring/testing/integration-test.md
+              - Common Testing Traps: spring/testing/common-testing-traps.md
+              - JUnit Jupiter and Assertions: spring/testing/junit-basics.md
+              - JUnit Lifecycle and Parameterized Tests: spring/testing/junit-lifecycle-parameterized.md
+              - Mockito Core: spring/testing/mockito-core.md
+              - Stubbing Verification and Captors: spring/testing/mockito-stubbing-verification.md
+              - Security Testing: spring/testing/security-testing.md
+              - Testcontainers: spring/testing/testcontainers.md
+              - JaCoCo and CI: spring/testing/coverage-and-ci.md
+              - Employee Testing Lab: spring/testing/employee-testing-lab.md
+          - Production Readiness:
+              - Overview: spring/production/index.md
+              - Profiles: spring/production/profiles.md
+              - Actuator: spring/production/actuator.md
+              - Logging: spring/production/logging.md
+              - External Configuration and Secrets: spring/production/external-configuration.md
+              - External Calls and Timeouts: spring/production/external-calls-timeouts.md
+              - Common Production Traps: spring/production/common-production-traps.md
+          - Interview and System Design:
+              - Overview: spring/interview-system-design/index.md
+              - Request Flow: spring/interview-system-design/request-flow.md
+              - Layered Architecture Review: spring/interview-system-design/layered-architecture-review.md
+              - Design Principles in Spring Boot: spring/interview-system-design/design-principles-in-spring.md
+              - Common Spring Boot Interview Questions: spring/interview-system-design/common-spring-boot-interview-questions.md
+              - Employee Task Project Explanation: spring/interview-system-design/employee-task-project-explanation.md
+      - REST API:
+          - Overview: rest-api/index.md
+          - REST Fundamentals: rest-api/rest-fundamentals.md
+          - HTTP Methods: rest-api/http-methods.md
+          - HTTP Status Codes: rest-api/status-codes.md
+          - Idempotency: rest-api/idempotency.md
+          - Pagination, Sorting, and Filtering: rest-api/pagination-sorting-filtering.md
+          - Request and Response Design: rest-api/request-response-design.md
+          - Error Response Design: rest-api/error-response-design.md
+          - Authentication: rest-api/authentication.md
+          - API Versioning: rest-api/api-versioning.md
+          - REST vs SOAP vs GraphQL: rest-api/rest-vs-soap-vs-graphql.md
+          - Employee Task API Design: rest-api/employee-task-api-design.md
+      - SQL / MySQL:
+          - Overview: sql-mysql/index.md
+          - SQL Basics: sql-mysql/sql-basics.md
+          - Primary Key and Foreign Key: sql-mysql/primary-key-foreign-key.md
+          - Joins: sql-mysql/joins.md
+          - Group By and Having: sql-mysql/group-by-having.md
+          - Indexes: sql-mysql/indexes.md
+          - Transactions and ACID: sql-mysql/transactions-acid.md
+          - Isolation Levels: sql-mysql/isolation-levels.md
+          - Normalization: sql-mysql/normalization.md
+          - Query Optimization: sql-mysql/query-optimization.md
+          - Pagination Queries: sql-mysql/pagination-queries.md
+          - Employee Task Database Design: sql-mysql/employee-task-database-design.md
+          - Subqueries and Set Operations: sql-mysql/subqueries-set-operations.md
+          - Window Functions: sql-mysql/window-functions.md
+          - CTEs and Recursive Queries: sql-mysql/common-table-expressions.md
+          - InnoDB Architecture: sql-mysql/innodb-architecture.md
+          - Locks and Deadlocks: sql-mysql/locking-deadlocks.md
+          - Advanced SQL Practice: sql-mysql/advanced-sql-practice.md
+          - MySQL Lab: sql-mysql/mysql-lab.md
+  - Distributed Systems:
+      - Overview: learning/distributed.md
+      - Microservices and Resilience4j:
+          - Overview: microservices/index.md
+          - Service boundaries: microservices/service-boundaries.md
+          - Communication and contracts: microservices/communication-contracts.md
+          - Discovery, load balancing and gateway: microservices/discovery-gateway.md
+          - Configuration: microservices/configuration.md
+          - Distributed consistency: microservices/distributed-consistency.md
+          - Timeouts and deadlines: microservices/timeouts-deadlines.md
+          - Circuit breaker: microservices/circuit-breaker.md
+          - Retry: microservices/retry.md
+          - Bulkhead: microservices/bulkhead.md
+          - Rate limiter: microservices/rate-limiter.md
+          - Policy composition: microservices/policy-composition.md
+          - Observability: microservices/observability.md
+          - Employee/Task lab: microservices/employee-task-lab.md
       - Redis and Caching:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/redis-caching/deep.md
-              - Hands-on Tutorial: technical-interview-prep/redis-caching/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/redis-caching/compact.md
-          - Visual Revision: technical-interview-prep/redis-caching/diagrams.md
+          - Overview: redis-caching/index.md
+          - Architecture and request lifecycle: redis-caching/architecture.md
+          - Keys, serialization and Spring Data Redis: redis-caching/keys-serialization.md
+          - Data structures and commands: redis-caching/data-structures.md
+          - TTL and expiration: redis-caching/ttl-expiration.md
+          - Cache patterns: redis-caching/cache-patterns.md
+          - Spring Cache annotations: redis-caching/spring-cache-annotations.md
+          - RedisCacheManager configuration: redis-caching/cache-configuration.md
+          - Invalidation and transactions: redis-caching/cache-consistency.md
+          - Failure handling and bounded fallback: redis-caching/failure-handling.md
+          - Stampede, penetration, avalanche and hot keys: redis-caching/load-problems.md
+          - Memory and eviction: redis-caching/memory-eviction.md
+          - Distributed locking and atomicity: redis-caching/distributed-locking.md
+          - Persistence, Sentinel and Cluster: redis-caching/availability.md
+          - Redis in microservices: redis-caching/microservices.md
+          - Employee department cache lab: redis-caching/employee-cache-lab.md
       - RabbitMQ and Kafka:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/rabbitmq-kafka/deep.md
-              - Hands-on Tutorial: technical-interview-prep/rabbitmq-kafka/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/rabbitmq-kafka/compact.md
-          - Visual Revision: technical-interview-prep/rabbitmq-kafka/diagrams.md
-      - Docker and CI/CD:
-          - Deep Preparation:
-              - Theory: technical-interview-prep/docker-ci-cd/deep.md
-              - Hands-on Tutorial: technical-interview-prep/docker-ci-cd/tutorial.md
-          - Compact Interview Notes: technical-interview-prep/docker-ci-cd/compact.md
-          - Visual Revision: technical-interview-prep/docker-ci-cd/diagrams.md
-      - Resilience4j:
-          - Deep Preparation Notes: technical-interview-prep/resilience4j/deep.md
-          - Compact Interview Notes: technical-interview-prep/resilience4j/compact.md
-          - Visual Revision: technical-interview-prep/resilience4j/diagrams.md
-      - Custom AI Agent Development: technical-interview-prep/custom-ai-agent-development.md
-
-  - Design Patterns:
-      - Overview: design-patterns/index.md
-      - Singleton Pattern: design-patterns/01-singleton-pattern.md
-      - Factory Method Pattern: design-patterns/02-factory-method-pattern.md
-      - Builder Pattern: design-patterns/03-builder-pattern.md
-      - Strategy Pattern: design-patterns/04-strategy-pattern.md
-      - Observer Pattern: design-patterns/05-observer-pattern.md
-      - Decorator Pattern: design-patterns/06-decorator-pattern.md
-      - Adapter Pattern: design-patterns/07-adapter-pattern.md
-      - Facade Pattern: design-patterns/08-facade-pattern.md
-      - Proxy Pattern: design-patterns/09-proxy-pattern.md
-      - Template Method Pattern: design-patterns/10-template-method-pattern.md
-      - Chain of Responsibility Pattern: design-patterns/11-chain-of-responsibility-pattern.md
-      - Command Pattern: design-patterns/12-command-pattern.md
-      - State Pattern: design-patterns/13-state-pattern.md
-      - Abstract Factory Pattern: design-patterns/14-abstract-factory-pattern.md
-      - Prototype Pattern: design-patterns/15-prototype-pattern.md
-      - Composite Pattern: design-patterns/16-composite-pattern.md
-      - Bridge Pattern: design-patterns/17-bridge-pattern.md
-      - Iterator Pattern: design-patterns/18-iterator-pattern.md
-      - Additional GoF Patterns: design-patterns/additional-patterns.md
-  - SOLID Principles:
-      - Overview: solid-principles/index.md
-      - Single Responsibility Principle: solid-principles/02-single-responsibility-principle.md
-      - Open Closed Principle: solid-principles/03-open-closed-principle.md
-      - Liskov Substitution Principle: solid-principles/04-liskov-substitution-principle.md
-      - Interface Segregation Principle: solid-principles/05-interface-segregation-principle.md
-      - Dependency Inversion Principle: solid-principles/06-dependency-inversion-principle.md
-
-  - Spring Boot:
-      - Overview: spring/index.md
-      - Core Fundamentals:
-          - Overview: spring/core/index.md
-          - SpringBootApplication: spring/core/springbootapplication.md
-          - Beans and ApplicationContext: spring/core/beans-and-application-context.md
-          - Dependency Injection: spring/core/dependency-injection.md
-          - Configuration Properties and Profiles: spring/core/configuration-properties.md
-          - Auto-configuration and Startup: spring/core/auto-configuration-and-startup.md
-          - AOP and Proxies: spring/core/aop-and-proxies.md
-      - REST API Development:
-          - Overview: spring/rest-api/index.md
-          - Controller and RestController: spring/rest-api/controller-restcontroller.md
-          - Request Mapping and HTTP Methods: spring/rest-api/request-mapping.md
-          - Request Body, ResponseEntity, and DTO: spring/rest-api/request-response-dto.md
-          - Layered Architecture: spring/rest-api/layered-architecture.md
-          - DispatcherServlet and Request Flow: spring/rest-api/dispatcher-servlet-and-request-flow.md
-          - Hands-on Employee API Lab: spring/rest-api/employee-api-lab.md
-      - Validation and Exception Handling:
-          - Overview: spring/validation-exception/index.md
-          - Validation DTO: spring/validation-exception/validation-dto.md
-          - Global Exception Handler: spring/validation-exception/global-exception-handler.md
-          - Custom Error Response: spring/validation-exception/custom-error-response.md
-          - HTTP Status Codes: spring/validation-exception/http-status-codes.md
-          - Common Traps: spring/validation-exception/common-traps.md
-      - Data Access with JPA:
-          - Overview: spring/data-jpa/index.md
-          - Entity and Repository: spring/data-jpa/entity-and-repository.md
-          - CrudRepository vs JpaRepository: spring/data-jpa/crudrepository-vs-jparepository.md
-          - Transactional: spring/data-jpa/transactional.md
-          - Lazy vs Eager Loading: spring/data-jpa/lazy-vs-eager-loading.md
-          - N+1 Query Problem: spring/data-jpa/n-plus-one-problem.md
-          - Persistence Context and Lifecycle: spring/data-jpa/persistence-context.md
-          - Relationships and Cascade: spring/data-jpa/relationships.md
-          - Propagation and Isolation: spring/data-jpa/propagation-isolation.md
-          - Optimistic and Pessimistic Locking: spring/data-jpa/locking.md
-          - Queries and Pagination: spring/data-jpa/query-methods.md
-          - Hibernate Performance and Schema: spring/data-jpa/performance-and-schema.md
-          - Employee JPA Lab: spring/data-jpa/employee-jpa-lab.md
-      - Security:
-          - Overview: spring/security/index.md
-          - Authentication vs Authorization: spring/security/authentication-vs-authorization.md
-          - Security Filter Chain: spring/security/security-filter-chain.md
-          - JWT Flow: spring/security/jwt-flow.md
-          - Password Hashing: spring/security/password-hashing.md
-          - Role-Based Access: spring/security/role-based-access.md
-          - Common Security Traps: spring/security/common-security-traps.md
-          - Authentication Internals: spring/security/authentication-internals.md
-          - Bearer Authentication and Resource Server: spring/security/bearer-authentication.md
-          - Access and Refresh Tokens: spring/security/refresh-token-lifecycle.md
-          - Logout and Revocation: spring/security/revocation.md
-          - Sessions CSRF and CORS: spring/security/web-security.md
-          - OAuth 2.0 and OIDC: spring/security/oauth-oidc.md
-          - Employee Security Lab: spring/security/employee-security-lab.md
-      - Testing:
-          - Overview: spring/testing/index.md
-          - Service Unit Test: spring/testing/service-unit-test.md
-          - MockMvc Controller Test: spring/testing/mockmvc-controller-test.md
-          - Repository Test: spring/testing/repository-test.md
-          - Integration Test: spring/testing/integration-test.md
-          - Common Testing Traps: spring/testing/common-testing-traps.md
-          - JUnit Jupiter and Assertions: spring/testing/junit-basics.md
-          - JUnit Lifecycle and Parameterized Tests: spring/testing/junit-lifecycle-parameterized.md
-          - Mockito Core: spring/testing/mockito-core.md
-          - Stubbing Verification and Captors: spring/testing/mockito-stubbing-verification.md
-          - Security Testing: spring/testing/security-testing.md
-          - Testcontainers: spring/testing/testcontainers.md
-          - JaCoCo and CI: spring/testing/coverage-and-ci.md
-          - Employee Testing Lab: spring/testing/employee-testing-lab.md
-      - Production Readiness:
-          - Overview: spring/production/index.md
-          - Profiles: spring/production/profiles.md
-          - Actuator: spring/production/actuator.md
-          - Logging: spring/production/logging.md
-          - External Configuration and Secrets: spring/production/external-configuration.md
-          - External Calls and Timeouts: spring/production/external-calls-timeouts.md
-          - Common Production Traps: spring/production/common-production-traps.md
-      - Interview and System Design:
-          - Overview: spring/interview-system-design/index.md
-          - Request Flow: spring/interview-system-design/request-flow.md
-          - Layered Architecture Review: spring/interview-system-design/layered-architecture-review.md
-          - Design Principles in Spring Boot: spring/interview-system-design/design-principles-in-spring.md
-          - Common Spring Boot Interview Questions: spring/interview-system-design/common-spring-boot-interview-questions.md
-          - Employee Task Project Explanation: spring/interview-system-design/employee-task-project-explanation.md
-
-  - REST API:
-      - Overview: rest-api/index.md
-      - REST Fundamentals: rest-api/rest-fundamentals.md
-      - HTTP Methods: rest-api/http-methods.md
-      - HTTP Status Codes: rest-api/status-codes.md
-      - Idempotency: rest-api/idempotency.md
-      - Pagination, Sorting, and Filtering: rest-api/pagination-sorting-filtering.md
-      - Request and Response Design: rest-api/request-response-design.md
-      - Error Response Design: rest-api/error-response-design.md
-      - Authentication: rest-api/authentication.md
-      - API Versioning: rest-api/api-versioning.md
-      - REST vs SOAP vs GraphQL: rest-api/rest-vs-soap-vs-graphql.md
-      - Employee Task API Design: rest-api/employee-task-api-design.md
-
-  - Microservices and Resilience4j:
-      - Overview: microservices/index.md
-      - Service boundaries: microservices/service-boundaries.md
-      - Communication and contracts: microservices/communication-contracts.md
-      - Discovery, load balancing and gateway: microservices/discovery-gateway.md
-      - Configuration: microservices/configuration.md
-      - Distributed consistency: microservices/distributed-consistency.md
-      - Timeouts and deadlines: microservices/timeouts-deadlines.md
-      - Circuit breaker: microservices/circuit-breaker.md
-      - Retry: microservices/retry.md
-      - Bulkhead: microservices/bulkhead.md
-      - Rate limiter: microservices/rate-limiter.md
-      - Policy composition: microservices/policy-composition.md
-      - Observability: microservices/observability.md
-      - Employee/Task lab: microservices/employee-task-lab.md
-
-  - Redis and Caching:
-      - Overview: redis-caching/index.md
-      - Architecture and request lifecycle: redis-caching/architecture.md
-      - Keys, serialization and Spring Data Redis: redis-caching/keys-serialization.md
-      - Data structures and commands: redis-caching/data-structures.md
-      - TTL and expiration: redis-caching/ttl-expiration.md
-      - Cache patterns: redis-caching/cache-patterns.md
-      - Spring Cache annotations: redis-caching/spring-cache-annotations.md
-      - RedisCacheManager configuration: redis-caching/cache-configuration.md
-      - Invalidation and transactions: redis-caching/cache-consistency.md
-      - Failure handling and bounded fallback: redis-caching/failure-handling.md
-      - Stampede, penetration, avalanche and hot keys: redis-caching/load-problems.md
-      - Memory and eviction: redis-caching/memory-eviction.md
-      - Distributed locking and atomicity: redis-caching/distributed-locking.md
-      - Persistence, Sentinel and Cluster: redis-caching/availability.md
-      - Redis in microservices: redis-caching/microservices.md
-      - Employee department cache lab: redis-caching/employee-cache-lab.md
-
-  - RabbitMQ and Kafka:
-      - Overview: messaging/index.md
-      - Messaging fundamentals: messaging/fundamentals.md
-      - RabbitMQ vs Kafka: messaging/broker-comparison.md
-      - RabbitMQ routing: messaging/rabbitmq-routing.md
-      - Publisher confirms and consumer ACKs: messaging/rabbitmq-reliability.md
-      - Retries and dead letters: messaging/rabbitmq-retries.md
-      - Consumers, prefetch and concurrency: messaging/rabbitmq-consumers.md
-      - Kafka topics, partitions and storage: messaging/kafka-storage.md
-      - Consumer groups, offsets and rebalances: messaging/kafka-consumers.md
-      - Replication, ISR and KRaft: messaging/kafka-replication.md
-      - Producer internals: messaging/kafka-producers.md
-      - Idempotence and transactions: messaging/kafka-transactions.md
-      - Delivery guarantees, outbox and inbox: messaging/delivery-guarantees.md
-      - Spring messaging integration: messaging/spring-messaging.md
-      - Observability and operations: messaging/observability.md
-      - Task notification lab: messaging/task-notification-lab.md
-
-  - GenAI, LLM, RAG and Agentic AI:
-      - Overview: genai/index.md
-      - Foundations: genai/foundations.md
-      - Tokens, Transformer and inference: genai/transformer-inference.md
-      - Training, prompting and fine-tuning: genai/training-prompting.md
-      - Embeddings and vector search: genai/embeddings-vector-search.md
-      - RAG ingestion and retrieval: genai/rag-pipeline.md
-      - RAG quality and evaluation: genai/rag-evaluation.md
-      - Agents and orchestration: genai/agents-orchestration.md
-      - Tool calling and MCP: genai/tools-mcp.md
-      - Security, approvals and failure handling: genai/security-guardrails.md
-      - Production architecture: genai/production-architecture.md
-      - Spring AI integration: genai/spring-ai.md
-      - Employee/Task lab: genai/employee-task-ai-lab.md
-
-  - Docker, Jenkins and CI/CD:
-      - Overview: docker-ci-cd/index.md
-      - Container architecture and lifecycle: docker-ci-cd/containers.md
-      - Docker commands and troubleshooting: docker-ci-cd/docker-commands.md
-      - Ports, networking and DNS: docker-ci-cd/networking.md
-      - Storage, configuration and secrets: docker-ci-cd/storage-config.md
-      - Dockerfile, BuildKit and images: docker-ci-cd/dockerfile-build.md
-      - Compose and microservices: docker-ci-cd/compose.md
-      - CI/CD and Git strategy: docker-ci-cd/ci-cd-git.md
-      - Maven build and test lifecycle: docker-ci-cd/maven.md
-      - Jenkins architecture and pipelines: docker-ci-cd/jenkins.md
-      - Multi-service pipelines and triggers: docker-ci-cd/jenkins-multiservice.md
-      - Quality gates, artifacts and credentials: docker-ci-cd/quality-security.md
-      - Deployment, monitoring and rollback: docker-ci-cd/deployment.md
-      - Employee delivery lab: docker-ci-cd/employee-delivery-lab.md
-
-  - SQL / MySQL:
-      - Overview: sql-mysql/index.md
-      - SQL Basics: sql-mysql/sql-basics.md
-      - Primary Key and Foreign Key: sql-mysql/primary-key-foreign-key.md
-      - Joins: sql-mysql/joins.md
-      - Group By and Having: sql-mysql/group-by-having.md
-      - Indexes: sql-mysql/indexes.md
-      - Transactions and ACID: sql-mysql/transactions-acid.md
-      - Isolation Levels: sql-mysql/isolation-levels.md
-      - Normalization: sql-mysql/normalization.md
-      - Query Optimization: sql-mysql/query-optimization.md
-      - Pagination Queries: sql-mysql/pagination-queries.md
-      - Employee Task Database Design: sql-mysql/employee-task-database-design.md
-      - Subqueries and Set Operations: sql-mysql/subqueries-set-operations.md
-      - Window Functions: sql-mysql/window-functions.md
-      - CTEs and Recursive Queries: sql-mysql/common-table-expressions.md
-      - InnoDB Architecture: sql-mysql/innodb-architecture.md
-      - Locks and Deadlocks: sql-mysql/locking-deadlocks.md
-      - Advanced SQL Practice: sql-mysql/advanced-sql-practice.md
-      - MySQL Lab: sql-mysql/mysql-lab.md
-
-  - ChatGPT: chatgpt/index.md
-
-  - Interview Preparation:
-      - Overview: interview-preparation/index.md
-      - Tell Me About Yourself: interview-preparation/tell-me-about-yourself.md
-      - Current / Previous Project: interview-preparation/explain-current-previous-project.md
-      - Roles and Responsibilities: interview-preparation/roles-and-responsibilities.md
-      - Job Change: interview-preparation/job-change.md
-      - Spring Boot Project: interview-preparation/spring-boot-project.md
-      - Strongest Technical Skill: interview-preparation/strongest-technical-skill.md
-      - Project Challenges: interview-preparation/project-challenges.md
-      - Why Should We Hire You: interview-preparation/why-should-we-hire-you.md
-      - Deloitte Interview Questions: interview-preparation/deloitte-interview-questions.md
-
-  - Behavioral Interview:
-      - Overview: behavioral-interview/index.md
-      - Strengths and Weaknesses: behavioral-interview/strengths-and-weaknesses.md
-      - Conflict with Team: behavioral-interview/conflict-with-team.md
-      - Handled Production Issue: behavioral-interview/handled-production-issue.md
-      - Tight Deadline: behavioral-interview/tight-deadline.md
-      - Learning New Technology: behavioral-interview/learning-new-technology.md
-      - Mistake and Learning: behavioral-interview/mistake-and-learning.md
-      - Leadership and Ownership: behavioral-interview/leadership-and-ownership.md
-      - Salary Expectation: behavioral-interview/salary-expectation.md
-      - Notice Period: behavioral-interview/notice-period.md
-
-  - Quick Revision:
-      - Overview: quick-revision/index.md
-      - Interview Preparation: quick-revision/interview-preparation.md
-      - Behavioral Interview: quick-revision/behavioral-interview.md
-      - Java Core: quick-revision/java-core.md
-      - Spring Boot: quick-revision/spring-boot.md
-      - REST API: quick-revision/rest-api.md
-      - Microservices and Resilience4j: quick-revision/microservices.md
-      - Redis and Caching: quick-revision/redis-caching.md
-      - RabbitMQ and Kafka: quick-revision/messaging.md
-      - GenAI, LLM, RAG and Agentic AI: quick-revision/genai.md
-      - Docker, Jenkins and CI/CD: quick-revision/docker-ci-cd.md
-      - SQL / MySQL: quick-revision/sql-mysql.md
-      - DSA: quick-revision/dsa.md
-      - Java Coding Problems: quick-revision/java-coding-problems.md
-      - Backend System Design: quick-revision/backend-system-design.md
-      - Design Patterns and SOLID: quick-revision/design-patterns-solid.md
-
-  - Interview Practice:
-      - Practice Mode: interview-practice/index.md
-
+          - Overview: messaging/index.md
+          - Messaging fundamentals: messaging/fundamentals.md
+          - RabbitMQ vs Kafka: messaging/broker-comparison.md
+          - RabbitMQ routing: messaging/rabbitmq-routing.md
+          - Publisher confirms and consumer ACKs: messaging/rabbitmq-reliability.md
+          - Retries and dead letters: messaging/rabbitmq-retries.md
+          - Consumers, prefetch and concurrency: messaging/rabbitmq-consumers.md
+          - Kafka topics, partitions and storage: messaging/kafka-storage.md
+          - Consumer groups, offsets and rebalances: messaging/kafka-consumers.md
+          - Replication, ISR and KRaft: messaging/kafka-replication.md
+          - Producer internals: messaging/kafka-producers.md
+          - Idempotence and transactions: messaging/kafka-transactions.md
+          - Delivery guarantees, outbox and inbox: messaging/delivery-guarantees.md
+          - Spring messaging integration: messaging/spring-messaging.md
+          - Observability and operations: messaging/observability.md
+          - Task notification lab: messaging/task-notification-lab.md
+  - Design & Coding:
+      - Overview: learning/design-coding.md
+      - SOLID Principles:
+          - Overview: solid-principles/index.md
+          - Single Responsibility Principle: solid-principles/02-single-responsibility-principle.md
+          - Open Closed Principle: solid-principles/03-open-closed-principle.md
+          - Liskov Substitution Principle: solid-principles/04-liskov-substitution-principle.md
+          - Interface Segregation Principle: solid-principles/05-interface-segregation-principle.md
+          - Dependency Inversion Principle: solid-principles/06-dependency-inversion-principle.md
+      - Design Patterns:
+          - Overview: design-patterns/index.md
+          - Singleton Pattern: design-patterns/01-singleton-pattern.md
+          - Factory Method Pattern: design-patterns/02-factory-method-pattern.md
+          - Builder Pattern: design-patterns/03-builder-pattern.md
+          - Strategy Pattern: design-patterns/04-strategy-pattern.md
+          - Observer Pattern: design-patterns/05-observer-pattern.md
+          - Decorator Pattern: design-patterns/06-decorator-pattern.md
+          - Adapter Pattern: design-patterns/07-adapter-pattern.md
+          - Facade Pattern: design-patterns/08-facade-pattern.md
+          - Proxy Pattern: design-patterns/09-proxy-pattern.md
+          - Template Method Pattern: design-patterns/10-template-method-pattern.md
+          - Chain of Responsibility Pattern: design-patterns/11-chain-of-responsibility-pattern.md
+          - Command Pattern: design-patterns/12-command-pattern.md
+          - State Pattern: design-patterns/13-state-pattern.md
+          - Abstract Factory Pattern: design-patterns/14-abstract-factory-pattern.md
+          - Prototype Pattern: design-patterns/15-prototype-pattern.md
+          - Composite Pattern: design-patterns/16-composite-pattern.md
+          - Bridge Pattern: design-patterns/17-bridge-pattern.md
+          - Iterator Pattern: design-patterns/18-iterator-pattern.md
+          - Additional GoF Patterns: design-patterns/additional-patterns.md
+      - Backend System Design:
+          - Overview: backend-system-design/index.md
+          - HLD vs LLD: backend-system-design/hld-vs-lld.md
+          - Requirements and Capacity: backend-system-design/requirements-capacity.md
+          - Distributed Design Trade-offs: backend-system-design/distributed-design-tradeoffs.md
+          - LLD Method: backend-system-design/lld-method.md
+          - Employee Task LLD: backend-system-design/employee-task-lld.md
+          - Parking Lot LLD: backend-system-design/parking-lot-lld.md
+          - URL Shortener HLD: backend-system-design/url-shortener-design.md
+          - Rate Limiter LLD: backend-system-design/rate-limiter-lld.md
+          - Client-Server Architecture: backend-system-design/client-server-architecture.md
+          - Monolith vs Microservices: backend-system-design/monolith-vs-microservices.md
+          - Scalability Basics: backend-system-design/scalability-basics.md
+          - Load Balancing: backend-system-design/load-balancing.md
+          - Caching: backend-system-design/caching.md
+          - Database Scaling: backend-system-design/database-scaling.md
+          - Async Processing and Queues: backend-system-design/async-processing-queues.md
+          - Rate Limiting: backend-system-design/rate-limiting.md
+          - File Upload Design: backend-system-design/file-upload-design.md
+          - Notification System Design: backend-system-design/notification-system-design.md
+          - Employee Task System Design: backend-system-design/employee-task-system-design.md
+      - DSA:
+          - Overview: dsa/index.md
+          - Complexity Analysis: dsa/01-complexity-analysis.md
+          - Arrays and Strings: dsa/02-arrays-and-strings.md
+          - Linked Lists: dsa/03-linked-lists.md
+          - Stacks and Queues: dsa/04-stacks-and-queues.md
+          - Hashing and Sets: dsa/05-hashing-and-sets.md
+          - Trees and BST: dsa/06-trees-and-bst.md
+          - Heaps and Priority Queues: dsa/07-heaps-and-priority-queues.md
+          - Graphs: dsa/08-graphs.md
+          - Recursion and Backtracking: dsa/09-recursion-and-backtracking.md
+          - Dynamic Programming: dsa/10-dynamic-programming.md
+          - Sorting and Searching: dsa/11-sorting-and-searching.md
+          - Interview Patterns: dsa/12-interview-patterns.md
+      - Java Coding Problems:
+          - Overview: java-coding-problems/index.md
+          - Two Sum: java-coding-problems/two-sum.md
+          - Maximum Subarray: java-coding-problems/maximum-subarray.md
+          - Move Zeroes: java-coding-problems/move-zeroes.md
+          - Reverse String: java-coding-problems/reverse-string.md
+          - Palindrome String: java-coding-problems/palindrome-string.md
+          - Valid Anagram: java-coding-problems/valid-anagram.md
+          - First Non-Repeating Character: java-coding-problems/first-non-repeating-character.md
+          - Valid Parentheses: java-coding-problems/valid-parentheses.md
+          - Binary Search: java-coding-problems/binary-search.md
+          - Reverse Linked List: java-coding-problems/reverse-linked-list.md
+          - Rotate Array: java-coding-problems/rotate-array.md
+          - Frequency Count: java-coding-problems/frequency-count.md
+          - Duplicate Elements: java-coding-problems/duplicate-elements.md
+          - Group Anagrams: java-coding-problems/group-anagrams.md
+          - Middle of Linked List: java-coding-problems/middle-of-linked-list.md
+          - Detect Cycle in Linked List: java-coding-problems/detect-cycle.md
+          - Next Greater Element: java-coding-problems/next-greater-element.md
+          - Tree Traversals: java-coding-problems/tree-traversals.md
+          - Maximum Depth of Binary Tree: java-coding-problems/maximum-depth.md
+          - Lowest Common Ancestor: java-coding-problems/lowest-common-ancestor.md
+          - Two Pointers Pattern: java-coding-problems/two-pointers.md
+          - Sliding Window Pattern: java-coding-problems/sliding-window.md
+          - Recursion and Backtracking Pattern: java-coding-problems/recursion-backtracking.md
+  - AI & Delivery:
+      - Overview: learning/ai-delivery.md
+      - GenAI, LLM, RAG and Agentic AI:
+          - Overview: genai/index.md
+          - Foundations: genai/foundations.md
+          - Tokens, Transformer and inference: genai/transformer-inference.md
+          - Training, prompting and fine-tuning: genai/training-prompting.md
+          - Embeddings and vector search: genai/embeddings-vector-search.md
+          - RAG ingestion and retrieval: genai/rag-pipeline.md
+          - RAG quality and evaluation: genai/rag-evaluation.md
+          - Agents and orchestration: genai/agents-orchestration.md
+          - Tool calling and MCP: genai/tools-mcp.md
+          - Security, approvals and failure handling: genai/security-guardrails.md
+          - Production architecture: genai/production-architecture.md
+          - Spring AI integration: genai/spring-ai.md
+          - Employee/Task lab: genai/employee-task-ai-lab.md
+      - Docker, Jenkins and CI/CD:
+          - Overview: docker-ci-cd/index.md
+          - Container architecture and lifecycle: docker-ci-cd/containers.md
+          - Docker commands and troubleshooting: docker-ci-cd/docker-commands.md
+          - Ports, networking and DNS: docker-ci-cd/networking.md
+          - Storage, configuration and secrets: docker-ci-cd/storage-config.md
+          - Dockerfile, BuildKit and images: docker-ci-cd/dockerfile-build.md
+          - Compose and microservices: docker-ci-cd/compose.md
+          - CI/CD and Git strategy: docker-ci-cd/ci-cd-git.md
+          - Maven build and test lifecycle: docker-ci-cd/maven.md
+          - Jenkins architecture and pipelines: docker-ci-cd/jenkins.md
+          - Multi-service pipelines and triggers: docker-ci-cd/jenkins-multiservice.md
+          - Quality gates, artifacts and credentials: docker-ci-cd/quality-security.md
+          - Deployment, monitoring and rollback: docker-ci-cd/deployment.md
+          - Employee delivery lab: docker-ci-cd/employee-delivery-lab.md
+  - Interview Hub:
+      - Overview: learning/interview.md
+      - Quick Revision:
+          - Overview: quick-revision/index.md
+          - Java Core: quick-revision/java-core.md
+          - Spring Boot: quick-revision/spring-boot.md
+          - REST API: quick-revision/rest-api.md
+          - SQL / MySQL: quick-revision/sql-mysql.md
+          - Microservices and Resilience4j: quick-revision/microservices.md
+          - Redis and Caching: quick-revision/redis-caching.md
+          - RabbitMQ and Kafka: quick-revision/messaging.md
+          - Design Patterns and SOLID: quick-revision/design-patterns-solid.md
+          - Backend System Design: quick-revision/backend-system-design.md
+          - DSA: quick-revision/dsa.md
+          - Java Coding Problems: quick-revision/java-coding-problems.md
+          - GenAI, LLM, RAG and Agentic AI: quick-revision/genai.md
+          - Docker, Jenkins and CI/CD: quick-revision/docker-ci-cd.md
+          - Interview Preparation: quick-revision/interview-preparation.md
+          - Behavioral Interview: quick-revision/behavioral-interview.md
+      - Interview Practice:
+          - Practice Mode: interview-practice/index.md
+      - Technical Interview Prep:
+          - Overview: technical-interview-prep/index.md
+          - Spring Boot Foundations:
+              - Deep Preparation Notes: technical-interview-prep/spring-boot-foundations/deep.md
+              - Compact Interview Notes: technical-interview-prep/spring-boot-foundations/compact.md
+              - Visual Revision: technical-interview-prep/spring-boot-foundations/diagrams.md
+          - Spring MVC and REST APIs:
+              - Deep Preparation Notes: technical-interview-prep/spring-mvc-rest/deep.md
+              - Compact Interview Notes: technical-interview-prep/spring-mvc-rest/compact.md
+              - Visual Revision: technical-interview-prep/spring-mvc-rest/diagrams.md
+          - Spring Data JPA and Transactions:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/spring-data-jpa/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/spring-data-jpa/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/spring-data-jpa/compact.md
+              - Visual Revision: technical-interview-prep/spring-data-jpa/diagrams.md
+          - Spring Security and JWT:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/spring-security-jwt/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/spring-security-jwt/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/spring-security-jwt/compact.md
+              - Visual Revision: technical-interview-prep/spring-security-jwt/diagrams.md
+          - JUnit, Mockito, and Spring Testing:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/spring-testing/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/spring-testing/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/spring-testing/compact.md
+              - Visual Revision: technical-interview-prep/spring-testing/diagrams.md
+          - MySQL:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/mysql/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/mysql/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/mysql/compact.md
+              - Visual Revision: technical-interview-prep/mysql/diagrams.md
+          - Java Multithreading:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/java-multithreading/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/java-multithreading/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/java-multithreading/compact.md
+              - Visual Revision: technical-interview-prep/java-multithreading/diagrams.md
+          - Microservices Architecture and Communication:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/microservices-architecture/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/microservices-architecture/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/microservices-architecture/compact.md
+              - Visual Revision: technical-interview-prep/microservices-architecture/diagrams.md
+          - Redis and Caching:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/redis-caching/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/redis-caching/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/redis-caching/compact.md
+              - Visual Revision: technical-interview-prep/redis-caching/diagrams.md
+          - RabbitMQ and Kafka:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/rabbitmq-kafka/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/rabbitmq-kafka/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/rabbitmq-kafka/compact.md
+              - Visual Revision: technical-interview-prep/rabbitmq-kafka/diagrams.md
+          - Docker and CI/CD:
+              - Deep Preparation:
+                  - Theory: technical-interview-prep/docker-ci-cd/deep.md
+                  - Hands-on Tutorial: technical-interview-prep/docker-ci-cd/tutorial.md
+              - Compact Interview Notes: technical-interview-prep/docker-ci-cd/compact.md
+              - Visual Revision: technical-interview-prep/docker-ci-cd/diagrams.md
+          - Resilience4j:
+              - Deep Preparation Notes: technical-interview-prep/resilience4j/deep.md
+              - Compact Interview Notes: technical-interview-prep/resilience4j/compact.md
+              - Visual Revision: technical-interview-prep/resilience4j/diagrams.md
+          - Custom AI Agent Development: technical-interview-prep/custom-ai-agent-development.md
+      - Interview Preparation:
+          - Overview: interview-preparation/index.md
+          - Tell Me About Yourself: interview-preparation/tell-me-about-yourself.md
+          - Current / Previous Project: interview-preparation/explain-current-previous-project.md
+          - Roles and Responsibilities: interview-preparation/roles-and-responsibilities.md
+          - Job Change: interview-preparation/job-change.md
+          - Spring Boot Project: interview-preparation/spring-boot-project.md
+          - Strongest Technical Skill: interview-preparation/strongest-technical-skill.md
+          - Project Challenges: interview-preparation/project-challenges.md
+          - Why Should We Hire You: interview-preparation/why-should-we-hire-you.md
+          - Deloitte Interview Questions: interview-preparation/deloitte-interview-questions.md
+      - Behavioral Interview:
+          - Overview: behavioral-interview/index.md
+          - Strengths and Weaknesses: behavioral-interview/strengths-and-weaknesses.md
+          - Conflict with Team: behavioral-interview/conflict-with-team.md
+          - Handled Production Issue: behavioral-interview/handled-production-issue.md
+          - Tight Deadline: behavioral-interview/tight-deadline.md
+          - Learning New Technology: behavioral-interview/learning-new-technology.md
+          - Mistake and Learning: behavioral-interview/mistake-and-learning.md
+          - Leadership and Ownership: behavioral-interview/leadership-and-ownership.md
+          - Salary Expectation: behavioral-interview/salary-expectation.md
+          - Notice Period: behavioral-interview/notice-period.md
   - Study Tracker:
       - Overview: study-tracker/index.md
       - Java Progress: study-tracker/java-progress.md
       - Spring Boot Progress: study-tracker/spring-boot-progress.md
       - REST API Progress: study-tracker/rest-api-progress.md
+      - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
       - Microservices Progress: study-tracker/microservices-progress.md
       - Redis and Caching Progress: study-tracker/redis-caching-progress.md
       - Messaging Progress: study-tracker/messaging-progress.md
-      - GenAI Progress: study-tracker/genai-progress.md
-      - Docker and CI/CD Progress: study-tracker/docker-ci-cd-progress.md
-      - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
-      - DSA Progress: study-tracker/dsa-progress.md
-      - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md
       - Design Patterns and SOLID Progress: study-tracker/design-patterns-solid-progress.md
       - Backend System Design Progress: study-tracker/backend-system-design-progress.md
+      - DSA Progress: study-tracker/dsa-progress.md
+      - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md
+      - GenAI Progress: study-tracker/genai-progress.md
+      - Docker and CI/CD Progress: study-tracker/docker-ci-cd-progress.md
       - Interview Answers Progress: study-tracker/interview-answers-progress.md
-
-  - DSA:
-      - Overview: dsa/index.md
-      - Complexity Analysis: dsa/01-complexity-analysis.md
-      - Arrays and Strings: dsa/02-arrays-and-strings.md
-      - Linked Lists: dsa/03-linked-lists.md
-      - Stacks and Queues: dsa/04-stacks-and-queues.md
-      - Hashing and Sets: dsa/05-hashing-and-sets.md
-      - Trees and BST: dsa/06-trees-and-bst.md
-      - Heaps and Priority Queues: dsa/07-heaps-and-priority-queues.md
-      - Graphs: dsa/08-graphs.md
-      - Recursion and Backtracking: dsa/09-recursion-and-backtracking.md
-      - Dynamic Programming: dsa/10-dynamic-programming.md
-      - Sorting and Searching: dsa/11-sorting-and-searching.md
-      - Interview Patterns: dsa/12-interview-patterns.md
-
-  - Java Coding Problems:
-      - Overview: java-coding-problems/index.md
-      - Two Sum: java-coding-problems/two-sum.md
-      - Maximum Subarray: java-coding-problems/maximum-subarray.md
-      - Move Zeroes: java-coding-problems/move-zeroes.md
-      - Reverse String: java-coding-problems/reverse-string.md
-      - Palindrome String: java-coding-problems/palindrome-string.md
-      - Valid Anagram: java-coding-problems/valid-anagram.md
-      - First Non-Repeating Character: java-coding-problems/first-non-repeating-character.md
-      - Valid Parentheses: java-coding-problems/valid-parentheses.md
-      - Binary Search: java-coding-problems/binary-search.md
-      - Reverse Linked List: java-coding-problems/reverse-linked-list.md
-      - Rotate Array: java-coding-problems/rotate-array.md
-      - Frequency Count: java-coding-problems/frequency-count.md
-      - Duplicate Elements: java-coding-problems/duplicate-elements.md
-      - Group Anagrams: java-coding-problems/group-anagrams.md
-      - Middle of Linked List: java-coding-problems/middle-of-linked-list.md
-      - Detect Cycle in Linked List: java-coding-problems/detect-cycle.md
-      - Next Greater Element: java-coding-problems/next-greater-element.md
-      - Tree Traversals: java-coding-problems/tree-traversals.md
-      - Maximum Depth of Binary Tree: java-coding-problems/maximum-depth.md
-      - Lowest Common Ancestor: java-coding-problems/lowest-common-ancestor.md
-      - Two Pointers Pattern: java-coding-problems/two-pointers.md
-      - Sliding Window Pattern: java-coding-problems/sliding-window.md
-      - Recursion and Backtracking Pattern: java-coding-problems/recursion-backtracking.md
-
-  - Backend System Design:
-      - Overview: backend-system-design/index.md
-      - HLD vs LLD: backend-system-design/hld-vs-lld.md
-      - Requirements and Capacity: backend-system-design/requirements-capacity.md
-      - Distributed Design Trade-offs: backend-system-design/distributed-design-tradeoffs.md
-      - LLD Method: backend-system-design/lld-method.md
-      - Employee Task LLD: backend-system-design/employee-task-lld.md
-      - Parking Lot LLD: backend-system-design/parking-lot-lld.md
-      - URL Shortener HLD: backend-system-design/url-shortener-design.md
-      - Rate Limiter LLD: backend-system-design/rate-limiter-lld.md
-      - Client-Server Architecture: backend-system-design/client-server-architecture.md
-      - Monolith vs Microservices: backend-system-design/monolith-vs-microservices.md
-      - Scalability Basics: backend-system-design/scalability-basics.md
-      - Load Balancing: backend-system-design/load-balancing.md
-      - Caching: backend-system-design/caching.md
-      - Database Scaling: backend-system-design/database-scaling.md
-      - Async Processing and Queues: backend-system-design/async-processing-queues.md
-      - Rate Limiting: backend-system-design/rate-limiting.md
-      - File Upload Design: backend-system-design/file-upload-design.md
-      - Notification System Design: backend-system-design/notification-system-design.md
-      - Employee Task System Design: backend-system-design/employee-task-system-design.md
-
+  - ChatGPT: chatgpt/index.md
   - Help: help.md

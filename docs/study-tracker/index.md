@@ -24,20 +24,16 @@ Your progress is saved in this browser using local storage. It is useful for dai
 
 ## Progress Pages
 
-- [Java Progress](java-progress.md)
-- [Spring Boot Progress](spring-boot-progress.md)
-- [REST API Progress](rest-api-progress.md)
-- [Microservices Progress](microservices-progress.md)
-- [Redis and Caching Progress](redis-caching-progress.md)
-- [Messaging Progress](messaging-progress.md)
-- [GenAI Progress](genai-progress.md)
-- [Docker and CI/CD Progress](docker-ci-cd-progress.md)
-- [SQL / MySQL Progress](sql-mysql-progress.md)
-- [DSA Progress](dsa-progress.md)
-- [Java Coding Problems Progress](java-coding-problems-progress.md)
-- [Design Patterns and SOLID Progress](design-patterns-solid-progress.md)
-- [Backend System Design Progress](backend-system-design-progress.md)
-- [Interview Answers Progress](interview-answers-progress.md)
+| Track | Progress pages |
+|---|---|
+| Java | [Java Progress](java-progress.md) |
+| Spring & Data | [Spring Boot](spring-boot-progress.md), [REST API](rest-api-progress.md), [SQL / MySQL](sql-mysql-progress.md) |
+| Distributed Systems | [Microservices](microservices-progress.md), [Redis and Caching](redis-caching-progress.md), [Messaging](messaging-progress.md) |
+| Design & Coding | [Patterns and SOLID](design-patterns-solid-progress.md), [Backend System Design](backend-system-design-progress.md), [DSA](dsa-progress.md), [Java Coding Problems](java-coding-problems-progress.md) |
+| AI & Delivery | [GenAI](genai-progress.md), [Docker and CI/CD](docker-ci-cd-progress.md) |
+| Interview | [Interview Answers](interview-answers-progress.md) |
+
+The dashboard counts unique linked topic pages. A topic referenced by several checklist rows contributes once to the overall total. Each track shows its own distinct topics. Older checklist marks remain stored under the same page paths.
 
 ## Completion Rule
 

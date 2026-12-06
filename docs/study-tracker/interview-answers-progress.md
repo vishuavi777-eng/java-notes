@@ -40,3 +40,7 @@
 - [ ] I can give one real project example.
 - [ ] I can explain business impact.
 - [ ] I can avoid fake or overconfident statements.
+
+## Additional interview questions
+
+- [ ] [Deloitte interview questions](../interview-preparation/deloitte-interview-questions.md)

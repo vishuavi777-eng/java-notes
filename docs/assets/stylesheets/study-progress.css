@@ -153,7 +153,7 @@
 
 .study-dashboard__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 0.8rem;
   margin-top: 1rem;
 }
@@ -485,3 +485,8 @@
     justify-content: flex-start;
   }
 }
+
+.study-dashboard__group { margin-top: 1.15rem; }
+.md-typeset .study-dashboard__group-title { font-size: .85rem; font-weight: 700; margin: .3rem 0; }
+.study-dashboard__group .study-dashboard__grid { margin-top: .45rem; }
+.study-dashboard-card:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }

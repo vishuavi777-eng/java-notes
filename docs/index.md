@@ -1,181 +1,121 @@
-# Vishwambhar Patil Interview Notes
+# Vishwambhar Patil — Technical Notes
 
 <span data-hide-page-complete="true"></span>
 
-This site is a structured interview preparation guide for Java, Spring Boot, REST APIs, SQL/MySQL, DSA, backend system design, and project-based interview answers.
-
-It is written in simple English so the notes can be revised quickly and spoken naturally in interviews.
+Senior Java backend interview preparation, organized by learning paths, practical labs and fast revision. Learn the mechanism, try an example, and practice explaining the trade-off in simple English.
 
 ## Start Here
 
-| Goal | Use This Section |
-| --- | --- |
-| Revise before interview | [Quick Revision](quick-revision/index.md) |
-| Prepare self-introduction and HR questions | [Interview Preparation](interview-preparation/index.md) |
-| Practice behavioral questions | [Behavioral Interview](behavioral-interview/index.md) |
-| Explain your Spring Boot project | [Employee Task Project Explanation](spring/interview-system-design/employee-task-project-explanation.md) |
-| Practice coding rounds | [Java Coding Problems](java-coding-problems/index.md) |
+<div class="grid cards" markdown>
+
+-   **Learn a topic**
+
+    Explore the six focused learning tracks below, from Java basics to distributed systems and AI.
+
+    [Browse the roadmap](#main-study-roadmap)
+
+-   **Revise before an interview**
+
+    Short, speakable answers across every major technical module.
+
+    [Quick Revision](quick-revision/index.md)
+
+-   **Practice aloud**
+
+    Filter questions by skill, topic, difficulty and confidence; reveal the answer after speaking.
+
+    [Interview Practice](interview-practice/index.md)
+
+-   **Track your study**
+
+    See unfinished topics by learning track, mark completion and export or import your progress.
+
+    [Study Tracker](study-tracker/index.md)
+
+</div>
 
 ## Main Study Roadmap
 
-### 1. Java Foundation
+<span id="1-java-foundation"></span><span id="2-java-interview-depth"></span><span id="3-backend-development"></span><span id="4-design-and-code-quality"></span><span id="5-dsa-and-coding"></span>
 
-Build the base first. These topics help in almost every Java interview.
+<div class="grid cards" markdown>
 
-- [Variables and Data Types](java/01-variables-and-data-types.md)
-- [Type Conversion and Casting](java/02-type-conversion-and-casting.md)
-- [Operators](java/03-operators.md)
-- [Control Flow](java/04-control-flow.md)
-- [Methods and Stack Frames](java/06-methods-and-stack-frames.md)
-- [Constructors](java/08-constructors.md)
-- [Static vs Instance](java/09-static-vs-instance.md)
-- [Final Keyword](java/10-final-keyword.md)
-- [Access Modifiers](java/11-access-modifiers.md)
+-   **01 · Java**
 
-### 2. Java Interview Depth
+    Language fundamentals, OOP, JVM, collections, streams, exceptions, concurrency and modern Java.
 
-Use these sections to answer deeper Java questions with internal working and traps.
+    [Java learning path](learning/java.md) · [Revise](quick-revision/java-core.md)
 
-- [JVM Internals](java/jvm/index.md)
-- [OOP](java/oop/index.md)
-- [String, StringBuilder, and StringBuffer](java/13-string-stringbuilder-stringbuffer.md)
-- [Collections Framework](java/collections-framework/index.md)
-- [Stream API](java/stream-api/index.md)
-- [Exception Handling](java/exception-handling/index.md)
-- [Multithreading](java/multithreading/index.md)
+-   **02 · Spring & Data**
 
-### 3. Backend Development
+    Spring Boot, REST, JPA, transactions, security, testing, SQL/MySQL.
 
-These sections prepare you for Java backend and Spring Boot developer interviews.
+    [Backend learning path](learning/backend.md) · [Revise Spring](quick-revision/spring-boot.md)
 
-- [Spring Boot](spring/index.md)
-- [REST API](rest-api/index.md)
-- [Microservices and Resilience4j](microservices/index.md)
-- [Redis and Caching](redis-caching/index.md)
-- [RabbitMQ and Kafka](messaging/index.md)
-- [GenAI, LLM, RAG and Agentic AI](genai/index.md)
-- [Docker, Jenkins and CI/CD](docker-ci-cd/index.md)
-- [SQL / MySQL](sql-mysql/index.md)
-- [Backend System Design (HLD and LLD)](backend-system-design/index.md)
+-   **03 · Distributed Systems**
 
-### 4. Design and Code Quality
+    Microservices, Resilience4j, Redis, RabbitMQ and Kafka.
 
-Use these sections when interviewers ask about clean code, maintainability, and design decisions.
+    [Distributed systems path](learning/distributed.md) · [Revise](quick-revision/microservices.md)
 
-- [SOLID Principles](solid-principles/index.md)
-- [Design Patterns](design-patterns/index.md)
+-   **04 · Design & Coding**
 
-### 5. DSA and Coding
+    SOLID, patterns, HLD/LLD, DSA and coding problems.
 
-Use DSA for concepts and Java Coding Problems for hands-on implementation.
+    [Design and coding path](learning/design-coding.md) · [Revise design](quick-revision/backend-system-design.md)
 
-- [DSA Roadmap](dsa/index.md)
-- [Java Coding Problems](java-coding-problems/index.md)
+-   **05 · AI & Delivery**
+
+    GenAI, LLM internals, RAG, Agentic AI, Docker, Jenkins and CI/CD.
+
+    [AI and delivery path](learning/ai-delivery.md) · [Revise AI](quick-revision/genai.md)
+
+-   **06 · Interview Hub**
+
+    Deep preparation, diagrams, labs, project explanation, HR and managerial questions.
+
+    [Interview hub](learning/interview.md) · [Practice](interview-practice/index.md)
+
+</div>
 
 ## Project-Based Preparation
 
-Your strongest interview story should connect your real experience with backend design.
-
 ### Diet Engine / Diet Automation System
 
-Use this project to explain:
+Use actual experience: backend business rules, algorithms, mobile integration, admin dashboards, call allocation and database flow. Explain decisions and impact honestly.
 
-- backend business logic
-- diet rules and automation
-- database flow
-- admin dashboards
-- mobile app integration
-- customer support call automation
-
-Start with:
-
-- [Explain Current / Previous Project](interview-preparation/explain-current-previous-project.md)
-- [Project Challenges](interview-preparation/project-challenges.md)
-- [Strongest Technical Skill](interview-preparation/strongest-technical-skill.md)
+[Current / previous project](interview-preparation/explain-current-previous-project.md) · [Project challenges](interview-preparation/project-challenges.md) · [Strongest technical skill](interview-preparation/strongest-technical-skill.md)
 
 ### Employee Task / Call Allocation System
 
-Use this project to explain your current Java and Spring Boot backend preparation.
+Follow one consistent example across the backend stack. Select the matching lab; these are independent teaching projects rather than one deployed production system.
 
-- [Spring Boot Project Answer](interview-preparation/spring-boot-project.md)
-- [Employee Task Project Explanation](spring/interview-system-design/employee-task-project-explanation.md)
-- [Employee Task API Design](rest-api/employee-task-api-design.md)
-- [Employee Task Database Design](sql-mysql/employee-task-database-design.md)
-- [Employee Task System Design](backend-system-design/employee-task-system-design.md)
+| Learn | Practical reference |
+|---|---|
+| API and persistence | [Employee API](rest-api/employee-task-api-design.md), [Database design](sql-mysql/employee-task-database-design.md), [JPA tutorial](technical-interview-prep/spring-data-jpa/tutorial.md) |
+| Security and tests | [Security lab](spring/security/employee-security-lab.md), [Testing lab](spring/testing/employee-testing-lab.md) |
+| Distributed system | [Microservices lab](microservices/employee-task-lab.md), [Redis lab](redis-caching/employee-cache-lab.md), [Messaging lab](messaging/task-notification-lab.md) |
+| Design and AI | [Employee/Task LLD](backend-system-design/employee-task-lld.md), [AI lab](genai/employee-task-ai-lab.md) |
+| Delivery | [Docker/Jenkins lab](docker-ci-cd/employee-delivery-lab.md) |
 
 ## Interview Practice Flow
 
-Follow this order if you have limited time:
-
-1. [Quick Revision](quick-revision/index.md)
-2. [Tell Me About Yourself](interview-preparation/tell-me-about-yourself.md)
-3. [Explain Current / Previous Project](interview-preparation/explain-current-previous-project.md)
-4. [Explain Spring Boot Project](interview-preparation/spring-boot-project.md)
-5. [Spring Boot Quick Revision](quick-revision/spring-boot.md)
-6. [REST API Quick Revision](quick-revision/rest-api.md)
-7. [SQL / MySQL Quick Revision](quick-revision/sql-mysql.md)
-8. [Java Coding Problems Quick Revision](quick-revision/java-coding-problems.md)
-9. [Behavioral Interview](behavioral-interview/index.md)
+1. [Quick Revision](quick-revision/index.md) — review the topics in your target role.
+2. [Interview Practice](interview-practice/index.md) — answer aloud without memorizing scripts.
+3. [Project explanation](spring/interview-system-design/employee-task-project-explanation.md) — explain architecture and your own contribution.
+4. [Behavioral Interview](behavioral-interview/index.md) — prepare concrete examples.
+5. [Study Tracker](study-tracker/index.md) — revisit weak topics.
 
 ## What to Focus On
 
-### For Java / Spring Boot Roles
+<span id="for-java-spring-boot-roles"></span><span id="for-backend-full-stack-roles"></span><span id="for-coding-rounds"></span>
 
-- Core Java and OOP.
-- Collections and HashMap internals.
-- Exception handling.
-- Multithreading basics.
-- Spring Boot layered architecture.
-- REST APIs, DTOs, validation, exception handling.
-- JPA, transactions, lazy loading, and N+1 query problem.
-
-### For Backend / Full Stack Roles
-
-- REST API design.
-- SQL joins, indexes, transactions, and query optimization.
-- Backend system design basics.
-- Authentication and authorization.
-- Production readiness.
-- Project explanation with business impact.
-
-### For Coding Rounds
-
-- Arrays and strings.
-- HashMap and HashSet.
-- Two pointers.
-- Sliding window.
-- Stack.
-- Linked list.
-- Binary search.
-- Tree recursion.
+For senior Java roles, prioritize Java internals, Spring/JPA, transactions, SQL, distributed consistency, resilience and system design. For coding rounds, use the [DSA roadmap](dsa/index.md) and [Java coding problems](java-coding-problems/index.md). For AI-focused roles, understand model/retrieval internals and the agent security boundary.
 
 ## Revision Checklist
 
-Before an interview, ask yourself:
-
-- Can I explain this topic in simple English?
-- Can I give one example from my project?
-- Can I mention one common trap?
-- Can I explain the trade-off?
-- Can I write a small Java code example?
-- Can I connect the answer to backend work?
+Can you define the concept, explain why it matters, describe an example, identify a trap and speak about trade-offs?
 
 ## Build and Publish
 
-Local build:
-
-```bash
-mkdocs build
-```
-
-Strict verification:
-
-```bash
-mkdocs build --strict
-```
-
-Publish to GitHub Pages:
-
-```bash
-mkdocs gh-deploy
-```
+See [Help](help.md) for local build and verification commands. Publication is separate from reviewing and testing the source.

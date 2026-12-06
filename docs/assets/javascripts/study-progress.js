@@ -28,20 +28,20 @@
     "/behavioral-interview/",
   ];
   const TRACKER_PAGES = [
-    { label: "Java", href: "java-progress/" },
-    { label: "Spring Boot", href: "spring-boot-progress/" },
-    { label: "REST API", href: "rest-api-progress/" },
-    { label: "Microservices and Resilience4j", href: "microservices-progress/" },
-    { label: "Redis and Caching", href: "redis-caching-progress/" },
-    { label: "RabbitMQ and Kafka", href: "messaging-progress/" },
-    { label: "GenAI, LLM, RAG and Agentic AI", href: "genai-progress/" },
-    { label: "Docker, Jenkins and CI/CD", href: "docker-ci-cd-progress/" },
-    { label: "SQL / MySQL", href: "sql-mysql-progress/" },
-    { label: "DSA", href: "dsa-progress/" },
-    { label: "Java Coding Problems", href: "java-coding-problems-progress/" },
-    { label: "Design Patterns and SOLID", href: "design-patterns-solid-progress/" },
-    { label: "Backend System Design", href: "backend-system-design-progress/" },
-    { label: "Interview Answers", href: "interview-answers-progress/" },
+    { label: "Java", href: "java-progress/", group: "Java" },
+    { label: "Spring Boot", href: "spring-boot-progress/", group: "Spring & Data" },
+    { label: "REST API", href: "rest-api-progress/", group: "Spring & Data" },
+    { label: "SQL / MySQL", href: "sql-mysql-progress/", group: "Spring & Data" },
+    { label: "Microservices and Resilience4j", href: "microservices-progress/", group: "Distributed Systems" },
+    { label: "Redis and Caching", href: "redis-caching-progress/", group: "Distributed Systems" },
+    { label: "RabbitMQ and Kafka", href: "messaging-progress/", group: "Distributed Systems" },
+    { label: "Design Patterns and SOLID", href: "design-patterns-solid-progress/", group: "Design & Coding" },
+    { label: "Backend System Design", href: "backend-system-design-progress/", group: "Design & Coding" },
+    { label: "DSA", href: "dsa-progress/", group: "Design & Coding" },
+    { label: "Java Coding Problems", href: "java-coding-problems-progress/", group: "Design & Coding" },
+    { label: "GenAI, LLM, RAG and Agentic AI", href: "genai-progress/", group: "AI & Delivery" },
+    { label: "Docker, Jenkins and CI/CD", href: "docker-ci-cd-progress/", group: "AI & Delivery" },
+    { label: "Interview Answers", href: "interview-answers-progress/", group: "Interview" },
   ];
 
   function pathFromUrl(url) {
@@ -308,7 +308,7 @@
       return;
     }
 
-    const headings = Array.from(article.querySelectorAll("h2"));
+    const headings = Array.from(article.querySelectorAll("h2")).filter(heading => !heading.closest(".study-dashboard"));
     headings.forEach((heading) => {
       const boxes = [];
       let node = heading.nextElementSibling;
@@ -413,32 +413,33 @@
       (checkbox, index) => {
         const linkedPagePath = linkedPagePathForCheckbox(checkbox, pageUrl);
         if (linkedPagePath) {
-          return isPageCompleteForPath(linkedPagePath);
+          return { key: pageCompleteKeyForPath(linkedPagePath), done: isPageCompleteForPath(linkedPagePath) };
         }
 
         const label = checkbox.closest("li")?.textContent?.trim() || "";
         const savedValue = window.localStorage.getItem(keyFor(path, index, label));
-        return savedValue === "true";
+        return { key: keyFor(path, index, label), done: savedValue === "true" };
       }
     );
+  }
+
+  // Dashboard counts unique completion keys, not repeated checklist rows.
+  function summarizeUnique(items) {
+    const unique = new Map(items.map(item => [item.key, item.done]));
+    const total = unique.size;
+    const done = Array.from(unique.values()).filter(Boolean).length;
+    return { done, total, percent: percent(done, total) };
   }
 
   async function trackerSummary(page) {
     const url = new URL(page.href, window.location.href);
     const path = pathFromUrl(url);
     const response = await fetch(url.pathname);
+    if (!response.ok) throw new Error("Tracker page unavailable");
     const html = await response.text();
-    const completed = parseRemoteCheckboxes(html, path, url.href);
-    const total = completed.length;
-    const done = completed.filter(Boolean).length;
-
-    return {
-      ...page,
-      done,
-      total,
-      percent: percent(done, total),
-      url: url.pathname,
-    };
+    const items = parseRemoteCheckboxes(html, path, url.href);
+    if (!items.length) throw new Error("Tracker page has no checklist");
+    return { ...page, ...summarizeUnique(items), items, url: url.pathname };
   }
 
   function isTrackerOverview() {
@@ -572,64 +573,68 @@
     });
   }
 
+  let dashboardGeneration = 0;
   async function renderTrackerDashboard() {
-    if (!isTrackerOverview()) {
-      return;
-    }
-
+    const generation = ++dashboardGeneration;
+    if (!isTrackerOverview()) return;
     const article = document.querySelector(".md-content__inner");
     const firstHeading = article?.querySelector("h1");
-    if (!article || !firstHeading) {
-      return;
-    }
-
+    if (!article || !firstHeading) return;
     let dashboard = article.querySelector(".study-dashboard");
     if (!dashboard) {
       dashboard = document.createElement("section");
       dashboard.className = "study-dashboard";
+      dashboard.setAttribute("aria-label", "Progress by learning track");
       firstHeading.insertAdjacentElement("afterend", dashboard);
     }
-
-    dashboard.innerHTML = "<p>Loading progress...</p>";
-
-    try {
-      const summaries = await Promise.all(TRACKER_PAGES.map(trackerSummary));
-      const total = summaries.reduce((sum, item) => sum + item.total, 0);
-      const done = summaries.reduce((sum, item) => sum + item.done, 0);
-      const totalPercent = percent(done, total);
-
-      dashboard.innerHTML = `
-        <div class="study-dashboard__summary">
-          <strong>Total Progress</strong>
-          <span>${done}/${total} complete (${totalPercent}%)</span>
-        </div>
-      `;
-      dashboard.appendChild(makeProgressBar(totalPercent));
-
+    dashboard.innerHTML = '<p role="status">Loading progress...</p>';
+    const results = await Promise.allSettled(TRACKER_PAGES.map(trackerSummary));
+    if (generation !== dashboardGeneration || !dashboard.isConnected || !isTrackerOverview()) return;
+    const summaries = results.flatMap((result, index) =>
+      result.status === "fulfilled" ? [result.value] : [{
+        ...TRACKER_PAGES[index],
+        url: new URL(TRACKER_PAGES[index].href, window.location.href).pathname,
+        unavailable: true, items: []
+      }]);
+    const available = summaries.filter(item => !item.unavailable);
+    const overall = summarizeUnique(available.flatMap(item => item.items));
+    const partial = summaries.some(item => item.unavailable);
+    dashboard.innerHTML = `
+      <div class="study-dashboard__summary">
+        <strong>${partial ? "Available progress (partial)" : "Unique topics completed"}</strong>
+        <span>${overall.done}/${overall.total} (${overall.percent}%)</span>
+      </div>`;
+    dashboard.appendChild(makeProgressBar(overall.percent));
+    if (partial) {
+      const warning = document.createElement("p");
+      warning.textContent = "Some trackers could not load. Open them directly or refresh; saved progress is unchanged.";
+      dashboard.appendChild(warning);
+    }
+    for (const group of new Set(summaries.map(item => item.group))) {
+      const members = summaries.filter(item => item.group === group);
+      const summary = summarizeUnique(members.flatMap(item => item.items));
+      const section = document.createElement("section");
+      section.className = "study-dashboard__group";
+      const heading = document.createElement("h2");
+      heading.className = "study-dashboard__group-title";
+      heading.textContent = `${group} · ${summary.done}/${summary.total}${members.some(item => item.unavailable) ? " (partial)" : ""}`;
+      section.appendChild(heading);
       const grid = document.createElement("div");
       grid.className = "study-dashboard__grid";
-
-      summaries.forEach((item) => {
+      for (const item of members) {
         const card = document.createElement("a");
-        card.className =
-          item.done === item.total && item.total > 0
-            ? "study-dashboard-card is-complete"
-            : "study-dashboard-card";
+        card.className = !item.unavailable && item.done === item.total && item.total > 0
+          ? "study-dashboard-card is-complete" : "study-dashboard-card";
         card.href = item.url;
         card.innerHTML = `
           <span class="study-dashboard-card__title">${item.label}</span>
-          <span class="study-dashboard-card__value">
-            ${item.done}/${item.total} (${item.percent}%)
-          </span>
-        `;
-        card.appendChild(makeProgressBar(item.percent));
+          <span class="study-dashboard-card__value">${item.unavailable
+            ? "Open tracker" : `${item.done}/${item.total} (${item.percent}%)`}</span>`;
+        if (!item.unavailable) card.appendChild(makeProgressBar(item.percent));
         grid.appendChild(card);
-      });
-
-      dashboard.appendChild(grid);
-    } catch (error) {
-      dashboard.innerHTML =
-        "<p>Progress dashboard could not load. Page-level tracking still works.</p>";
+      }
+      section.appendChild(grid);
+      dashboard.appendChild(section);
     }
   }
 

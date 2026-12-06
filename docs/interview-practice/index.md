@@ -2,7 +2,7 @@
 
 <span data-hide-page-complete="true"></span>
 
-Use this page for active interview practice. Select a skill and level, pick a random question, answer it out loud, then reveal the answer.
+Use this page for active interview practice. Select a skill, topic, level and status. Pick a random question, answer out loud, then reveal the answer. The bank includes the full refactored roadmap, including distributed systems, patterns, AI and delivery. Existing confidence marks remain saved.
 
 <div id="interview-practice-app"></div>
 

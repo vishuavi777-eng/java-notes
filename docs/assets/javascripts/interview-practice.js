@@ -13,7 +13,8 @@
   }
 
   function getConfidence(id) {
-    return window.localStorage.getItem(storageKey(id)) || "unanswered";
+    const value = window.localStorage.getItem(storageKey(id));
+    return Object.hasOwn(CONFIDENCE, value) ? value : "unanswered";
   }
 
   function setConfidence(id, value) {
@@ -243,7 +244,10 @@
       const question = currentQuestion();
       const filtered = filteredQuestions(state);
 
+      const answerButton = root.querySelector("[data-practice-action='answer']");
+      answerButton.disabled = !question || filtered.length === 0;
       if (!question || filtered.length === 0) {
+        answerButton.textContent = "Show Answer";
         card.innerHTML = `
           <div class="practice-empty">
             <strong>No question found for this filter.</strong>
@@ -295,6 +299,12 @@
     }
 
     function render() {
+      const filtered = filteredQuestions(state);
+      if (!filtered.some(item => item.id === state.currentId)) {
+        state.currentId = pickRandom(filtered, state.currentId)?.id || null;
+        state.answerVisible = false;
+      }
+      if (state.currentId) window.localStorage.setItem(LAST_QUESTION_KEY, state.currentId);
       renderStats();
       renderQuestion();
     }

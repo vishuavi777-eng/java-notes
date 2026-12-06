@@ -6,20 +6,17 @@ The site is built with MkDocs and covers Java fundamentals, JVM internals, colle
 
 ## Content Structure
 
-```text
-docs/
-  java/
-    jvm/
-    collections-framework/
-    stream-api/
-    multithreading/
-    exception-handling/
-    oop/
-  design-patterns/
-  solid-principles/
-  dsa/
-  spring/
-```
+| Learning track | Main content |
+|---|---|
+| Java | Language, OOP, JVM, collections, streams, concurrency |
+| Spring & Data | Spring Boot, REST, JPA, security, testing, SQL/MySQL |
+| Distributed Systems | Microservices, Resilience4j, Redis, RabbitMQ and Kafka |
+| Design & Coding | SOLID, patterns, HLD/LLD, DSA and Java coding problems |
+| AI & Delivery | GenAI/LLM/RAG/agents, Docker, Jenkins and CI/CD |
+| Interview Hub | Quick revision, practice, deep guides, project and behavioral answers |
+| Study Tracker | Page-based completion, grouped dashboards and progress backup |
+
+The homepage and learning tracks are under `docs/`; examples in `examples/` are independent training projects. Navigation groups do not change existing document URLs. Run `python3 scripts/quality_audit.py` and `node scripts/check_study_ui.cjs` for static/source checks, then the strict site build. See [FINAL_QUALITY_AUDIT.md](FINAL_QUALITY_AUDIT.md) for release gates.
 
 Most notes follow this format:
 
@@ -98,4 +95,4 @@ This command builds the documentation and pushes the generated site to the `gh-p
 - Generated output goes to `site/`.
 - `site/` is ignored and should not be committed.
 - `.DS_Store` is ignored and should not be committed.
-- Dependency versions are pinned in `requirements.txt`.
+- Dependency version ranges are specified in `requirements.txt`.
