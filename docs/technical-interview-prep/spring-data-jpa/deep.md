@@ -1,5 +1,7 @@
 # Spring Data JPA and Transactions — Deep Preparation
 
+[Canonical JPA roadmap and detailed lessons](../../spring/data-jpa/index.md) · [Checked-in Employee JPA lab](../../spring/data-jpa/employee-jpa-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Transaction diagram](diagrams.md)
 
 Use the [Employee and Department lab](tutorial.md) as you read. You can see the SQL for an update made without a second `save()`, roll back an update after it has been flushed, and compare two ways to read each employee's department.

@@ -404,3 +404,7 @@ See [STREAM_API_AUDIT.md](STREAM_API_AUDIT.md) for the concept-level audit, 7 re
 ## Milestone 5 — Spring Framework and Spring Boot
 
 See [SPRING_FOUNDATIONS_MVC_AUDIT.md](SPRING_FOUNDATIONS_MVC_AUDIT.md) for the concept-level audit, 16 rewritten lessons, 4 new lessons, 4 diagrams, separate Employee API example and verification limitations. JPA, transactions, security and testing remain separate milestones. Baseline inventory above remains historical.
+
+## Milestone 6 — Spring Data JPA, Hibernate and Transaction Management
+
+See [JPA_TRANSACTIONS_AUDIT.md](JPA_TRANSACTIONS_AUDIT.md) for the concept-level audit, six rewritten lessons, seven new lessons, five diagrams and checked-in Employee JPA lab with assertions. Runtime limitations are recorded. Baseline inventory above remains historical.

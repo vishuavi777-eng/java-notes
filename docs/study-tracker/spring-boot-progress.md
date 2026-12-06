@@ -83,3 +83,13 @@
 - [ ] [DispatcherServlet, filters and interceptors](../spring/rest-api/dispatcher-servlet-and-request-flow.md)
 - [ ] [Employee API hands-on lab](../spring/rest-api/employee-api-lab.md)
 - [ ] [ProblemDetail and method validation](../spring/validation-exception/custom-error-response.md)
+
+## JPA advanced concepts (Milestone 6)
+
+- [ ] [Persistence Context and Lifecycle](../spring/data-jpa/persistence-context.md)
+- [ ] [Relationships and Cascade](../spring/data-jpa/relationships.md)
+- [ ] [Propagation and Isolation](../spring/data-jpa/propagation-isolation.md)
+- [ ] [Optimistic and Pessimistic Locking](../spring/data-jpa/locking.md)
+- [ ] [Queries and Pagination](../spring/data-jpa/query-methods.md)
+- [ ] [Hibernate Performance and Schema](../spring/data-jpa/performance-and-schema.md)
+- [ ] [Employee JPA Lab](../spring/data-jpa/employee-jpa-lab.md)

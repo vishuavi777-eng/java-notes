@@ -1,5 +1,7 @@
 # Spring Data JPA and Transactions — Compact Interview Notes
 
+[Canonical JPA roadmap and detailed lessons](../../spring/data-jpa/index.md) · [Checked-in Employee JPA lab](../../spring/data-jpa/employee-jpa-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Transaction diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## JDBC, JPA, Hibernate, and Spring Data JPA

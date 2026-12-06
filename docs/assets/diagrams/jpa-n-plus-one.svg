@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="345" viewBox="0 0 760 345" role="img" aria-label="N+1 versus fetch join">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#475569"/></marker></defs>
+<rect width="760" height="345" rx="15" fill="#f8fafc"/>
+<text x="380.0" y="32" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172554">N+1 versus fetch join</text>
+<path d="M220 97.5 L280 97.5" stroke="#475569" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M480 97.5 L540 97.5" stroke="#475569" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M220 272.5 L280 272.5" stroke="#475569" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="65" width="200" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="120.0" y="93.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Lazy list</text>
+<text x="120.0" y="112.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">1 SELECT</text>
+<rect x="280" y="65" width="200" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="93.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Department A</text>
+<text x="380.0" y="112.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">1 SELECT</text>
+<rect x="540" y="65" width="200" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="640.0" y="93.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Department B</text>
+<text x="640.0" y="112.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">1 SELECT</text>
+<rect x="20" y="240" width="200" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="120.0" y="268.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Fetch join</text>
+<text x="120.0" y="287.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">1 SELECT</text>
+<rect x="280" y="240" width="200" height="65" rx="10" fill="#e0e7ff" stroke="#6366a1" stroke-width="1.5"/>
+<text x="380.0" y="268.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">Both departments</text>
+<text x="380.0" y="287.0" font-size="15" font-family="sans-serif" text-anchor="middle" fill="#172554">in same result</text>
+</svg>

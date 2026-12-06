@@ -285,6 +285,13 @@ nav:
           - Transactional: spring/data-jpa/transactional.md
           - Lazy vs Eager Loading: spring/data-jpa/lazy-vs-eager-loading.md
           - N+1 Query Problem: spring/data-jpa/n-plus-one-problem.md
+          - Persistence Context and Lifecycle: spring/data-jpa/persistence-context.md
+          - Relationships and Cascade: spring/data-jpa/relationships.md
+          - Propagation and Isolation: spring/data-jpa/propagation-isolation.md
+          - Optimistic and Pessimistic Locking: spring/data-jpa/locking.md
+          - Queries and Pagination: spring/data-jpa/query-methods.md
+          - Hibernate Performance and Schema: spring/data-jpa/performance-and-schema.md
+          - Employee JPA Lab: spring/data-jpa/employee-jpa-lab.md
       - Security:
           - Overview: spring/security/index.md
           - Authentication vs Authorization: spring/security/authentication-vs-authorization.md

@@ -1,12 +1,14 @@
 # Spring Data JPA and Transactions — Hands-on Tutorial
 
+For the enhanced, checked-in project with automatic assertions, follow the [canonical Employee JPA lab](../../spring/data-jpa/employee-jpa-lab.md). This inline historical tutorial is an alternate manual version; its outputs and counts are expected, not verified runtime results.
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Transaction diagram](diagrams.md)
 
 The Employee API in the [previous chapter](../spring-mvc-rest/deep.md) stored employees in a map. This lab uses a database and adds a Department. It runs from the command line so you can focus on JPA and see which SQL statements run at each step.
 
 ## 1. Set up the project
 
-Create a Spring Boot 4.1.0 Maven project with Java 17 or newer. Put the Java file in `src/main/java/com/example/jpalab/JpaLabApplication.java` and the settings in `src/main/resources/application.properties`. Here is a complete `pom.xml` for the lab.
+Create a Spring Boot 4.1.0 Maven project with Java 17 or newer. Put the Java file in `src/main/java/com/vishwambhar/microservices/employee_service/JpaLabApplication.java` and the settings in `src/main/resources/application.properties`. Here is a complete `pom.xml` for the lab.
 
 ~~~xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -16,7 +18,7 @@ Create a Spring Boot 4.1.0 Maven project with Java 17 or newer. Put the Java fil
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.0</version>
     </parent>
-    <groupId>com.example</groupId>
+    <groupId>com.vishwambhar.microservices</groupId>
     <artifactId>employee-jpa-lab</artifactId>
     <version>1.0.0</version>
     <properties>
@@ -58,7 +60,7 @@ H2 keeps this database in memory for the lab. Hibernate creates the schema on st
 Copy the complete example into `JpaLabApplication.java`. At startup, the runner calls the injected service bean. Each service call can start its own transaction.
 
 ~~~java
-package com.example.jpalab;
+package com.vishwambhar.microservices.employee_service;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityManager;

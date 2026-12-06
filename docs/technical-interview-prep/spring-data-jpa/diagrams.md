@@ -1,5 +1,7 @@
 # Spring Data JPA and Transactions — Visual Revision
 
+[Canonical JPA roadmap and detailed lessons](../../spring/data-jpa/index.md) · [Checked-in Employee JPA lab](../../spring/data-jpa/employee-jpa-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md)
 
 ## When does an update become permanent?

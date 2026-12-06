@@ -13,7 +13,7 @@
 
 ## Recommended foundational learning path
 
-The canonical detailed notes are [Core Spring Boot](core/index.md), [Spring MVC and REST](rest-api/index.md), [validation and errors](validation-exception/index.md), and the [Java 17 / Boot 4.1.0 Employee API lab](rest-api/employee-api-lab.md). Read these before the advanced persistence, security and testing modules.
+The canonical detailed notes are [Core Spring Boot](core/index.md), [Spring MVC and REST](rest-api/index.md), [validation and errors](validation-exception/index.md), and the [Java 17 / Boot 4.1.0 Employee API lab](rest-api/employee-api-lab.md). Next, follow the [JPA and transaction roadmap](data-jpa/index.md) and [Employee persistence lab](data-jpa/employee-jpa-lab.md) before security and testing.
 
 ## Definition
 
