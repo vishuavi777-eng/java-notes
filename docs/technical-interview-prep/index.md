@@ -71,3 +71,7 @@
 - [Deep Preparation Notes](resilience4j/deep.md) explain how the policies work using the Task Service to Employee Service call.
 - [Compact Interview Notes](resilience4j/compact.md) explain the interview topics in plain language and give you eight questions to practice aloud.
 - [Visual Revision](resilience4j/diagrams.md) shows circuit breaker states and how retry order affects breaker metrics.
+
+## Custom AI Agent Development
+
+- [Read the conversation](custom-ai-agent-development.md) for interview notes on tool calling, the agent execution loop, memory, retrieval, and human approval.
