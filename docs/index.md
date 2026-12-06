@@ -53,6 +53,7 @@ These sections prepare you for Java backend and Spring Boot developer interviews
 - [Microservices and Resilience4j](microservices/index.md)
 - [Redis and Caching](redis-caching/index.md)
 - [RabbitMQ and Kafka](messaging/index.md)
+- [GenAI, LLM, RAG and Agentic AI](genai/index.md)
 - [SQL / MySQL](sql-mysql/index.md)
 - [Backend System Design (HLD and LLD)](backend-system-design/index.md)
 

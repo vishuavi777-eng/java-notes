@@ -74,4 +74,5 @@
 
 ## Custom AI Agent Development
 
-- [Read the conversation](custom-ai-agent-development.md) for interview notes on tool calling, the agent execution loop, memory, retrieval, and human approval.
+- [Custom AI agent interview guide](custom-ai-agent-development.md) connects the concepts to Java backend development.
+- [Full GenAI module](../genai/index.md) covers LLM internals, RAG, security, tool calling, architecture and the offline lab.

@@ -436,3 +436,7 @@ See [RABBITMQ_KAFKA_AUDIT.md](RABBITMQ_KAFKA_AUDIT.md) for the original conversa
 ## Milestone 13 — Design Patterns, SOLID, HLD and LLD
 
 See [DESIGN_SOLID_HLD_LLD_AUDIT.md](DESIGN_SOLID_HLD_LLD_AUDIT.md) for semantic coverage of the rewritten pattern/SOLID pages, full 23-pattern catalog, HLD and LLD cases, four diagrams, revision and tracker integration and Java design/pattern lab with 31 executable checks. Updated sequence: Milestone 14 GenAI, LLM, RAG and Agentic AI; Milestone 15 Docker, Jenkins and CI/CD.
+
+## Milestone 14 — GenAI, LLM, RAG and Agentic AI
+
+See [GENAI_LLM_RAG_AGENTIC_AI_AUDIT.md](GENAI_LLM_RAG_AGENTIC_AI_AUDIT.md) for the source coverage audit, 13 canonical pages, four diagrams, quick revision and tracker, Spring AI 2.0 compatibility notes and offline Employee/Task agent control-flow lab (23 checks). Actual model/vector-store/production runtime and strict site build remain unverified. Milestone 15 is Docker, Jenkins and CI/CD.
