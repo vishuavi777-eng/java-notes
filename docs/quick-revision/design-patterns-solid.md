@@ -2,31 +2,38 @@
 
 ## SOLID
 
-- SRP: one class should have one main responsibility.
-- OCP: open for extension, closed for modification.
-- LSP: child class should replace parent safely.
-- ISP: small focused interfaces are better.
-- DIP: depend on abstractions, not concrete classes.
+| Principle | Spoken answer |
+| --- | --- |
+| SRP | One coherent reason to change; split business rules, storage and delivery by responsibility. |
+| OCP | Isolate actual variation behind extension points; not a ban on modifications. |
+| LSP | Implementations honor behavioral contracts, including errors and invariants. |
+| ISP | Clients depend only on capabilities they use. |
+| DIP | High-level policy and detail depend on business-owned interfaces; DI wires them. |
 
 ## Common Patterns
 
-- Singleton: one shared instance.
-- Factory: create objects without exposing creation logic.
-- Builder: create complex objects step by step.
-- Strategy: switch behavior without large if-else.
-- Observer: notify subscribers when event happens.
-- Decorator: add behavior without changing original class.
-- Adapter: make incompatible interfaces work together.
-- Facade: simple interface over complex system.
+| Pattern | Intent |
+| --- | --- |
+| Singleton | One controlled instance per scope; thread-safe creation != mutable behavior safety. |
+| Factory Method / simple factory | Subclass creation hook / centralized selection; distinguish them. |
+| Abstract Factory | Create compatible families of products. |
+| Builder / Prototype | Validated staged construction / copy configured object. |
+| Strategy / State | Chosen algorithm / lifecycle-dependent state behavior. |
+| Observer | Notify registered listeners; not automatically async or durable. |
+| Decorator / Proxy | Add behavior by wrapping / control access. |
+| Adapter / Facade | Translate incompatible API / simplify subsystem interface. |
+| Bridge / Composite | Separate independently varying abstraction/implementation / uniform tree. |
+| Template Method | Fixed workflow with subclass hooks. |
+| Chain of Responsibility | Ordered handling/forwarding; explicit termination. |
+| Command | Action represented as an object; retries need idempotency. |
+| Iterator | Traverse without exposing representation. |
+
+Flyweight, Mediator, Memento, Visitor and Interpreter: see [additional patterns](../design-patterns/additional-patterns.md).
 
 ## Spring Connection
 
-- Spring beans are singleton by default.
-- Dependency injection supports DIP.
-- `@Transactional` uses proxy behavior.
-- Strategy pattern is useful for business rules.
+Spring singleton is per bean/container; constructor injection supports DIP; AOP proxies intercept external calls and normal self-invocation bypasses advice. JdbcTemplate uses template/callback idioms. Strategy can select an allocation policy without changing the workflow. See [design patterns](../design-patterns/index.md), [SOLID](../solid-principles/index.md).
 
 ## Interview Tip
 
-Do not only define patterns. Explain where you used or could use them in backend logic.
-
+Explain the change pressure, design choice, alternatives and failure semantics. In Employee/Task assignment, Strategy chooses an employee, state rules govern transitions, and an atomic repository enforces capacity and version; an outbox and operation key prevent ambiguous retries from duplicating effects. [LLD lab](../backend-system-design/employee-task-lld.md).

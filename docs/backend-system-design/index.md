@@ -79,3 +79,7 @@ Requirements -> APIs -> Database -> Main flow -> Scaling -> Failure handling -> 
 - Where would you use cache?
 - Why use queues?
 
+
+## HLD and LLD learning path
+
+Start with [HLD vs LLD](hld-vs-lld.md), [requirements and capacity](requirements-capacity.md), [distributed design trade-offs](distributed-design-tradeoffs.md), and [LLD method](lld-method.md). Then study the [Employee Task HLD](employee-task-system-design.md) and [LLD](employee-task-lld.md), [URL shortener HLD](url-shortener-design.md), [Parking lot LLD](parking-lot-lld.md) and [rate limiter LLD](rate-limiter-lld.md). Connect design to [SOLID](../solid-principles/index.md) and [patterns](../design-patterns/index.md).

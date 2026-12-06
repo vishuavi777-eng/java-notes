@@ -65,3 +65,7 @@ For old completed tasks, keep active tasks in main access path and archive old h
 - What is sharding?
 - Why is sharding complex?
 
+
+## Replicas, partitioning and constraints
+
+Read replicas increase read capacity but asynchronous replication introduces lag; use primary or suitable consistency guarantees for read-your-writes. Partitioning within one DB and sharding across independent nodes differ. Choose shard key by access patterns and skew; cross-shard JOINs, uniqueness and transactions become harder. Start with indexes/EXPLAIN, bounded queries, connection pools, archive, then replicas; shard only when measured storage/write limits warrant it. Replicas are not backups: test restore and define RPO/RTO. [MySQL](../sql-mysql/index.md) covers indexing and transactions.

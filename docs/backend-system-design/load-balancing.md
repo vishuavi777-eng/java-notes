@@ -60,3 +60,7 @@ Multiple Spring Boot instances can serve employee and task APIs. If one instance
 - How does load balancer detect unhealthy server?
 - Does load balancing solve database slowness?
 
+
+## Routing, health and state
+
+Layer 4 balances transport connections; layer 7 understands HTTP routing, paths and headers. Round robin, weighted and least-connections have trade-offs with long-lived requests and heterogeneous nodes. Use readiness checks, graceful drain and health-aware routing; retries at LB and service layers can multiply. Keep session state shared or explicitly sticky (sticky sessions reduce flexibility and failover can lose local state). Load balancing spreads requests, not database transactions or strict global quotas.

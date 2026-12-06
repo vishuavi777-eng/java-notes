@@ -64,3 +64,7 @@ If many employees use task APIs, we can run multiple Spring Boot instances behin
 - How do you scale REST APIs?
 - What can become bottleneck?
 
+
+## Capacity and bottlenecks
+
+Vertical scaling increases resources on a node; horizontal scaling distributes load and requires statelessness or coordinated shared state. Measure CPU, memory, DB connection/thread limits, IO, tail latency and throughput with representative traffic. A bottleneck in MySQL cannot be solved merely by more API replicas; bound pools and avoid overload amplification. [Capacity estimates](requirements-capacity.md) shows an explicit numerical example.

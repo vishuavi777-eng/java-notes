@@ -245,6 +245,12 @@ nav:
       - Chain of Responsibility Pattern: design-patterns/11-chain-of-responsibility-pattern.md
       - Command Pattern: design-patterns/12-command-pattern.md
       - State Pattern: design-patterns/13-state-pattern.md
+      - Abstract Factory Pattern: design-patterns/14-abstract-factory-pattern.md
+      - Prototype Pattern: design-patterns/15-prototype-pattern.md
+      - Composite Pattern: design-patterns/16-composite-pattern.md
+      - Bridge Pattern: design-patterns/17-bridge-pattern.md
+      - Iterator Pattern: design-patterns/18-iterator-pattern.md
+      - Additional GoF Patterns: design-patterns/additional-patterns.md
   - SOLID Principles:
       - Overview: solid-principles/index.md
       - Single Responsibility Principle: solid-principles/02-single-responsibility-principle.md
@@ -481,6 +487,7 @@ nav:
       - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
       - DSA Progress: study-tracker/dsa-progress.md
       - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md
+      - Design Patterns and SOLID Progress: study-tracker/design-patterns-solid-progress.md
       - Backend System Design Progress: study-tracker/backend-system-design-progress.md
       - Interview Answers Progress: study-tracker/interview-answers-progress.md
 
@@ -527,6 +534,14 @@ nav:
 
   - Backend System Design:
       - Overview: backend-system-design/index.md
+      - HLD vs LLD: backend-system-design/hld-vs-lld.md
+      - Requirements and Capacity: backend-system-design/requirements-capacity.md
+      - Distributed Design Trade-offs: backend-system-design/distributed-design-tradeoffs.md
+      - LLD Method: backend-system-design/lld-method.md
+      - Employee Task LLD: backend-system-design/employee-task-lld.md
+      - Parking Lot LLD: backend-system-design/parking-lot-lld.md
+      - URL Shortener HLD: backend-system-design/url-shortener-design.md
+      - Rate Limiter LLD: backend-system-design/rate-limiter-lld.md
       - Client-Server Architecture: backend-system-design/client-server-architecture.md
       - Monolith vs Microservices: backend-system-design/monolith-vs-microservices.md
       - Scalability Basics: backend-system-design/scalability-basics.md

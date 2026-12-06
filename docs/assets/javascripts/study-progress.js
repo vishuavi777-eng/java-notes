@@ -19,6 +19,8 @@
     "/sql-mysql/",
     "/dsa/",
     "/java-coding-problems/",
+    "/design-patterns/",
+    "/solid-principles/",
     "/backend-system-design/",
     "/interview-preparation/",
     "/behavioral-interview/",
@@ -33,6 +35,7 @@
     { label: "SQL / MySQL", href: "sql-mysql-progress/" },
     { label: "DSA", href: "dsa-progress/" },
     { label: "Java Coding Problems", href: "java-coding-problems-progress/" },
+    { label: "Design Patterns and SOLID", href: "design-patterns-solid-progress/" },
     { label: "Backend System Design", href: "backend-system-design-progress/" },
     { label: "Interview Answers", href: "interview-answers-progress/" },
   ];

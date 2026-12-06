@@ -54,7 +54,7 @@ These sections prepare you for Java backend and Spring Boot developer interviews
 - [Redis and Caching](redis-caching/index.md)
 - [RabbitMQ and Kafka](messaging/index.md)
 - [SQL / MySQL](sql-mysql/index.md)
-- [Backend System Design](backend-system-design/index.md)
+- [Backend System Design (HLD and LLD)](backend-system-design/index.md)
 
 ### 4. Design and Code Quality
 

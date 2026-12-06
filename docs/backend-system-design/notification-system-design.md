@@ -78,3 +78,9 @@ When admin assigns a call to an employee, the system can send:
 - How do you handle failed notifications?
 - How do you avoid duplicate notifications?
 
+
+## Delivery reliability and preference design
+
+API commits domain event plus outbox; worker routes by channel and allowed preference, selects provider adapter, and records delivery attempt with a unique notification ID. Model PENDING, SENT/ACCEPTED, FAILED, DELIVERED only when provider evidence supports it. Provider ACK often means accepted, not delivery to recipient. Use per-recipient/channel dedup keys, rate limits, retry transient failures with jitter, dead-letter permanent failures, and reconcile ambiguous provider timeouts with provider idempotency/status API. Do not mark a delivery successful merely because broker acknowledged.
+
+Respect consent/preferences, avoid logging sensitive content, and enforce tenant boundaries. User preference changes and cancellation require a policy for already queued work. Scale workers by backlog age and provider quota; isolate channels so one outage does not block all. Monitor pending age, retry rate, DLQ, provider latency and delivery outcome. [Messaging lab](../messaging/task-notification-lab.md) demonstrates durable event and duplicate-safe DB effect, not real email.

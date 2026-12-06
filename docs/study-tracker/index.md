@@ -33,6 +33,7 @@ Your progress is saved in this browser using local storage. It is useful for dai
 - [SQL / MySQL Progress](sql-mysql-progress.md)
 - [DSA Progress](dsa-progress.md)
 - [Java Coding Problems Progress](java-coding-problems-progress.md)
+- [Design Patterns and SOLID Progress](design-patterns-solid-progress.md)
 - [Backend System Design Progress](backend-system-design-progress.md)
 - [Interview Answers Progress](interview-answers-progress.md)
 

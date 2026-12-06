@@ -432,3 +432,7 @@ See [REDIS_CACHING_AUDIT.md](REDIS_CACHING_AUDIT.md) for the source concept audi
 ## Milestone 12 — RabbitMQ and Kafka
 
 See [RABBITMQ_KAFKA_AUDIT.md](RABBITMQ_KAFKA_AUDIT.md) for the original conversation concept audit, canonical lessons, five new diagrams, quick revision and tracker, Spring Task/Notification outbox and idempotent-consumer lab with RabbitMQ/Kafka profiles, twelve passing reference checks and broker/runtime verification limitations. Existing interview note URLs preserved.
+
+## Milestone 13 — Design Patterns, SOLID, HLD and LLD
+
+See [DESIGN_SOLID_HLD_LLD_AUDIT.md](DESIGN_SOLID_HLD_LLD_AUDIT.md) for semantic coverage of the rewritten pattern/SOLID pages, full 23-pattern catalog, HLD and LLD cases, four diagrams, revision and tracker integration and Java design/pattern lab with 31 executable checks. Updated sequence: Milestone 14 GenAI, LLM, RAG and Agentic AI; Milestone 15 Docker, Jenkins and CI/CD.

@@ -70,3 +70,9 @@ The task table can reference uploaded file metadata.
 - Why not store large files in database?
 - What validations are needed?
 
+
+## Production design and failure cases
+
+Use an upload-init endpoint that validates authorization, content length/type and quota, creates metadata with PENDING status and returns a short-lived signed object storage URL scoped to one object. Client uploads bytes directly; object storage keeps data separate from API threads. Complete by verifying the object's existence, size/checksum (provider-specific), scanning/type validation, then mark AVAILABLE. Do not trust client MIME or filename, avoid serving untrusted content inline, and keep object ACL private. Download uses authenticated authorization then a short-lived signed URL. Metadata row tracks object key, owner, size, status, expiry and version.
+
+If upload succeeds but metadata commit fails, periodic reconciliation removes orphan objects after grace period. If completion is retried, make it idempotent. Failed virus scan quarantines and prevents download. Large upload uses multipart with bounded part size and cleanup of abandoned uploads; retry parts independently. Object retention and backup policy, encryption, audit, lifecycle cleanup and bandwidth/storage cost are explicit. Track failed uploads, scan queue age and orphan count. No public object URL should bypass authorization.

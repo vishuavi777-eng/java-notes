@@ -141,3 +141,15 @@ If traffic grows:
 - [Database Scaling](database-scaling.md)
 - [Notification System Design](notification-system-design.md)
 - [Production Readiness](../spring/production/index.md)
+
+## Senior-level architecture and consistency
+
+![Employee Task HLD](../assets/diagrams/hld-employee-task.svg)
+
+State assumptions: a manager assigns tasks; employees update their own assigned work; dashboard can be eventually consistent; task assignment and capacity must be correct. Use a modular monolith first with explicit Employee, Task, Call Allocation, Reporting and Notification responsibilities. A task row references employee ID, has status and version, and history records who performed each transition. Use indexes matching owner/status/created_at queries and cursor pagination for growing history; enforce authorization in each use case rather than trusting a role header.
+
+Assignment transaction validates task OPEN/version, reserves active employee capacity with conditional update, writes task assignment/history and outbox, then commits. Duplicate HTTP mutation keys scoped by caller and fingerprint are stored in the same transaction. A stale request gets 409 and current version, not silent overwrite. Outbox relay sends notification asynchronously; consumer dedup marker and effect commit together. Provider delivery is a separate external boundary.
+
+For reads, dashboard aggregates are cache candidates with explicit TTL and post-commit invalidation; current authorization and task mutation read authoritative state. Scale by measuring peak rates, pool saturation and slow queries; add stateless replicas before splitting data ownership. If separating Employee and Task into services, do not share writes or DB transactions: employ a reservation workflow or saga. Monitor p95 latency, assignment conflict rate, outbox pending age, worker failures and stale dashboard age.
+
+See [requirements estimates](requirements-capacity.md), [LLD and code](employee-task-lld.md), [delivery guarantees](../messaging/delivery-guarantees.md), [production caching](../redis-caching/index.md).

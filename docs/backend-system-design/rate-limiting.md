@@ -68,3 +68,7 @@ Rate limiting can protect:
 - What status code is used for rate limit?
 - Where would you apply rate limit?
 
+
+## Algorithm and failure policy
+
+Token bucket allows a configured burst and sustained refill; fixed-window counters allow boundary bursts; sliding windows approximate or track recent requests. Retry-After/429 tells quota-exceeding callers when appropriate. A local limiter per replica does not enforce one fleet-wide quota; Redis atomic scripts or a centrally coordinated gateway can implement shared admission. Separate security quota failure policy from optional traffic control. See [Rate limiter LLD](rate-limiter-lld.md).
