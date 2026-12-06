@@ -368,6 +368,24 @@ nav:
       - Observability: microservices/observability.md
       - Employee/Task lab: microservices/employee-task-lab.md
 
+  - Redis and Caching:
+      - Overview: redis-caching/index.md
+      - Architecture and request lifecycle: redis-caching/architecture.md
+      - Keys, serialization and Spring Data Redis: redis-caching/keys-serialization.md
+      - Data structures and commands: redis-caching/data-structures.md
+      - TTL and expiration: redis-caching/ttl-expiration.md
+      - Cache patterns: redis-caching/cache-patterns.md
+      - Spring Cache annotations: redis-caching/spring-cache-annotations.md
+      - RedisCacheManager configuration: redis-caching/cache-configuration.md
+      - Invalidation and transactions: redis-caching/cache-consistency.md
+      - Failure handling and bounded fallback: redis-caching/failure-handling.md
+      - Stampede, penetration, avalanche and hot keys: redis-caching/load-problems.md
+      - Memory and eviction: redis-caching/memory-eviction.md
+      - Distributed locking and atomicity: redis-caching/distributed-locking.md
+      - Persistence, Sentinel and Cluster: redis-caching/availability.md
+      - Redis in microservices: redis-caching/microservices.md
+      - Employee department cache lab: redis-caching/employee-cache-lab.md
+
   - SQL / MySQL:
       - Overview: sql-mysql/index.md
       - SQL Basics: sql-mysql/sql-basics.md
@@ -423,6 +441,7 @@ nav:
       - Spring Boot: quick-revision/spring-boot.md
       - REST API: quick-revision/rest-api.md
       - Microservices and Resilience4j: quick-revision/microservices.md
+      - Redis and Caching: quick-revision/redis-caching.md
       - SQL / MySQL: quick-revision/sql-mysql.md
       - DSA: quick-revision/dsa.md
       - Java Coding Problems: quick-revision/java-coding-problems.md
@@ -438,6 +457,7 @@ nav:
       - Spring Boot Progress: study-tracker/spring-boot-progress.md
       - REST API Progress: study-tracker/rest-api-progress.md
       - Microservices Progress: study-tracker/microservices-progress.md
+      - Redis and Caching Progress: study-tracker/redis-caching-progress.md
       - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
       - DSA Progress: study-tracker/dsa-progress.md
       - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md

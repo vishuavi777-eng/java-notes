@@ -72,3 +72,5 @@ employee workload summary
 - What is TTL?
 - What data should not be cached?
 
+
+For production cache design, commands, and the practical Spring lab, see [Redis and Caching](../redis-caching/index.md).

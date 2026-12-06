@@ -1,5 +1,7 @@
 # Redis and Caching — Compact Interview Notes
 
+[Canonical lessons](../../redis-caching/index.md) · [Quick revision](../../quick-revision/redis-caching.md) · [Database-backed cache lab](../../redis-caching/employee-cache-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Cache-aside diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Why use Redis as a cache?

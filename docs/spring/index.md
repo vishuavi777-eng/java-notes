@@ -94,3 +94,5 @@ Where is this object used?
 What happens at application startup?
 How would I test this?
 ```
+
+For shared Redis caching, see [Redis and Caching](../redis-caching/index.md).

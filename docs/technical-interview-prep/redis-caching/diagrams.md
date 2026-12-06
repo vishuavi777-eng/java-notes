@@ -1,5 +1,7 @@
 # Redis and Caching — Visual Revision
 
+[Canonical lessons](../../redis-caching/index.md) · [Quick revision](../../quick-revision/redis-caching.md) · [Database-backed cache lab](../../redis-caching/employee-cache-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md)
 
 ## Follow a cache-aside request

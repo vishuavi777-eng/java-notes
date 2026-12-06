@@ -78,3 +78,5 @@
 
 
 See the dedicated [Microservices and Resilience4j lessons](../microservices/index.md) and [study tracker](../study-tracker/microservices-progress.md).
+
+See [Redis and Caching](../redis-caching/index.md) and its [study tracker](../study-tracker/redis-caching-progress.md).

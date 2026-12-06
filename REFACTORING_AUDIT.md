@@ -424,3 +424,7 @@ See [MYSQL_SQL_AUDIT.md](MYSQL_SQL_AUDIT.md) for the concept-level audit, twelve
 ## Milestone 10 — Microservices and Resilience4j
 
 See [MICROSERVICES_RESILIENCE_AUDIT.md](MICROSERVICES_RESILIENCE_AUDIT.md) for the concept-by-concept audit, canonical lessons, three new diagrams, dedicated quick revision/tracker, four-module Employee/Task lab, and validation limitations. No existing interview note URLs removed.
+
+## Milestone 11 — Redis and Caching
+
+See [REDIS_CACHING_AUDIT.md](REDIS_CACHING_AUDIT.md) for the source concept audit, dedicated lessons and four new diagrams, quick revision/tracker, JDBC-backed Spring Redis cache example, eleven passing reference checks and actual Redis/Spring runtime limitations. Existing interview note URLs retained.

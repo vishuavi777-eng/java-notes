@@ -28,6 +28,7 @@ Your progress is saved in this browser using local storage. It is useful for dai
 - [Spring Boot Progress](spring-boot-progress.md)
 - [REST API Progress](rest-api-progress.md)
 - [Microservices Progress](microservices-progress.md)
+- [Redis and Caching Progress](redis-caching-progress.md)
 - [SQL / MySQL Progress](sql-mysql-progress.md)
 - [DSA Progress](dsa-progress.md)
 - [Java Coding Problems Progress](java-coding-problems-progress.md)

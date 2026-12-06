@@ -1,5 +1,7 @@
 # Redis and Caching — Hands-on Tutorial
 
+[Canonical lessons](../../redis-caching/index.md) · [Quick revision](../../quick-revision/redis-caching.md) · [Database-backed cache lab](../../redis-caching/employee-cache-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Cache-aside diagram](diagrams.md)
 
 Build a Spring Boot API that reads an employee's department. An in-memory map acts as the backing store. Redis holds a copy of each department for 30 seconds. The app logs every backing-store read so you can tell a cache hit from a miss.

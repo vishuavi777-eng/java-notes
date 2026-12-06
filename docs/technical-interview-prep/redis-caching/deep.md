@@ -1,5 +1,7 @@
 # Redis and Caching — Deep Preparation Notes
 
+[Canonical lessons](../../redis-caching/index.md) · [Quick revision](../../quick-revision/redis-caching.md) · [Database-backed cache lab](../../redis-caching/employee-cache-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Cache-aside diagram](diagrams.md)
 
 These notes follow the extracted Redis Caching Masterclass. Parts 1–2 cover Redis and its data types, Part 3 covers Spring caching, Part 4 covers cache design and failures, and Parts 5–6 introduce locks and shared Redis use across services. [Original conversation](https://chatgpt.com/share/6b105bfc-d034-83e8-a468-25d223344e6d)
