@@ -1,440 +1,61 @@
-# Race Conditions, sleep, and wait
+# Race Conditions, sleep and wait
 
-## Definition
+## Race condition and data race
 
-A race condition happens when multiple threads access shared data and the final result depends on timing.
+A race condition occurs when correctness depends on unpredictable order. A data race is conflicting accesses to the same variable by different threads, with at least one write, not ordered by happens-before. A compound operation can be incorrect even when individual accesses are thread-safe.
 
-## Why It Matters
-
-Race conditions are one of the most common concurrency bugs. `sleep()` and `wait()` are also common interview traps because they behave very differently.
-
-## Core Example
-
-If two threads execute `count++` at the same time, both can read the same old value and one update can be lost.
-
-## Common Traps
-
-- `count++` is not atomic.
-- `sleep()` does not release a lock.
-- `wait()` releases the object monitor.
-- `wait()` must be called from synchronized context.
-- Timing-based fixes are not real thread-safety fixes.
-
-## Interview Answer
-
-A race condition occurs when threads modify shared state without proper coordination. For example, `count++` reads, increments, and writes in separate steps, so updates can be lost. `sleep()` only pauses the current thread, while `wait()` releases the monitor and waits for notification.
-
-## Quick Revision
-
-- Race condition depends on thread timing.
-- `count++` has multiple steps.
-- Use synchronization or atomic classes for shared updates.
-- `sleep()` keeps the lock.
-- `wait()` releases the lock.
-- `wait()` belongs to `Object`.
-
-## Deep Dive
-
-#### What is a race condition?
-
-When multiple threads access shared data and **the result depends on timing**.
-
----
-
-##### 🔥 Trap 4: Predict output (very common)
+count++ is read, add, write. If two threads read 10 before either writes, both write 11: one update is lost. join waits for both threads but cannot fix the lost update.
 
 ```java
-class Counter {
-  int count = 0;
-  void inc() { count++; }
-}
-
-public class Test {
-  public static void main(String[] args) throws Exception {
-    Counter c = new Counter();
-
-    Thread t1 = new Thread(() -> { for(int i=0;i<100000;i++) c.inc(); });
-    Thread t2 = new Thread(() -> { for(int i=0;i<100000;i++) c.inc(); });
-
-    t1.start(); t2.start();
-    t1.join();  t2.join();
-
-    System.out.println(c.count);
-  }
+class Example {
+    static int count;
+    static synchronized void increment() { count++; }
+    public static void main(String[] args) throws InterruptedException {
+        Runnable job = () -> {
+            for (int i = 0; i < 10000; i++) increment();
+        };
+        Thread a = new Thread(job), b = new Thread(job);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(count);
+    }
 }
 ```
 
-Question:
+Output: 20000. Removing synchronized makes the result nondeterministic, potentially still 20000. AtomicInteger.incrementAndGet is another option for one independent counter. For multiple related fields, use a lock around the entire invariant.
 
-1. Will it always print `200000`?
-2. If not, why? (one key reason)
+## sleep vs wait vs join
 
-Answer:
+| Operation | Purpose | Releases monitor? | Ownership required? |
+|---|---|---|---|
+| Thread.sleep | Delay current thread | No | No |
+| Object.wait | Wait for a condition | Only the receiver's monitor | Yes |
+| Thread.join | Wait for target thread termination | Does not release arbitrary held monitors | No |
 
-```text
-count++ is not atomic. It consists of read–modify–write operations, so multiple threads may read the same value and overwrite each other's updates, causing a race condition.
-```
-
-Now let’s explain properly.
-
----
-
-### Correct Answer
-
-##### 1️⃣ Will it always print `200000`?
-
-❌ **No**
-
----
-
-##### 2️⃣ Why?
-
-Because of a **race condition**.
-
-The operation:
+Both wait and sleep can throw InterruptedException; sleep duration is not precise. wait can return after notification, timeout, interruption (exception), or spurious wakeup. It reacquires the receiver monitor before returning or throwing. Do not use sleep as a synchronization mechanism.
 
 ```java
-count++;
-```
-
-is **not atomic**.
-
-It actually performs **three steps internally**.
-
----
-
-### Internal Working of `count++`
-
-```text
-1️⃣ Read value from memory
-2️⃣ Add 1
-3️⃣ Write value back
-```
-
-Example scenario:
-
-Initial value:
-
-```
-count = 5
-```
-
-Thread execution:
-
-| Step  | Thread 1 | Thread 2 |
-| ----- | -------- | -------- |
-| Read  | 5        | 5        |
-| Add   | 6        | 6        |
-| Write | 6        | 6        |
-
-Final value:
-
-```
-6
-```
-
-But **two increments happened**, so expected value should be **7**.
-
-One increment is **lost**.
-
-This is called:
-
-### 🔥 Lost Update Problem
-
----
-
-### Interview One-Liner
-
-> `count++` is not atomic. It consists of read–modify–write operations, so multiple threads may read the same value and overwrite each other's updates, causing a race condition.
-
----
-
-### Fixing the Problem
-
-##### Option 1: synchronized
-
-```java
-synchronized void inc() {
-    count++;
+class Example {
+    public static void main(String[] args) throws InterruptedException {
+        Object lock = new Object();
+        synchronized (lock) {
+            Thread.sleep(1); // still owns lock
+            System.out.println(Thread.holdsLock(lock));
+            lock.wait(1);   // releases lock, then reacquires it
+            System.out.println(Thread.holdsLock(lock));
+        }
+    }
 }
 ```
 
----
+Output: true, true. wait outside the receiver's monitor throws IllegalMonitorStateException. Calling sleep through a Thread instance still sleeps the current thread because sleep is static.
 
-##### Option 2: AtomicInteger (better)
+## Interview answer
 
-```java
-AtomicInteger count = new AtomicInteger(0);
+Race conditions arise when shared operations interleave incorrectly. I protect a compound update using a common lock or an atomic operation for a single variable. sleep only delays the current thread; wait temporarily releases the specific monitor and must be paired with a condition loop.
 
-count.incrementAndGet();
-```
+See [producer-consumer](wait-notify-producer-consumer-blockingqueue.md) and [JMM](volatile-atomic-and-happens-before.md).
 
-This uses **CAS (Compare-And-Swap)**.
+## References
 
----
-
-### Next Important Topic (Very Important)
-
-Before moving ahead, answer this.
-
-##### Trap Question
-
-What is the difference between:
-
-```
-Thread.sleep()
-```
-
-and
-
-```
-Object.wait()
-```
-
-Give **2 differences**. This is a **very common interview question**.
-
----
-
-### `Thread.sleep()` vs `Object.wait()` (Deep + Interview Ready)
-
-#### 1) Who owns the method?
-
-##### `sleep()`
-
-* It is a **static** method of `Thread`.
-* You call it as:
-
-  ```java
-  Thread.sleep(1000);
-  ```
-
-##### `wait()`
-
-* It is a method of **Object**.
-* You call it on a lock object:
-
-  ```java
-  lock.wait();
-  ```
-
----
-
-#### 2) Does it release the lock (monitor)?
-
-##### `sleep()`
-
-❌ **Does NOT release any lock**.
-
-If a thread is inside a synchronized block and calls sleep, it keeps the lock.
-
-##### `wait()`
-
-✅ **Releases the lock** (monitor) immediately and goes to waiting state.
-
-This is the biggest difference.
-
----
-
-#### 3) Where can you call it?
-
-##### `sleep()`
-
-* Can be called anywhere.
-* No special requirement.
-
-##### `wait()`
-
-* Must be called **inside synchronized context** (owning the monitor of that object).
-* Otherwise you get:
-
-```text
-IllegalMonitorStateException
-```
-
-Example (wrong):
-
-```java
-lock.wait(); // ❌ if not inside synchronized(lock)
-```
-
-Correct:
-
-```java
-synchronized(lock) {
-    lock.wait(); // ✅
-}
-```
-
----
-
-#### 4) How does a thread wake up?
-
-##### `sleep()`
-
-* Wakes up automatically after time ends (or interrupt).
-* No other thread needs to do anything.
-
-##### `wait()`
-
-* Wakes up if:
-
-  1. another thread calls `notify()` / `notifyAll()` on same lock object
-     OR
-  2. timeout ends (`wait(ms)`)
-     OR
-  3. interrupted
-
----
-
-#### 5) Use cases (important)
-
-##### `sleep()`
-
-* Pause thread for some time.
-* Rate limiting, retry delay, polling delay.
-
-##### `wait()`
-
-* Thread coordination / communication.
-* Classic producer-consumer pattern.
-
----
-
-### ✅ Short Interview Answer (Memorize)
-
-> `sleep()` pauses the current thread without releasing any locks and can be called anywhere.
-> `wait()` is used for inter-thread communication; it must be called inside a synchronized block and it releases the lock until notified or timed out.
-
----
-
-### 🔥 Quick Trap (to confirm understanding)
-
-Predict what happens (no need exact output, just behavior):
-
-```java
-Object lock = new Object();
-
-Thread t1 = new Thread(() -> {
-  synchronized(lock) {
-    try {
-      Thread.sleep(2000);
-    } catch (Exception e) {}
-  }
-});
-
-Thread t2 = new Thread(() -> {
-  synchronized(lock) {
-    System.out.println("t2 entered");
-  }
-});
-
-t1.start();
-Thread.sleep(100);
-t2.start();
-```
-
-Question:
-Will `t2` print immediately or after ~2 seconds? Why?
-
-
-Answer:
-```text
-Thread.sleep() pauses the thread but keeps the monitor lock, while wait() releases the lock and allows other threads to acquire it.
-```
-
-Now let’s understand deeply.
-
----
-
-### Correct Behavior
-
-`t2` will print **after about 2 seconds**, not immediately.
-
-Output (after ~2s):
-
-```
-t2 entered
-```
-
----
-
-### Why?
-
-Look carefully.
-
-##### Thread t1
-
-```java
-synchronized(lock) {
-    Thread.sleep(2000);
-}
-```
-
-Steps:
-
-1️⃣ `t1` acquires the **lock**
-2️⃣ `t1` enters synchronized block
-3️⃣ `t1` calls `sleep(2000)`
-4️⃣ **sleep does NOT release the lock**
-
-So `t1` holds the lock for 2 seconds.
-
----
-
-##### Thread t2
-
-```java
-synchronized(lock) {
-    System.out.println("t2 entered");
-}
-```
-
-But `t2` needs the **same lock**.
-
-Since `t1` is holding the lock:
-
-```
-t2 → BLOCKED state
-```
-
-`t2` must wait until `t1` exits the synchronized block.
-
----
-
-##### Timeline
-
-```
-t1 start
-t1 acquires lock
-t1 sleeps 2 sec (still holding lock)
-
-t2 tries to enter synchronized(lock)
-t2 BLOCKED
-
-2 seconds later:
-t1 exits block
-lock released
-
-t2 enters
-print "t2 entered"
-```
-
----
-
-### 🔥 Important Rule
-
-| Method    | Releases Lock? |
-| --------- | -------------- |
-| `sleep()` | ❌ No           |
-| `wait()`  | ✅ Yes          |
-
-This is one of the **most common Java interview traps**.
-
----
-
-### 🧠 Interview One-Liner
-
-> `Thread.sleep()` pauses the thread but keeps the monitor lock, while `wait()` releases the lock and allows other threads to acquire it.
-
----
-
+[JLS wait sets and memory model](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html) · [Object API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html) · [Thread API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html)

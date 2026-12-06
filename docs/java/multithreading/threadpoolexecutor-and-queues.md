@@ -1,593 +1,101 @@
 # ThreadPoolExecutor and Queues
 
-## Definition
+## Configuration
 
-ThreadPoolExecutor is the core Java thread pool implementation that controls worker count, task queues, and rejection behavior.
+| Parameter | Meaning |
+|---|---|
+| corePoolSize | Baseline worker count; workers generally created on demand |
+| maximumPoolSize | Upper worker limit |
+| keepAliveTime/unit | Idle timeout above core (core can also time out if configured) |
+| workQueue | Pending Runnable tasks |
+| threadFactory | Thread creation, naming and other properties |
+| handler | Rejected execution policy |
 
-## Why It Matters
+## Admission algorithm
 
-It helps you explain how Java handles many tasks without creating unlimited threads.
+![Thread pool admission with core=1, max=2 and queue capacity=1](../../assets/diagrams/java-thread-pool-admission.svg)
 
-## Core Example
+The diagram uses a small pool with one core worker, one queue slot and two maximum workers; the larger dry run below uses different capacities.
 
-A pool can start core threads first, then queue tasks, then create extra threads up to max size, then reject tasks when overloaded.
+1. If worker count is below core, try to start a worker with this task.
+2. Otherwise try to enqueue the task if running. Recheck state after enqueue (shutdown can race); ensure a worker exists.
+3. If queue does not accept, try to start a worker up to maximum.
+4. If no worker can be added, reject (also reject submissions after shutdown).
 
-## Common Traps
+This is not core → maximum → queue. Queue capacity is central.
 
-- Queue type changes pool behavior.
-- Unbounded queues can hide overload and grow memory.
-- SynchronousQueue has no capacity.
-- `maximumPoolSize` may not matter with an unbounded queue.
-- RejectedExecutionHandler controls overload behavior.
+### Dry run
 
-## Interview Answer
+core=2, max=4, queue capacity=3. Assume tasks remain running or queued with no completion during submission.
 
-ThreadPoolExecutor uses core pool size, maximum pool size, keep-alive time, a work queue, and a rejection policy. When tasks arrive, the pool creates core threads, queues extra work, creates more threads if the queue cannot accept tasks, and rejects work when both queue and pool are full.
+| Tasks | Outcome |
+|---|---|
+| 1–2 | Start core workers |
+| 3–5 | Queue |
+| 6–7 | Start extra workers |
+| 8 | Rejected |
 
-## Quick Revision
-
-- Core threads are created first.
-- Queue stores waiting tasks.
-- Max threads handle pressure after queue limits.
-- SynchronousQueue hands off directly.
-- Bounded queues help control memory.
-- Rejection policy handles overload.
-
-## Deep Dive
-
-Now we move to **ThreadPoolExecutor Internals** — this is where **senior interview questions** come from.
-
-First question:
-
-##### Why does a ThreadPool need a **task queue**?
-
-What problem does the queue solve?
-
-##### Answer:
-```text
-Thread pools reuse a limited number of threads to execute many tasks efficiently while controlling resource usage.
-```
-
-Perfect — this is the right time to understand **ThreadPoolExecutor deeply**, because many backend interviews ask **internals and tuning questions**.
-
-We will go step-by-step.
-
----
-
-### 1️⃣ Why Thread Pools Exist
-
-If you create threads manually:
+A task started on an extra worker may execute ahead of older queued tasks.
 
 ```java
-new Thread(task).start();
+import java.util.concurrent.*;
+class Example {
+    public static void main(String[] args) throws Exception {
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(2, 4, 30,
+            TimeUnit.SECONDS, new ArrayBlockingQueue<>(3),
+            new ThreadPoolExecutor.AbortPolicy());
+        CountDownLatch release = new CountDownLatch(1);
+        try {
+            Runnable work = () -> {
+                try { release.await(); }
+                catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            };
+            for (int i=0; i<7; i++) pool.execute(work);
+            System.out.println(pool.getPoolSize() + " " + pool.getQueue().size());
+            try { pool.execute(work); }
+            catch (RejectedExecutionException e) { System.out.println("rejected"); }
+        } finally {
+            release.countDown();
+            pool.shutdown();
+            pool.awaitTermination(2, TimeUnit.SECONDS);
+        }
+    }
+}
 ```
 
-Problems:
+Output: 4 3, then rejected. The latch prevents tasks from finishing before the admission demonstration.
 
-```
-Too many threads
-Memory consumption
-Context switching overhead
-Thread creation cost
-```
+## Queue and rejection choices
 
-Solution:
+| Queue | Behavior |
+|---|---|
+| ArrayBlockingQueue | Bounded array, FIFO |
+| LinkedBlockingQueue | Optional bound; default capacity Integer.MAX_VALUE |
+| SynchronousQueue | No storage; direct handoff |
 
-```
-Create a limited number of threads
-Reuse them for multiple tasks
-```
+An effectively unbounded queue usually makes maximumPoolSize irrelevant and can build enormous latency/memory pressure. A SynchronousQueue tends to create workers when no idle receiver is ready.
 
-That is **Thread Pool**.
+| Policy | On saturation |
+|---|---|
+| AbortPolicy | Throws RejectedExecutionException |
+| CallerRunsPolicy | Submitting thread executes task if executor not shut down; otherwise discards |
+| DiscardPolicy | Silently drops task |
+| DiscardOldestPolicy | Drops head of queue and retries if not shut down |
 
----
+CallerRuns can slow producers but is not always safe (event-loop blocking, lock cycles, latency); silent discard may leave submitted Futures incomplete. Prefer observable rejection with explicit overload behavior.
 
-### 2️⃣ ThreadPool Basic Idea
+## Factory methods and production sizing
 
-Instead of:
+newFixedThreadPool and newSingleThreadExecutor use unbounded queues; newCachedThreadPool uses direct handoff and may create many workers. newScheduledThreadPool has an unbounded delayed queue. Use an explicit bound when workload can exceed capacity.
 
-```
-1 thread per task
-```
+CPU work: start near available processors, measure utilization. Blocking I/O: estimate concurrency from throughput × service time, cap by downstream connections/rate limits and memory. A common starting heuristic Ncpu × (1 + wait/compute) is not a universal prescription. Keep separate pools for distinct resources; avoid tasks waiting on other tasks queued to the same saturated pool (thread starvation deadlock).
 
-We do:
+Observe active count, queue length, rejections, task wait time, latency and completed count; measure under realistic load. Bound request deadlines, not just worker counts.
 
-```
-Few threads
-Many tasks
-Tasks wait in queue
-```
+## Interview answer
 
-Architecture:
+ThreadPoolExecutor first fills core workers, then queues, then grows up to max if the queue is full, and finally rejects. I choose a bounded queue and explicit rejection policy based on downstream capacity and measure queue delay, utilization and failures.
 
-```
-        Tasks
-          |
-          v
-      Task Queue
-          |
-          v
-   ThreadPool Workers
-   [T1] [T2] [T3]
-```
+## References
 
-Threads pick tasks from the queue.
-
----
-
-### 3️⃣ Why the Task Queue Is Needed
-
-Imagine **100 tasks arrive instantly** but pool size is **5 threads**.
-
-Without queue:
-
-```
-95 tasks would be lost
-```
-
-Queue allows:
-
-```
-Tasks wait until a thread is free
-```
-
-So queue solves:
-
-```
-Load buffering
-Thread reuse
-Task management
-```
-
----
-
-### 4️⃣ ThreadPoolExecutor Internal Components
-
-ThreadPoolExecutor has **4 main parts**.
-
-##### 1️⃣ Core Pool Size
-
-Minimum number of threads always kept alive.
-
-Example:
-
-```
-corePoolSize = 4
-```
-
-Pool always keeps **4 threads ready**.
-
----
-
-##### 2️⃣ Maximum Pool Size
-
-Maximum threads allowed.
-
-Example:
-
-```
-maxPoolSize = 10
-```
-
-Pool may grow to **10 threads during heavy load**.
-
----
-
-##### 3️⃣ Task Queue
-
-Where tasks wait.
-
-Common types:
-
-```
-LinkedBlockingQueue
-ArrayBlockingQueue
-SynchronousQueue
-```
-
----
-
-##### 4️⃣ KeepAlive Time
-
-Extra threads (above core size) are destroyed after inactivity.
-
-Example:
-
-```
-keepAlive = 60 seconds
-```
-
----
-
-### 5️⃣ ThreadPool Execution Algorithm (Very Important)
-
-When a task arrives:
-
-##### Step 1
-
-If active threads < corePoolSize
-
-```
-Create new thread
-```
-
----
-
-##### Step 2
-
-Else if queue not full
-
-```
-Add task to queue
-```
-
----
-
-##### Step 3
-
-Else if threads < maxPoolSize
-
-```
-Create extra thread
-```
-
----
-
-##### Step 4
-
-Else
-
-```
-Reject task
-```
-
----
-
-### Visual Flow
-
-```
-Task arrives
-     |
-     v
-Threads < corePool ? → create thread
-     |
-     v
-Queue full ? → add to queue
-     |
-     v
-Threads < maxPool ? → create thread
-     |
-     v
-Reject task
-```
-
----
-
-### 6️⃣ Task Rejection Policies
-
-If pool is full and queue is full:
-
-Java applies **RejectionPolicy**.
-
-Common ones:
-
-##### AbortPolicy (default)
-
-```
-throws RejectedExecutionException
-```
-
----
-
-##### CallerRunsPolicy
-
-Caller thread executes the task.
-
----
-
-##### DiscardPolicy
-
-Task silently discarded.
-
----
-
-##### DiscardOldestPolicy
-
-Oldest queued task removed.
-
----
-
-### 7️⃣ Example ThreadPoolExecutor
-
-```java
-ExecutorService pool = new ThreadPoolExecutor(
-        2,              // corePoolSize
-        4,              // maximumPoolSize
-        60,             // keepAliveTime
-        TimeUnit.SECONDS,
-        new LinkedBlockingQueue<>(10)
-);
-```
-
-Meaning:
-
-```
-2 core threads
-up to 4 threads under load
-10 tasks in queue
-extra threads die after 60 sec
-```
-
----
-
-### 8️⃣ Executors Utility Methods
-
-Java provides shortcuts:
-
-##### Fixed Thread Pool
-
-```java
-Executors.newFixedThreadPool(5)
-```
-
-Fixed number of threads.
-
----
-
-##### Cached Thread Pool
-
-```java
-Executors.newCachedThreadPool()
-```
-
-Creates threads dynamically.
-
----
-
-##### Single Thread Executor
-
-```java
-Executors.newSingleThreadExecutor()
-```
-
-Only one worker thread.
-
----
-
-### Important Interview Warning
-
-In **production systems**, many engineers avoid `Executors.newFixedThreadPool()` because:
-
-```
-Queue is unbounded
-Memory can explode
-```
-
-Instead they prefer **ThreadPoolExecutor directly**.
-
----
-
-### Interview One-Liner
-
-> Thread pools reuse a limited number of threads to execute many tasks efficiently while controlling resource usage.
-
----
-
-### Now a Very Important Interview Question
-
-Consider this pool:
-
-```
-corePoolSize = 2
-maxPoolSize = 4
-queue capacity = 2
-```
-
-If **7 tasks arrive at the same time**, how many:
-
-1️⃣ Threads will be created
-2️⃣ Tasks will wait in queue
-3️⃣ Tasks will be rejected
-
-Given:
-
-* **core = 2**
-* **max = 4**
-* **queue capacity = 2**
-* **7 tasks arrive**
-
-Let’s do the exact step-by-step using the real ThreadPoolExecutor algorithm.
-
----
-
-### Step-by-step allocation
-
-##### Task 1
-
-Active threads = 0 < core(2)
-✅ Create thread #1 → runs Task1
-
-##### Task 2
-
-Active threads = 1 < core(2)
-✅ Create thread #2 → runs Task2
-
-Now active threads = 2 (core reached)
-
----
-
-##### Task 3
-
-Core full → try queue
-✅ Queue Task3 (queue size 1/2)
-
-##### Task 4
-
-✅ Queue Task4 (queue size 2/2 full)
-
----
-
-##### Task 5
-
-Core full and queue full → try to expand threads up to max(4)
-✅ Create thread #3 → runs Task5
-
-##### Task 6
-
-✅ Create thread #4 → runs Task6
-
-Now active threads = 4 (max reached)
-
----
-
-##### Task 7
-
-Core full + queue full + max threads reached
-❌ Reject Task7
-
----
-
-### ✅ Final Correct Answers
-
-1️⃣ **Threads created = 4 total**
-(2 core threads + 2 extra threads)
-
-2️⃣ **Tasks waiting in queue = 2**
-(Task3 and Task4)
-
-3️⃣ **Tasks rejected = 1**
-(Task7)
-
----
-
-### 🔥 Interview one-liner
-
-> ThreadPoolExecutor first fills core threads, then queue, then grows up to max threads, then rejects.
-
----
-
-#### Next Tricky Question (very common)
-
-If we change the queue to `SynchronousQueue` (capacity = 0), with same core=2, max=4, and 7 tasks arrive:
-
-How many tasks will be rejected?
-
----
-
-### What is `SynchronousQueue`?
-
-It has **zero capacity**.
-
-That means:
-
-* It **cannot store** tasks.
-* A task can be handed off only if a worker thread is ready to take it **immediately**.
-
-So it’s like a direct hand-to-hand transfer.
-
----
-
-### ThreadPoolExecutor behavior with SynchronousQueue
-
-Given:
-
-* core = 2
-* max = 4
-* queue = SynchronousQueue (capacity 0)
-* 7 tasks arrive
-
-Algorithm:
-
-1. Fill core threads
-2. Try to queue (but queue can’t hold anything)
-3. Create extra threads up to max
-4. Then reject
-
----
-
-### Step-by-step
-
-##### Task 1 → create thread #1 (core)
-
-##### Task 2 → create thread #2 (core)
-
-Now core is full (2 threads busy)
-
-##### Task 3 → try queue → **cannot** (capacity 0)
-
-So create thread #3 (extra)
-
-##### Task 4 → create thread #4 (extra)
-
-Now we reached max threads = 4
-
-##### Task 5 → cannot queue + cannot create more → reject
-
-##### Task 6 → reject
-
-##### Task 7 → reject
-
----
-
-### ✅ Final Answer
-
-* Threads created: **4**
-* Queue waiting: **0**
-* Tasks rejected: **3** (tasks 5, 6, 7)
-
----
-
-### Why this matters (interview)
-
-* `newCachedThreadPool()` uses `SynchronousQueue`
-* It creates threads aggressively under load
-* If max is very high, it may create too many threads
-
----
-
-### Quick check (1 line)
-
-Which queue is safer to prevent creating too many threads?
-
-A) SynchronousQueue
-B) Bounded LinkedBlockingQueue(100)
-
-Answer A or B.
-
-No worries — I’ll explain quickly and then you’ll be able to answer confidently.
-
----
-
-### LinkedBlockingQueue vs SynchronousQueue (Simple)
-
-#### ✅ `LinkedBlockingQueue(100)` (bounded)
-
-* It can **store up to 100 tasks**
-* If all threads are busy, tasks **wait in queue**
-* Prevents creating too many threads quickly
-* Helps control CPU + memory
-
-#### ⚡ `SynchronousQueue` (0 capacity)
-
-* It **stores nothing**
-* If a thread isn’t immediately free:
-
-  * ThreadPool tries to create a new thread (up to max)
-* Can grow threads rapidly under load
-
----
-
-### Which is safer to prevent creating too many threads?
-
-✅ **B) Bounded LinkedBlockingQueue(100)**
-
-Because tasks wait in queue instead of forcing new thread creation.
-
----
-
-### Interview one-liner
-
-> A bounded queue limits memory and controls thread growth; SynchronousQueue pushes the pool to create threads aggressively.
-
----
-
+[ThreadPoolExecutor API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Executors API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html)

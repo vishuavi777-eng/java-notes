@@ -1,5 +1,7 @@
 # Java Multithreading — Compact Interview Notes
 
+[Updated canonical concurrency lessons](../../java/multithreading/index.md) · [Hands-on interview problems](../../java/multithreading/hands-on-concurrency-problems.md) · [Java 21 virtual threads](../../java/multithreading/virtual-threads.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Thread pool diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Threads, concurrency, and parallelism

@@ -65,10 +65,21 @@
 
 ## Multithreading
 
-- `synchronized` protects critical section.
-- `volatile` gives visibility, not atomicity.
-- `ExecutorService` manages thread pools.
-- Deadlock happens when threads wait for each other forever.
+- start creates a concurrent thread; run is an ordinary call; join waits for termination and establishes visibility.
+- Race condition: correctness depends on interleaving; volatile count++ is not atomic.
+- JMM: same-monitor unlock/lock, volatile write/read, start/join and documented concurrent handoffs establish happens-before.
+- synchronized is reentrant and protects a specific monitor; static locks Class, instance locks this.
+- CAS atomically compares and updates one variable; LongAdder suits contended statistics, not exact concurrent snapshots.
+- wait releases the receiver monitor; sleep does not. Always recheck conditions in while loops.
+- Deadlock: cyclic wait; prevent by consistent lock order. ReentrantLock offers timed/interruptible acquisition; unlock in finally.
+- Executor admission: core → queue → max → reject. Bound queues and monitor saturation.
+- Future.get blocks; submit captures failures. Interrupt is cooperative; shutdownNow does not guarantee termination.
+- Latch waits once, barrier coordinates phases, semaphore caps in-flight tasks (not rate).
+- CompletableFuture: thenCompose for dependent futures, thenCombine for independent results; use explicit executors and timeouts.
+- ThreadLocal: remove in finally, especially in reused workers; use safe publication/immutable snapshots.
+- Virtual threads (Java 21+) scale blocking I/O, not CPU; limit scarce resources separately.
+
+[Concurrency learning path](../java/multithreading/index.md) · [Hands-on problems](../java/multithreading/hands-on-concurrency-problems.md)
 
 ## Interview Tip
 

@@ -1,5 +1,7 @@
 # Java Multithreading — Deep Preparation
 
+[Updated canonical concurrency lessons](../../java/multithreading/index.md) · [Hands-on interview problems](../../java/multithreading/hands-on-concurrency-problems.md) · [Java 21 virtual threads](../../java/multithreading/virtual-threads.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Thread pool diagram](diagrams.md)
 
 Use the [concurrency lab](tutorial.md) alongside these notes. It recreates a lost update, fills a thread pool, cancels a running task, and combines two future results. The choice of threads, locks, and queues is easier to explain when you can trace one task from submission to completion.

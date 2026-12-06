@@ -139,6 +139,10 @@ nav:
           - ReentrantLock and ReadWriteLock: java/multithreading/reentrantlock-and-readwritelock.md
           - CountDownLatch, CyclicBarrier, and Semaphore: java/multithreading/countdownlatch-cyclicbarrier-semaphore.md
           - Async, CompletableFuture, and ForkJoin: java/multithreading/async-completablefuture-forkjoin.md
+          - ThreadLocal and Safe Publication: java/multithreading/threadlocal-and-safe-publication.md
+          - Virtual Threads (Java 21+): java/multithreading/virtual-threads.md
+          - Hands-on Concurrency Interview Problems: java/multithreading/hands-on-concurrency-problems.md
+          - Production Diagnostics: java/multithreading/concurrency-diagnostics.md
       - Exception Handling:
           - Overview, Hierarchy, Checked vs Unchecked: java/exception-handling/index.md
           - throw, throws, and Propagation: java/exception-handling/throw-throws-and-propagation.md

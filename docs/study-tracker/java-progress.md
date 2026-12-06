@@ -93,3 +93,13 @@
 - [ ] [Annotations, reflection and serialization](../java/annotations-reflection-and-serialization.md)
 - [ ] [Catch, finally and interview traps](../java/exception-handling/catch-finally-and-interview-traps.md)
 - [ ] [JVM memory leaks and diagnostics](../java/jvm/memory-leaks-and-diagnostics.md)
+
+## Concurrency — Additional Topics
+
+- [ ] [ThreadLocal and safe publication](../java/multithreading/threadlocal-and-safe-publication.md)
+- [ ] [ReentrantLock, ReadWriteLock and StampedLock](../java/multithreading/reentrantlock-and-readwritelock.md)
+- [ ] [CountDownLatch, CyclicBarrier and Semaphore](../java/multithreading/countdownlatch-cyclicbarrier-semaphore.md)
+- [ ] [Cancellation and shutdown](../java/multithreading/shutdown-interrupts-and-thread-safety.md)
+- [ ] [Virtual threads (Java 21+)](../java/multithreading/virtual-threads.md)
+- [ ] [Hands-on concurrency problems](../java/multithreading/hands-on-concurrency-problems.md)
+- [ ] [Production concurrency diagnostics](../java/multithreading/concurrency-diagnostics.md)

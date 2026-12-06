@@ -392,3 +392,7 @@ See [COLLECTIONS_PILOT_AUDIT.md](COLLECTIONS_PILOT_AUDIT.md) for the detailed co
 ## Milestone 2 — Core Java, OOP and JVM
 
 See [CORE_JAVA_OOP_JVM_AUDIT.md](CORE_JAVA_OOP_JVM_AUDIT.md) for the concept-by-concept coverage audit, 30 rewritten pages, 5 additional lessons, and validation limitations. Baseline inventory and backlog above remain historical.
+
+## Milestone 3 — Java Multithreading and Concurrency
+
+See [CONCURRENCY_AUDIT.md](CONCURRENCY_AUDIT.md) for the concept-level audit against existing pages and original learning conversation, 12 rewritten pages, 4 new lessons, and validation limitations. Baseline inventory above remains historical.
