@@ -103,3 +103,9 @@
 - [ ] [Virtual threads (Java 21+)](../java/multithreading/virtual-threads.md)
 - [ ] [Hands-on concurrency problems](../java/multithreading/hands-on-concurrency-problems.md)
 - [ ] [Production concurrency diagnostics](../java/multithreading/concurrency-diagnostics.md)
+
+## Streams and Functional Programming — Additional Topics
+
+- [ ] [Primitive streams and numeric aggregation](../java/stream-api/primitive-streams.md)
+- [ ] [Pipeline internals and Spliterator](../java/stream-api/pipeline-internals-and-spliterator.md)
+- [ ] [Hands-on stream interview problems](../java/stream-api/hands-on-stream-interview-problems.md)

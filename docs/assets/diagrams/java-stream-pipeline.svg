@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">Lazy stream pipeline and short-circuiting</title><desc id="desc">Source values 1, 2, 3 and 4; filter even numbers and map times ten; findFirst stops after 2 produces 20. Values 3 and 4 need not be read.</desc>
+<rect width="720" height="300" rx="12" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" fill="#172554" text-anchor="middle">
+<text x="360" y="28" font-weight="bold" font-size="19">Terminal operation drives traversal</text>
+<g fill="#dbeafe" stroke="#2563eb"><rect x="22" y="55" width="150" height="54" rx="8"/><rect x="198" y="55" width="150" height="54" rx="8"/><rect x="374" y="55" width="150" height="54" rx="8"/><rect x="550" y="55" width="148" height="54" rx="8"/></g>
+<text x="97" y="77" font-weight="bold">Source</text><text x="97" y="96" font-size="13">1, 2, 3, 4</text><text x="273" y="77" font-weight="bold">filter</text><text x="273" y="96" font-size="13">even?</text><text x="449" y="77" font-weight="bold">map</text><text x="449" y="96" font-size="13">× 10</text><text x="624" y="77" font-weight="bold">findFirst</text><text x="624" y="96" font-size="13">first result</text>
+<g stroke="#475569" stroke-width="2" fill="none"><path d="M172 82 H198 l-7 -4 m7 4 l-7 4"/><path d="M348 82 H374 l-7 -4 m7 4 l-7 4"/><path d="M524 82 H550 l-7 -4 m7 4 l-7 4"/></g>
+<g font-size="16"><text x="97" y="148">1</text><text x="273" y="148" fill="#b91c1c">Rejected</text><text x="97" y="190">2</text><text x="273" y="190" fill="#166534">Accepted</text><text x="449" y="190">20</text><text x="624" y="190" font-weight="bold" fill="#166534">20 — stop</text></g>
+<g stroke="#94a3b8" stroke-width="1.5" fill="none"><path d="M112 142 H225"/><path d="M112 184 H225"/><path d="M320 184 H426"/><path d="M464 184 H570"/></g>
+<text x="97" y="237" fill="#64748b">3, 4</text><text x="360" y="237" fill="#64748b" font-size="14">Not needed by this sequential traversal</text>
+<text x="360" y="277" font-size="13">Intermediate stages describe work; execution starts when a terminal requests a result.</text>
+</g></svg>

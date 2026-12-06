@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 335" role="img" aria-labelledby="title desc">
+<title id="title">Parallel collector accumulation</title><desc id="desc">Split four input elements into two partitions. Each gets its own empty container, accumulates results, combines containers, and finishes.</desc>
+<rect width="680" height="335" rx="12" fill="#f8fafc"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6z" fill="#475569"/></marker></defs>
+<g font-family="Arial,sans-serif" fill="#172554" text-anchor="middle">
+<rect x="240" y="15" width="200" height="45" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="43" font-weight="bold">Source [1, 2, 3, 4]</text>
+<g fill="#e0f2fe" stroke="#0369a1"><rect x="35" y="93" width="270" height="55" rx="8"/><rect x="375" y="93" width="270" height="55" rx="8"/></g>
+<text x="170" y="114" font-weight="bold">Supplier → empty A</text><text x="170" y="135" font-size="14">Accumulate 1, 2 → [1, 2]</text><text x="510" y="114" font-weight="bold">Supplier → empty B</text><text x="510" y="135" font-size="14">Accumulate 3, 4 → [3, 4]</text>
+<rect x="175" y="185" width="330" height="53" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="207" font-weight="bold">Combiner</text><text x="340" y="226" font-size="14">Merge partial containers [1, 2, 3, 4]</text>
+<rect x="220" y="270" width="240" height="47" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="340" y="290" font-weight="bold">Finisher</text><text x="340" y="307" font-size="13">Final result</text>
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M300 60 L170 93"/><path d="M380 60 L510 93"/><path d="M170 148 L280 185"/><path d="M510 148 L400 185"/><path d="M340 238 V270"/></g>
+</g></svg>

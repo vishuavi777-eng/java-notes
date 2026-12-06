@@ -396,3 +396,7 @@ See [CORE_JAVA_OOP_JVM_AUDIT.md](CORE_JAVA_OOP_JVM_AUDIT.md) for the concept-by-
 ## Milestone 3 — Java Multithreading and Concurrency
 
 See [CONCURRENCY_AUDIT.md](CONCURRENCY_AUDIT.md) for the concept-level audit against existing pages and original learning conversation, 12 rewritten pages, 4 new lessons, and validation limitations. Baseline inventory above remains historical.
+
+## Milestone 4 — Stream API and Functional Programming
+
+See [STREAM_API_AUDIT.md](STREAM_API_AUDIT.md) for the concept-level audit, 7 rewritten Stream API pages, expanded functional interfaces lesson, 3 new lessons and 27 worked interview problems. Baseline inventory above remains historical.

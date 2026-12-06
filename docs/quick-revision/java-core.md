@@ -63,6 +63,22 @@
 
 [Detailed Collections learning path](../java/collections-framework/index.md) · [Complexity and interview revision](../java/15-collections-framework-part-2.md)
 
+## Stream API and functional programming
+
+- Stream is a single-use pipeline, not storage. Intermediate stages are lazy; terminal drives traversal and may skip stages.
+- filter keeps matches; map transforms one-to-one; flatMap flattens zero/many. sorted/distinct are stateful; limit/findFirst can short-circuit.
+- takeWhile operates on an ordered matching prefix; filter does not stop at the first nonmatch.
+- reduce needs neutral identity, associative operations and compatible combiner. collect supplies independent containers and merges partial results.
+- groupingBy classifies with downstream aggregation; toMap needs duplicate-key policy; partitioningBy provides true/false groups.
+- Stream.toList (Java 16+) is unmodifiable; Collectors.toList has no mutability guarantee.
+- Optional.orElse is eager, orElseGet lazy; flatMap avoids nested Optionals.
+- mapToInt/mapToLong avoid boxing; check overflow and empty aggregates.
+- Spliterator partitions and reports source characteristics. Parallel streams are not automatically faster; avoid shared mutation and blocking I/O.
+- Predicate tests, Function maps, Consumer acts, Supplier creates. andThen applies first function then next; compose reverses that application order.
+- For second highest distinct salary, map salary → distinct → descending sort → skip(1) → findFirst. Define ties, order and absence.
+
+[Stream API learning path](../java/stream-api/index.md) · [27 worked coding problems](../java/stream-api/hands-on-stream-interview-problems.md)
+
 ## Multithreading
 
 - start creates a concurrent thread; run is an ordinary call; join waits for termination and establishes visibility.

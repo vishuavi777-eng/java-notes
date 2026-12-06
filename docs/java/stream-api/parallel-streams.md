@@ -1,113 +1,81 @@
 # Parallel Streams
 
-## Definition
+## Sequential vs parallel
 
-Parallel streams split stream processing across multiple threads using the common ForkJoinPool.
+Sequential stream executes pipeline without parallel partitioning. A parallel stream allows work to be partitioned and combined. The mode is a property of the pipeline; sequential() and parallel() set it, with last selection controlling evaluation. Parallel does not guarantee tasks run on multiple cores or improve latency.
 
-## Why It Matters
+![Parallel stream partition and reduction](../../assets/diagrams/java-stream-collector.svg)
 
-Parallel streams can improve performance for CPU-heavy independent work, but they can also make code slower or unsafe when used incorrectly.
+OpenJDK generally uses ForkJoin tasks, typically common pool when invoked externally; caller can participate. Stream API does not promise a particular executor or thread count. Do not depend on undocumented custom ForkJoinPool behavior. See [ForkJoin and concurrency](../multithreading/async-completablefuture-forkjoin.md).
 
-## Core Example
+## When it can help
 
-```java
-long count = numbers.parallelStream()
-    .filter(n -> isPrime(n))
-    .count();
-```
+| Better candidate | Poor candidate |
+|---|---|
+| Large, easily split arrays/lists | Tiny lists or expensive source splitting |
+| Independent CPU-heavy operations | Blocking database/HTTP calls |
+| Associative reductions | Stateful mutation, cross-element dependencies |
+| Limited ordering constraints | Frequent ordered limit/skip/distinct or sorted |
 
-## Common Traps
+Splitting, task scheduling, memory locality and merging partial results cost time. Workload size, per-element CPU cost and available processors matter. In a busy server, parallel streams compete for shared CPU and pool capacity; use measured concurrency design.
 
-- Parallel does not always mean faster.
-- Shared mutable state can create race conditions.
-- Ordering can reduce performance.
-- Blocking I/O inside parallel streams can hurt the common pool.
-- Small data sets often do not benefit.
-
-## Interview Answer
-
-Parallel streams process data using multiple threads. They are useful when work is CPU-heavy, independent, and large enough to justify splitting overhead. They should be avoided for shared mutable state, blocking operations, and code where ordering or side effects matter.
-
-## Quick Revision
-
-- Uses common ForkJoinPool.
-- Best for CPU-bound independent tasks.
-- Avoid shared mutable state.
-- Avoid blocking I/O.
-- Measure before using.
-- Sequential stream is safer by default.
-
-## Deep Dive
-
-### Sequential vs Parallel
+## Correct parallel reduction
 
 ```java
-users.stream()
-    .filter(User::isActive)
-    .toList();
+import java.util.*;
+import java.util.stream.*;
+class Example {
+    public static void main(String[] args) {
+        long seq = LongStream.rangeClosed(1, 10000).sum();
+        long par = LongStream.rangeClosed(1, 10000).parallel().sum();
+        System.out.println(seq == par);
+        System.out.println(par);
+        List<Integer> values = IntStream.rangeClosed(1, 6).boxed()
+            .parallel().map(n -> n*n).toList();
+        System.out.println(values);
+    }
+}
 ```
+
+Output: true, 50005000, [1, 4, 9, 16, 25, 36]. Ordered stream.toList preserves encounter order although mapper invocations can occur in different order/threads.
+
+## Avoid shared mutable state
+
+An unsafe pattern is a parallel forEach adding elements to one external ArrayList. Even synchronized side effects may lose desired ordering, add contention or hide incorrect semantics. Use collect or reduction with isolated partial state.
 
 ```java
-users.parallelStream()
-    .filter(User::isActive)
-    .toList();
+import java.util.*;
+import java.util.stream.*;
+class Example {
+    public static void main(String[] args) {
+        List<Integer> out = IntStream.rangeClosed(1,1000).boxed()
+            .parallel().filter(n -> n % 2 == 0).collect(Collectors.toList());
+        System.out.println(out.size());
+        System.out.println(out.get(0) + " " + out.get(out.size()-1));
+    }
+}
 ```
 
-Parallel stream splits work internally.
+Output: 500 then 2 1000. Ordinary collector containers need not themselves be concurrent: the framework isolates partial accumulation then combines it. External shared mutation is different.
 
-### Good Use Case
+## Ordering and short-circuiting
 
-Good candidate:
+forEach does not guarantee encounter order in parallel; forEachOrdered processes actions in encounter order if defined, which can reduce throughput. findAny is nondeterministic by contract; findFirst preserves the first in an ordered stream. unordered removes order constraint, not necessarily shuffles. Ordered limit/skip and distinct may need coordination.
 
-- Large input.
-- CPU-heavy operation.
-- No shared mutation.
-- No strict ordering requirement.
+Floating-point sum can differ slightly for different accumulation orders; use tolerances for numerical tests, exact representations when required. Subtraction is not associative; reduce with it is unsafe for parallel equivalence. See [reduction](terminal-operations.md).
 
-Example:
+## Production checklist
 
-```java
-List<Result> results = inputs.parallelStream()
-    .map(this::cpuHeavyCalculation)
-    .toList();
-```
+- Measure representative sequential vs parallel workloads using JMH, warmup, forks and results that cannot be optimized away.
+- Check source splitting and operations requiring buffering; avoid nested parallel streams.
+- Do not parallelize DB calls by default (transaction/session context and connection limits). Use explicit executor/structured I/O strategy with timeouts and appropriate resource limits.
+- Do not assume ThreadLocal context propagates to ForkJoin workers.
+- Prefer sequential unless measured benefits justify parallel; Java 21 virtual threads target I/O concurrency, not parallel CPU reductions.
 
-### Bad Use Case
+## Interview answer
 
-```java
-List<String> output = new ArrayList<>();
+Parallel streams split work and merge partial results, usually using ForkJoin in OpenJDK. They are useful for sufficiently large independent CPU-heavy work with associative reductions. Shared mutation, blocking I/O, poor splitting and ordering costs can undermine performance or correctness.
 
-users.parallelStream()
-    .forEach(user -> output.add(user.getName()));
-```
+## References
 
-This is unsafe because `ArrayList` is not thread-safe.
-
-Better:
-
-```java
-List<String> output = users.parallelStream()
-    .map(User::getName)
-    .toList();
-```
-
-### forEach vs forEachOrdered
-
-```java
-stream.parallel()
-    .forEach(System.out::println);
-```
-
-Order is not guaranteed.
-
-```java
-stream.parallel()
-    .forEachOrdered(System.out::println);
-```
-
-Order is preserved, but performance may reduce.
-
-### Senior-Level Notes
-
-Parallel streams use the common pool by default. In backend applications, this can interfere with other tasks using the same pool. For critical performance work, explicit executor design is often better.
-
+[Stream package](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/package-summary.html) · [ForkJoinPool](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ForkJoinPool.html) · [Spliterator](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Spliterator.html)

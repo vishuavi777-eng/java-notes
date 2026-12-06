@@ -125,7 +125,10 @@ nav:
           - Collectors and Grouping: java/stream-api/collectors-and-grouping.md
           - Optional and Null Handling: java/stream-api/optional-and-null-handling.md
           - Parallel Streams: java/stream-api/parallel-streams.md
+          - Primitive Streams and Numeric Aggregation: java/stream-api/primitive-streams.md
+          - Pipeline Internals and Spliterator: java/stream-api/pipeline-internals-and-spliterator.md
           - Interview Traps and Best Practices: java/stream-api/interview-traps-and-best-practices.md
+          - Hands-on Stream Interview Problems: java/stream-api/hands-on-stream-interview-problems.md
       - Multithreading:
           - Fundamentals and Thread Lifecycle: java/multithreading/index.md
           - Race Conditions, sleep, and wait: java/multithreading/race-condition-sleep-wait.md

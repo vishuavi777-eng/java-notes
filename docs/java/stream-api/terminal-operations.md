@@ -1,121 +1,117 @@
-# Stream Terminal Operations
+# Stream Terminal Operations and Reduction
 
-## Definition
+## Terminal operations
 
-Terminal operations finish a stream pipeline and produce a result or side effect.
+Terminal operations consume a pipeline to return a result or perform traversal. Some return Optional to represent an empty result; others short-circuit.
 
-## Why It Matters
+| Operation | Result |
+|---|---|
+| count | long count |
+| min / max | `Optional<T>`, comparator required for object stream |
+| findFirst / findAny | `Optional<T>`, short-circuit |
+| anyMatch / allMatch / noneMatch | boolean, short-circuit |
+| forEach / forEachOrdered | void, action |
+| reduce | Combine elements into value |
+| collect | Mutable reduction into container or summary |
+| toList (Java 16) | Unmodifiable list |
+| toArray | Object[] or typed array with generator |
+| iterator / spliterator | Escape hatch for external traversal |
 
-Without a terminal operation, a stream pipeline does not execute. Terminal operations are key to collecting, counting, matching, reducing, and iterating results.
-
-## Core Example
-
-```java
-long activeCount = users.stream()
-    .filter(User::isActive)
-    .count();
-```
-
-## Common Traps
-
-- A stream pipeline runs only after terminal operation.
-- After terminal operation, the stream is consumed.
-- `forEach` should not be abused for mutation.
-- `findFirst` and `findAny` differ in parallel streams.
-- `reduce` can be hard to read when a collector is clearer.
-
-## Interview Answer
-
-Terminal operations trigger stream execution and produce the final result. Examples include `collect`, `toList`, `count`, `forEach`, `reduce`, `anyMatch`, `allMatch`, `noneMatch`, `findFirst`, and `findAny`.
-
-## Quick Revision
-
-- Terminal operations start execution.
-- Stream is consumed after terminal operation.
-- `count` returns number of elements.
-- `toList` collects elements.
-- `anyMatch` checks at least one.
-- `reduce` combines values.
-
-## Deep Dive
-
-### toList
-
-Modern Java:
+## Matching and selection
 
 ```java
-List<String> names = users.stream()
-    .map(User::getName)
-    .toList();
+import java.util.*;
+import java.util.stream.*;
+class Example {
+    public static void main(String[] args) {
+        List<Integer> values = List.of(3, 8, 2);
+        System.out.println(values.stream().anyMatch(n -> n > 5));
+        System.out.println(values.stream().allMatch(n -> n > 5));
+        System.out.println(values.stream().noneMatch(n -> n < 0));
+        System.out.println(values.stream().filter(n -> n % 2 == 0).findFirst().orElse(-1));
+        System.out.println(values.stream().max(Integer::compare).orElseThrow());
+        System.out.println(Stream.<Integer>empty().allMatch(n -> n > 0));
+    }
+}
 ```
 
-`toList()` returns an unmodifiable list in modern Java.
+Output: true, false, true, 8, 8, true. Empty anyMatch is false; empty allMatch and noneMatch are true (vacuous truth). No predicate call is needed for empty input. findFirst respects encounter order if present, findAny may return any element. Neither guarantees a selected null can be represented (NullPointerException). min/max on empty returns empty.
 
-If you need mutable list:
+## Reduction
+
+reduce folds elements into one result. An identity is a neutral value (0 for sum, 1 for product), not an arbitrary seed or default. A binary operator must be associative: grouping operations must not alter the result.
 
 ```java
-List<String> names = users.stream()
-    .map(User::getName)
-    .collect(Collectors.toCollection(ArrayList::new));
+import java.util.*;
+class Example {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(2,3,4);
+        int sum = nums.stream().reduce(0, Integer::sum);
+        int product = nums.stream().reduce(1, (a,b) -> a*b);
+        Optional<Integer> maximum = nums.stream().reduce(Integer::max);
+        System.out.println(sum);
+        System.out.println(product);
+        System.out.println(maximum.orElseThrow());
+        System.out.println(List.<Integer>of().stream().reduce(0, Integer::sum));
+    }
+}
 ```
 
-### count
+Output: 9, 24, 4, 0. With no identity, reduce returns Optional.empty for empty input. It combines a first element with the rest otherwise. Subtraction is not associative, so a parallel reduction with subtraction can give a different answer. Using 10 as sum identity can add 10 once per partition, not just once globally.
+
+## Three-argument reduce
+
+Use when result type differs from element type. Accumulator maps current partial result plus an element to another result; combiner merges two partial results.
 
 ```java
-long count = users.stream()
-    .filter(User::isActive)
-    .count();
+import java.util.*;
+class Example {
+    public static void main(String[] args) {
+        List<String> words = List.of("Java", "SQL", "API");
+        int letters = words.parallelStream().reduce(
+            0, (total, word) -> total + word.length(), Integer::sum);
+        System.out.println(letters);
+    }
+}
 ```
 
-### forEach
+Output: 10. Combiner identity must be neutral and compatible with accumulation: combining u with accumulation of t into identity must match accumulating t into u. All functions must be non-interfering and stateless. Prefer mapToInt(String::length).sum() for this example.
+
+## reduce vs collect
+
+reduce is best for value reductions (sum, product, min, max, immutable aggregation). Do not mutate a shared identity object such as ArrayList or StringBuilder inside reduce: parallel partitions can share it and corrupt results. collect supplies independent mutable containers when needed, then merges them.
+
+## toList, collect and toArray
 
 ```java
-users.stream()
-    .filter(User::isActive)
-    .forEach(user -> sendEmail(user));
+import java.util.*;
+import java.util.stream.*;
+class Example {
+    public static void main(String[] args) {
+        List<String> data = List.of("a","b");
+        List<String> result = data.stream().toList();
+        List<String> mutable = data.stream().collect(Collectors.toCollection(ArrayList::new));
+        mutable.add("c");
+        String[] array = data.stream().toArray(String[]::new);
+        System.out.println(result);
+        System.out.println(mutable);
+        System.out.println(Arrays.toString(array));
+    }
+}
 ```
 
-Use carefully. If the main goal is mutation or side effects, a loop may be clearer.
+Output: [a, b], [a, b, c], [a, b]. Collectors.toList does not guarantee concrete type or mutability; Stream.toList guarantees an unmodifiable result, not deep immutability. Use explicit collection supplier if mutable is required.
 
-### anyMatch, allMatch, noneMatch
+## Side effects and count
 
-```java
-boolean hasAdmin = users.stream()
-    .anyMatch(user -> user.getRole().equals("ADMIN"));
-```
+forEach is appropriate when the intended result is a side effect (e.g. print), but parallel order is not guaranteed. forEachOrdered respects encounter order if defined. count may compute from known source size without traversing size-preserving stages; map/peek side effects may be skipped.
 
-```java
-boolean allActive = users.stream()
-    .allMatch(User::isActive);
-```
+## Interview answer
 
-```java
-boolean noDeletedUsers = users.stream()
-    .noneMatch(User::isDeleted);
-```
+Terminal operations request the result and consume the stream. Match and find can stop early. reduce combines immutable values with associative logic and a neutral identity; collect is for mutable accumulation. I use specialized summaries when simpler and handle empty Optional results explicitly.
 
-These operations can short-circuit.
+See [collectors](collectors-and-grouping.md) and [primitive streams](primitive-streams.md).
 
-### findFirst and findAny
+## References
 
-```java
-Optional<User> firstActive = users.stream()
-    .filter(User::isActive)
-    .findFirst();
-```
-
-`findFirst()` respects encounter order.
-
-`findAny()` allows more flexibility, especially in parallel streams.
-
-### reduce
-
-```java
-int sum = nums.stream()
-    .reduce(0, Integer::sum);
-```
-
-Use `reduce` when combining many values into one result.
-
-For grouping or building collections, collectors are usually clearer.
-
+[Stream API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html) · [Reduction](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/package-summary.html)
