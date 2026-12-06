@@ -300,6 +300,13 @@ nav:
           - Password Hashing: spring/security/password-hashing.md
           - Role-Based Access: spring/security/role-based-access.md
           - Common Security Traps: spring/security/common-security-traps.md
+          - Authentication Internals: spring/security/authentication-internals.md
+          - Bearer Authentication and Resource Server: spring/security/bearer-authentication.md
+          - Access and Refresh Tokens: spring/security/refresh-token-lifecycle.md
+          - Logout and Revocation: spring/security/revocation.md
+          - Sessions CSRF and CORS: spring/security/web-security.md
+          - OAuth 2.0 and OIDC: spring/security/oauth-oidc.md
+          - Employee Security Lab: spring/security/employee-security-lab.md
       - Testing:
           - Overview: spring/testing/index.md
           - Service Unit Test: spring/testing/service-unit-test.md

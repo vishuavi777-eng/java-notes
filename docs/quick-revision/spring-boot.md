@@ -49,11 +49,20 @@
 
 ## Security
 
-- Authentication: who are you?
-- Authorization: what can you access?
-- JWT is stateless token-based auth.
-- Passwords must be hashed.
-- Backend must enforce role-based access.
+- Authentication = trusted identity; authorization = permission plus record/tenant ownership.
+- DelegatingFilterProxy → FilterChainProxy (first matching chain) → context/defenses/authentication → AuthorizationFilter → MVC.
+- ProviderManager delegates to DaoAuthenticationProvider; UserDetailsService loads record, PasswordEncoder matches hash; SecurityContext holds Authentication.
+- Adaptive salted password encoder; no plaintext passwords, fast raw hashes or logged secrets.
+- Signed JWT = header + claims + signature, not encryption. Allowlist algorithm and verify trusted key, issuer, audience, expiry, subject and token purpose.
+- BearerTokenAuthenticationFilter → JwtAuthenticationProvider → JwtDecoder → converter → context. Prefer resource server over custom JWT filter.
+- hasRole("ADMIN") checks ROLE_ADMIN; hasAuthority exact match; default scope conversion SCOPE_. Method security plus ownership.
+- Missing/invalid bearer → 401; valid but insufficient authority → 403; filter errors may precede MVC advice.
+- Refresh opaque high-entropy secret; store digest, rotate atomically, revoke family on reuse. Logout refresh doesn't instantly invalidate access JWT.
+- Redis denylist issuer+jti through expiry/skew; explicit failure policy. Role changes need short lifetime or current checks/revocation.
+- Cookie/session authentication needs CSRF; header-only bearer may disable for that chain. CORS is browser policy, not authorization.
+- OAuth delegates authorization; OIDC adds identity; JWT is format. Authorization code + PKCE and client credentials for appropriate scenarios.
+
+[Detailed security roadmap](../spring/security/index.md) · [Employee security lab](../spring/security/employee-security-lab.md)
 
 ## Testing and Production
 

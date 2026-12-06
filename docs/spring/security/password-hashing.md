@@ -1,64 +1,43 @@
 # Password Hashing
 
-## Definition
+## Why adaptive hashing?
 
-Password hashing converts a password into a one-way hashed value before storing it in the database.
+Passwords have low entropy compared with random cryptographic secrets. A fast hash (SHA-256 alone) lets attackers try billions of guesses offline if the database leaks. Password encoders use salt and deliberately expensive algorithms. Encryption is reversible; a password verifier does not need to recover the original.
 
-## Why It Matters
+| Algorithm | Use |
+|---|---|
+| BCrypt | Adaptive cost, built-in random salt; widely supported; input length limitations (72 bytes) |
+| Argon2id | Memory-hard, preferred in many new password systems if supported/configured |
+| PBKDF2 | Iterated KDF, often used where compliance requires it |
+| SHA-256 | Fast digest; suitable for high-entropy opaque token lookup, not raw passwords |
 
-Plain text passwords are a serious security risk. If the database leaks, user passwords must not be directly visible.
+Tune cost with realistic load and security requirements. Salt is unique, non-secret and stored with hash; pepper is an optional separately managed secret requiring a rotation plan. Never truncate passwords silently; account for UTF-8 byte length and encoder limits.
 
-## Core Example
+## Registration and login
 
 ```java
-PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-String hash = passwordEncoder.encode(rawPassword);
+@Bean
+PasswordEncoder passwordEncoder() {
+    return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+}
+
+// registration in service:
+String stored = encoder.encode(rawPassword);
+// authentication:
+boolean correct = encoder.matches(candidatePassword, stored);
 ```
 
-## Common Traps
+Spring's delegating encoder stores algorithm identifier such as {bcrypt} followed by the encoded value. BCrypt includes version, cost and salt. Encoding the same password twice normally yields different strings; matches recomputes with the stored parameters. Do not compare two fresh encoded strings. Use upgradeEncoding and a controlled successful-login hash upgrade (e.g. UserDetailsPasswordService), not mass conversion without originals.
 
-- Storing plain text passwords.
-- Encrypting passwords instead of hashing them.
-- Using weak hashing algorithms.
-- Logging passwords.
-- Returning password fields in API responses.
+## Practical safeguards
+
+- Validate registration input, cap request size and rate limit login; credential stuffing is an online threat.
+- Use TLS, avoid logging bodies/passwords, exclude hash from all DTOs. Never return password hash to frontend.
+- Generic login errors; monitor credential abuse without leaking account existence. Prefer standard provider's timing mitigations.
+- Apply MFA/risk controls as appropriate. Reset tokens should be high-entropy, short-lived, hashed, one use; revoke relevant sessions after reset.
 
 ## Interview Answer
 
-Passwords should never be stored in plain text. In Spring Security, we commonly use `PasswordEncoder`, such as `BCryptPasswordEncoder`, to hash passwords. During login, the raw password is compared with the stored hash using the password encoder.
+I store adaptive salted password hashes, never plaintext or reversible passwords. BCrypt verifies with matches using the salt and cost encoded in the hash. DelegatingPasswordEncoder supports migration of algorithms over time. Rate limiting and TLS protect the online login flow.
 
-## Quick Revision
-
-- Never store plain text passwords.
-- Use one-way hashing.
-- BCrypt is commonly used.
-- Compare raw password with hash using `matches`.
-- Never expose password in response DTO.
-
-## Deep Dive
-
-### Registration Flow
-
-```java
-String encodedPassword = passwordEncoder.encode(request.password());
-user.setPassword(encodedPassword);
-userRepository.save(user);
-```
-
-### Login Check
-
-```java
-boolean valid = passwordEncoder.matches(rawPassword, user.getPassword());
-```
-
-### Hashing vs Encryption
-
-Hashing is one-way. Encryption is reversible with a key. Passwords should be hashed, not encrypted.
-
-### Common Interview Questions
-
-- Why should passwords be hashed?
-- What is BCrypt?
-- Hashing vs encryption?
-- How do you verify a password during login?
-
+[Spring password storage](https://docs.spring.io/spring-security/reference/7.1/features/authentication/password-storage.html) · [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)

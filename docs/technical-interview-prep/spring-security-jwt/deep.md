@@ -1,5 +1,7 @@
 # Spring Security and JWT — Deep Preparation
 
+[Canonical security roadmap](../../spring/security/index.md) · [Checked-in Employee security lab with refresh rotation](../../spring/security/employee-security-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Request flow diagram](diagrams.md)
 
 In the [Employee API lab](tutorial.md), Asha can read her own account details and the admin can open the admin endpoint. Use those two accounts to trace where Spring verifies identity and where it checks permissions.

@@ -1,63 +1,31 @@
 # Spring Security Fundamentals
 
-## Definition
+Security is a chain of decisions: identify the caller, decide what they may do, and protect the credentials and data throughout the request. Spring Security supplies the servlet filter chain, authentication providers, authorization managers and common web defenses. Spring Boot configures defaults; your application owns its security policy.
 
-Spring Security provides authentication, authorization, and protection mechanisms for Spring applications.
+## Learning path
 
-## Why It Matters
+| Lesson | What you learn |
+|---|---|
+| [Authentication vs authorization](authentication-vs-authorization.md) | Identity, permissions, threat boundaries |
+| [Security filter chain](security-filter-chain.md) | Request matching, filter order and exception translation |
+| [Authentication internals](authentication-internals.md) | Manager, provider, UserDetails, context lifecycle |
+| [Password hashing](password-hashing.md) | BCrypt, adaptive hashing, salts, migration |
+| [JWT flow](jwt-flow.md) | Structure, signing, claims, validation and keys |
+| [Bearer filter and resource server](bearer-authentication.md) | Framework-managed JWT validation vs custom filter |
+| [Role-based access](role-based-access.md) | Authorities, ownership, method security |
+| [Access and refresh tokens](refresh-token-lifecycle.md) | Rotation, concurrency and reuse detection |
+| [Logout and revocation](revocation.md) | Redis denylist, TTL, role changes and failure policies |
+| [Sessions, CSRF and CORS](web-security.md) | Credential transport, browser threats and defenses |
+| [OAuth 2.0 and OIDC](oauth-oidc.md) | Roles, grants, PKCE, identity vs access tokens |
+| [Security traps](common-security-traps.md) | Production hardening and negative tests |
+| [Employee security lab](employee-security-lab.md) | Java 17 / Boot 4.1.0 local API and refresh simulation |
 
-Most backend applications need secure APIs. Interviewers expect clear understanding of login, roles, JWT, password hashing, filters, and access control.
+## Employee Task project connection
 
-## Core Example
-
-```java
-@PreAuthorize("hasRole('ADMIN')")
-public void deleteEmployee(Long id) {
-    employeeRepository.deleteById(id);
-}
-```
-
-## Common Traps
-
-- Confusing authentication and authorization.
-- Storing plain text passwords.
-- Trusting roles sent by the client.
-- Not validating JWT properly.
-- Disabling CSRF without understanding why.
+Admin can assign tasks, employee can access only assigned tasks. Gateway authentication helps reject invalid requests early, but each service must enforce its own resource authorization. Never trust caller-supplied employee ID or role just because a request crossed a gateway. Independent services can verify access tokens using issuer public keys; do not distribute a signing private key to every service.
 
 ## Interview Answer
 
-Spring Security secures a Spring Boot application using a filter chain. Authentication checks who the user is. Authorization checks what the user can access. After successful authentication, Spring stores user details in the SecurityContext and applies access rules for protected APIs.
+Spring Security intercepts requests before MVC. It authenticates credentials, populates a security context, and enforces authorization at request and service boundaries. Password hashing, token verification and browser protections solve different threats. JWT is one credential format, not an entire security architecture.
 
-## Quick Revision
-
-- Authentication: identity.
-- Authorization: permission.
-- Passwords must be hashed.
-- JWT is used for stateless authentication.
-- SecurityContext stores current authentication.
-- Filter chain processes security before controller.
-
-## Deep Dive
-
-### Study Order
-
-1. Authentication vs authorization
-2. Spring Security filter chain
-3. Password hashing
-4. JWT flow
-5. Role-based access
-6. Common security traps
-
-### Employee Task Project Connection
-
-In the Employee Task / Call Allocation System, admin APIs can be protected so only admins can create employees, assign tasks, and view reports. Normal employees can only view or update their assigned work.
-
-### Common Interview Questions
-
-- What is Spring Security?
-- Authentication vs authorization?
-- What is SecurityContext?
-- How does JWT authentication work?
-- How do you restrict APIs by role?
-
+[Spring Security reference](https://docs.spring.io/spring-security/reference/7.1/) · [Boot OAuth2](https://docs.spring.io/spring-boot/4.1/reference/security/oauth2.html)

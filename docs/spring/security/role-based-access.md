@@ -1,75 +1,58 @@
 # Role-Based Access
 
-## Definition
+## Roles, authorities, scopes and ownership
 
-Role-based access means allowing or denying API access based on user roles or permissions.
+Spring GrantedAuthority stores a permission string. Role is a broad grouping; by default hasRole("ADMIN") checks ROLE_ADMIN (do not pass ROLE_ to hasRole). hasAuthority("TASK_ASSIGN") checks that exact string. A default JWT converter uses scope/scp to map to SCOPE_ authorities. A custom roles claim can be mapped explicitly; roles must be signed by a trusted issuer.
 
-## Why It Matters
-
-Most applications have different user types. Admin, manager, and employee should not have the same access.
-
-## Core Example
+| Caller | Policy |
+|---|---|
+| ADMIN | Create employees, assign tasks |
+| MANAGER | Assign within own team |
+| EMPLOYEE | Read/update own assigned tasks |
+| Anonymous | Only explicit public routes |
 
 ```java
-@PreAuthorize("hasRole('ADMIN')")
+http.authorizeHttpRequests(a -> a
+    .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+    .requestMatchers(HttpMethod.POST, "/api/tasks").hasRole("ADMIN")
+    .requestMatchers("/api/**").authenticated()
+    .anyRequest().denyAll());
+```
+
+Rules match in order. Use HTTP methods where the same path has different operations; fallback deny. Never trust client role or employee ID to authorize.
+
+## Method security
+
+```java
+@Configuration
+@EnableMethodSecurity
+class MethodSecurityConfig { }
+
+@PreAuthorize("hasAuthority('TASK_ASSIGN')")
 public TaskResponse assignTask(AssignTaskRequest request) {
-    return taskService.assignTask(request);
+    // execute authorized use case
 }
 ```
 
-## Common Traps
+Method-security advice intercepts calls on managed beans, analogous to transactions. Self-invocation may bypass advice; secure entry points and internal business checks. @PostAuthorize can inspect returned object but occurs after execution; avoid relying on it to prevent writes. @PreFilter/@PostFilter filter method collections and are not substitutes for bounded DB queries. URL security protects request routes, method security protects service operations, and query-level restrictions enforce actual ownership.
 
-- Giving every logged-in user full access.
-- Trusting role from frontend request.
-- Confusing role prefix `ROLE_`.
-- Not checking ownership for user-specific data.
-- Only hiding UI buttons but not securing backend APIs.
+```java
+@Transactional(readOnly = true)
+public TaskResponse readOwnTask(long id, String authenticatedUserId) {
+    Task task = repository.findByIdAndAssignedEmployeeId(id, authenticatedUserId)
+        .orElseThrow(TaskNotFoundException::new);
+    return TaskResponse.from(task);
+}
+```
+
+Illustrative authenticated ID must be derived server-side from trusted principal (not a request parameter passed untrusted). Use stable issuer-qualified subject, map it to local employee ID, include tenant where appropriate. Query and update ownership inside same transaction to avoid time-of-check/time-of-use races. For a manager, enforce team membership too.
+
+## Role changes
+
+A signed JWT is a snapshot. Removing ADMIN at the database does not change older tokens. Short lifetimes reduce exposure; urgent changes require revocation/current permission version, or opaque token introspection. New tokens should use current account/role data on refresh. See [revocation](revocation.md).
 
 ## Interview Answer
 
-Role-based access control restricts APIs based on roles like ADMIN, MANAGER, or EMPLOYEE. In Spring Security, access can be configured using HTTP security rules or method-level annotations like `@PreAuthorize`. Backend APIs must enforce access rules even if frontend hides options.
+Roles group users, authorities express exact permissions, scopes restrict token capabilities. I check endpoint and method policies plus object ownership/tenant constraints. Authentication is not enough to stop unauthorized record access.
 
-## Quick Revision
-
-- Role controls broad access.
-- Permission controls fine-grained access.
-- Use `@PreAuthorize` for method-level security.
-- Secure backend, not only frontend.
-- Also check ownership when needed.
-
-## Deep Dive
-
-### Employee Task Project Example
-
-```text
-ADMIN: create employees, assign tasks, view reports.
-MANAGER: assign tasks to team members.
-EMPLOYEE: view and update own tasks.
-```
-
-### Method Security
-
-```java
-@PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-public TaskResponse assignTask(AssignTaskRequest request) {
-    return taskService.assignTask(request);
-}
-```
-
-### Ownership Check
-
-Sometimes role is not enough.
-
-Example:
-
-```text
-Employee can view task only if task is assigned to that employee.
-```
-
-### Common Interview Questions
-
-- What is role-based access control?
-- Role vs permission?
-- What is `@PreAuthorize`?
-- Why is frontend-only access control not enough?
-
+[Request authorization](https://docs.spring.io/spring-security/reference/7.1/servlet/authorization/authorize-http-requests.html) · [Method security](https://docs.spring.io/spring-security/reference/7.1/servlet/authorization/method-security.html)

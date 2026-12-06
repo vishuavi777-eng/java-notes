@@ -1,5 +1,7 @@
 # Spring Security and JWT — Compact Interview Notes
 
+[Canonical security roadmap](../../spring/security/index.md) · [Checked-in Employee security lab with refresh rotation](../../spring/security/employee-security-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Request flow diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Authentication and authorization

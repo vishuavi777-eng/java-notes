@@ -1,5 +1,7 @@
 # Spring Security and JWT — Visual Revision
 
+[Canonical security roadmap](../../spring/security/index.md) · [Checked-in Employee security lab with refresh rotation](../../spring/security/employee-security-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md)
 
 ## Login and the next API request

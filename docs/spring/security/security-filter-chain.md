@@ -1,69 +1,55 @@
 # Spring Security Filter Chain
 
-## Definition
+## How it fits into Spring MVC
 
-The Spring Security filter chain is a series of filters that process HTTP requests before they reach the controller.
+![Servlet security and MVC pipeline](../../assets/diagrams/security-filter-flow.svg)
 
-## Why It Matters
+The servlet container invokes DelegatingFilterProxy, which delegates to Spring's FilterChainProxy. The proxy uses HttpFirewall and selects the first matching SecurityFilterChain. It invokes that chain's filters before DispatcherServlet. A chain matcher chooses which chain applies; authorizeHttpRequests request matchers choose policy within the selected chain.
 
-Spring Security works before controller methods. Understanding the filter chain helps explain JWT validation, login handling, and access control.
+## Simplified order (illustrative, not every filter)
 
-## Core Example
+| Stage | Typical component and responsibility |
+|---|---|
+| Context | SecurityContextHolderFilter loads context from repository; lifecycle cleanup |
+| Web defenses | HeaderWriterFilter, CorsFilter if configured, CsrfFilter if enabled |
+| Logout | LogoutFilter when configured |
+| Authentication | UsernamePasswordAuthenticationFilter for form login, BasicAuthenticationFilter or BearerTokenAuthenticationFilter depending on configuration |
+| Anonymous identity | AnonymousAuthenticationFilter when no identity established |
+| Exception translation | ExceptionTranslationFilter wraps later work |
+| Authorization | AuthorizationFilter evaluates request policy |
+| Application | DispatcherServlet, controller, service and method security |
 
-```text
-Request -> Security Filters -> Controller -> Service -> Repository
+The actual chain depends on enabled features and framework version. Inspect DEBUG chain startup logs in local development. Do not assume every filter is installed. Authentication filters can handle their own failures before ExceptionTranslationFilter; it catches downstream exceptions rather than every exception in the container.
+
+## Multiple chains
+
+```java
+@Bean
+@Order(1)
+SecurityFilterChain api(HttpSecurity http) throws Exception {
+    return http.securityMatcher("/api/**")
+        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .csrf(csrf -> csrf.disable()) // only explicit header bearer API, no cookies
+        .authorizeHttpRequests(a -> a.anyRequest().authenticated())
+        .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
+        .build();
+}
+
+@Bean
+@Order(2)
+SecurityFilterChain fallback(HttpSecurity http) throws Exception {
+    return http.authorizeHttpRequests(a -> a.anyRequest().denyAll()).build();
+}
 ```
 
-## Common Traps
+Excerpt assumes a configured JwtDecoder and imports. First match wins; a request unmatched by every chain may not be protected by Spring Security. Add a fallback. permitAll still passes through applicable security filters; ignoring a path removes those protections. Prefer permitAll for public routes where appropriate.
 
-- Thinking security starts inside controller.
-- Not knowing where JWT validation happens.
-- Not understanding why unauthorized requests never reach controller.
-- Disabling filters without understanding impact.
+## 401 vs 403 and MVC advice
+
+AuthenticationEntryPoint initiates authentication (for bearer API, 401 and WWW-Authenticate). AccessDeniedHandler handles an authenticated caller denied access (403). CSRF denial can be 403 even without normal bearer authorization failure. MVC ControllerAdvice handles exceptions in MVC, not failures that never enter MVC; configure the security handlers separately. Preserve bearer challenge semantics and avoid exposing validation internals.
 
 ## Interview Answer
 
-Spring Security uses a filter chain to intercept incoming HTTP requests. Filters can check credentials, validate tokens, create Authentication objects, store them in SecurityContext, and enforce authorization rules before the request reaches the controller.
+DelegatingFilterProxy connects the servlet container to FilterChainProxy. It picks the first matching chain, establishes context, applies authentication and web defenses, then authorization. Missing or invalid bearer credentials produce 401; valid credentials without permission produce 403. Only allowed requests reach MVC.
 
-## Quick Revision
-
-- Filters run before controllers.
-- JWT validation usually happens in a custom filter.
-- SecurityContext stores authenticated user details.
-- Unauthorized requests may be blocked before controller.
-- Filter order matters.
-
-## Deep Dive
-
-### Basic Flow
-
-```text
-1. Client sends request.
-2. Security filter chain receives request.
-3. Authentication filter checks token or credentials.
-4. SecurityContext is populated if valid.
-5. Authorization rules are checked.
-6. Request reaches controller if allowed.
-```
-
-### SecurityContext
-
-SecurityContext stores current authenticated user information for the current request.
-
-```java
-Authentication authentication = SecurityContextHolder
-    .getContext()
-    .getAuthentication();
-```
-
-### Employee Task Project Connection
-
-For an admin-only task assignment API, Spring Security can block non-admin users before the request reaches `TaskController`.
-
-### Common Interview Questions
-
-- What is Spring Security filter chain?
-- Where is JWT validated?
-- What is SecurityContext?
-- Why can a request be blocked before controller?
-
+[Spring Security architecture](https://docs.spring.io/spring-security/reference/7.1/servlet/architecture.html) · [Current context](authentication-internals.md)

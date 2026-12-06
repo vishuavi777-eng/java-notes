@@ -93,3 +93,13 @@
 - [ ] [Queries and Pagination](../spring/data-jpa/query-methods.md)
 - [ ] [Hibernate Performance and Schema](../spring/data-jpa/performance-and-schema.md)
 - [ ] [Employee JPA Lab](../spring/data-jpa/employee-jpa-lab.md)
+
+## Security advanced concepts (Milestone 7)
+
+- [ ] [Authentication Internals](../spring/security/authentication-internals.md)
+- [ ] [Bearer Authentication and Resource Server](../spring/security/bearer-authentication.md)
+- [ ] [Access and Refresh Tokens](../spring/security/refresh-token-lifecycle.md)
+- [ ] [Logout and Revocation](../spring/security/revocation.md)
+- [ ] [Sessions CSRF and CORS](../spring/security/web-security.md)
+- [ ] [OAuth 2.0 and OIDC](../spring/security/oauth-oidc.md)
+- [ ] [Employee Security Lab](../spring/security/employee-security-lab.md)

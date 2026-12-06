@@ -2,73 +2,29 @@
 
 ## Definition
 
-Authentication checks who the user is. Authorization checks what the user is allowed to access.
+Authentication establishes a trusted identity from evidence (password, certificate, session or verified token). Authorization decides whether that identity can perform this operation on this resource. An anonymous caller may be allowed a public resource; authentication is not required for every request.
 
-## Why It Matters
+| | Authentication | Authorization |
+|---|---|---|
+| Question | Who or what is calling? | May this caller do this? |
+| Input | Credential and identity | Principal, authorities, resource/tenant and policy |
+| Spring components | AuthenticationManager, providers | AuthorizationManager, request rules, method interceptors |
+| Failure in bearer API | 401, usually Bearer challenge | 403 for valid credentials lacking access |
+| Example | Verify Asha's password | Allow Asha to view only her tasks |
 
-This is the most basic Spring Security interview question. Many candidates mix these two concepts.
+## Walk through a request
 
-## Core Example
+1. Client supplies a credential; security validates it.
+2. Authentication holds principal, credentials (normally erased after login), granted authorities and authentication status.
+3. Access policy checks endpoint and actual record; do not read task just because caller knows its ID.
+4. Return permitted response, or deny with minimal disclosure. Sometimes a consistent 404 policy prevents resource enumeration.
 
-```text
-Authentication: user logs in with username and password.
-Authorization: admin can assign tasks, employee can view only assigned tasks.
-```
+Session ID and access token are both credentials. Authentication can be a human or a workload identity. MFA adds a second independent factor; an authorization role is not a factor. Authentication proves identity at a time, not that every later action is safe.
 
-## Common Traps
+## Employee example
 
-- Saying authentication and authorization are the same.
-- Checking only login but not access rules.
-- Trusting role values sent from frontend.
-- Giving all authenticated users the same access.
+An ADMIN can assign tasks. An EMPLOYEE can view assigned tasks; a MANAGER may assign only within their own team. Role alone cannot decide ownership/tenant restrictions. See [role-based access](role-based-access.md).
 
 ## Interview Answer
 
-Authentication means verifying the user's identity, usually using username/password, token, or another login mechanism. Authorization means checking whether the authenticated user has permission to access a resource or perform an action.
-
-## Quick Revision
-
-- Authentication: who are you?
-- Authorization: what can you access?
-- Authentication happens first.
-- Authorization happens after identity is known.
-- Roles and permissions are used for authorization.
-
-## Deep Dive
-
-### Employee Task Example
-
-```text
-Login successful -> authentication completed.
-Admin assigns task -> authorization checks ADMIN role.
-Employee views own tasks -> authorization checks EMPLOYEE role and ownership.
-```
-
-### Role vs Permission
-
-Role:
-
-```text
-ADMIN
-EMPLOYEE
-MANAGER
-```
-
-Permission:
-
-```text
-TASK_CREATE
-TASK_ASSIGN
-TASK_READ
-EMPLOYEE_CREATE
-```
-
-Permissions are more fine-grained than roles.
-
-### Common Interview Questions
-
-- Difference between authentication and authorization?
-- Which happens first?
-- What is role-based access control?
-- What is permission-based access control?
-
+Authentication validates identity. Authorization checks permissions against the requested operation and record. I enforce both on the backend; valid credentials alone never imply access to every employee's data.

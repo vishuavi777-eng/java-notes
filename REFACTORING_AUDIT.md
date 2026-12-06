@@ -408,3 +408,7 @@ See [SPRING_FOUNDATIONS_MVC_AUDIT.md](SPRING_FOUNDATIONS_MVC_AUDIT.md) for the c
 ## Milestone 6 — Spring Data JPA, Hibernate and Transaction Management
 
 See [JPA_TRANSACTIONS_AUDIT.md](JPA_TRANSACTIONS_AUDIT.md) for the concept-level audit, six rewritten lessons, seven new lessons, five diagrams and checked-in Employee JPA lab with assertions. Runtime limitations are recorded. Baseline inventory above remains historical.
+
+## Milestone 7 — Spring Security and JWT
+
+See [SECURITY_JWT_AUDIT.md](SECURITY_JWT_AUDIT.md) for the concept-level audit, seven rewritten lessons, seven new lessons, five diagrams and separate Employee security lab with refresh rotation checks. Full Spring HTTP runtime and Redis integration limitations are recorded. Baseline inventory above remains historical.

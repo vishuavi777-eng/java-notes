@@ -1,12 +1,16 @@
 # Spring Security and JWT — Hands-on Tutorial
 
+This is the earlier access-token-only manual variant. Prefer the checked-in lab for rotation and negative exercises. All HTTP outcomes here are expected, not observed runtime results.
+
+[Canonical security roadmap](../../spring/security/index.md) · [Checked-in Employee security lab with refresh rotation](../../spring/security/employee-security-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Request flow diagram](diagrams.md)
 
 This lab runs an Employee API on your own machine. You log in with a username and password, use the returned JWT to call the API, then compare what happens with a regular user and an admin. The app keeps two users in memory and generates a fresh signing key on startup. The lab uses access tokens, while the [deep notes](deep.md#7-access-tokens-refresh-tokens-and-logout) cover refresh and logout design.
 
 ## 1. Set up the project
 
-Create a Maven project with Spring Boot 4.1.0 and Java 17 or newer. Put the code in `src/main/java/com/example/securitylab/SecurityLabApplication.java`.
+Create a Maven project with Spring Boot 4.1.0 and Java 17 or newer. Put the code in `src/main/java/com/vishwambhar/microservices/employee_service/SecurityLabApplication.java`.
 
 ~~~xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -16,7 +20,7 @@ Create a Maven project with Spring Boot 4.1.0 and Java 17 or newer. Put the code
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.0</version>
     </parent>
-    <groupId>com.example</groupId>
+    <groupId>com.vishwambhar.microservices</groupId>
     <artifactId>employee-security-lab</artifactId>
     <version>1.0.0</version>
     <properties>
@@ -53,7 +57,7 @@ server.port=8080
 ## 2. Configure login, token validation, and access rules
 
 ~~~java
-package com.example.securitylab;
+package com.vishwambhar.microservices.employee_service;
 
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
