@@ -84,3 +84,12 @@
 - [ ] [Collection utilities and immutability](../java/collections-framework/collection-utilities-and-immutability.md)
 - [ ] [Concurrent collections](../java/collections-framework/concurrent-collections.md)
 - [ ] [Generics and PECS](../java/collections-framework/generics.md)
+
+## Core Java and JVM — Additional Topics
+
+- [ ] [Arrays, wrapper classes and boxing](../java/14-arrays-and-wrapper-classes.md)
+- [ ] [Modern Java features and versions](../java/modern-java-features.md)
+- [ ] [Functional interfaces and lambdas](../java/functional-interfaces-and-lambdas.md)
+- [ ] [Annotations, reflection and serialization](../java/annotations-reflection-and-serialization.md)
+- [ ] [Catch, finally and interview traps](../java/exception-handling/catch-finally-and-interview-traps.md)
+- [ ] [JVM memory leaks and diagnostics](../java/jvm/memory-leaks-and-diagnostics.md)

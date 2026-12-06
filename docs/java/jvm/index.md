@@ -1,427 +1,55 @@
-# JVM Internals — Complete Interview Guide
+# JVM Internals
 
-## Definition
+## JDK, JRE and JVM
 
-The JVM is the runtime that loads Java bytecode, verifies it, manages memory, and executes the program on the machine.
+| Component | Responsibility |
+|---|---|
+| JDK | Compile, run, diagnose and package applications (javac, java, jcmd, jar) |
+| JRE | Runtime environment: JVM and libraries; a concept, not necessarily a separate install in modern JDK distributions |
+| JVM | Loads and executes class-file bytecode according to the JVM specification |
 
-## Why It Matters
+Java source is compiled into class files. A JVM implementation for the operating system and architecture executes them; native dependencies and platform-specific APIs can limit portability.
 
-JVM internals explain why Java is platform independent, how objects are created, how memory is managed, and why performance issues happen.
-
-## Core Example
-
-When you run `java Main`, the JVM loads classes, creates the main thread, creates stack frames, allocates objects in heap, and executes bytecode.
-
-## Common Traps
-
-- Java source code is not executed directly.
-- `javac` creates bytecode, not native machine code.
-- The JVM loads classes when they are needed.
-- Object references and objects are not stored in the same place.
-
-## Interview Answer
-
-The JVM runs Java bytecode. First, `javac` compiles `.java` files into `.class` files. Then the JVM loads required classes, verifies bytecode, prepares memory, starts the main thread, creates stack frames, allocates objects in heap, and executes the program using the execution engine.
-
-## Quick Revision
-
-- `.java` becomes `.class` bytecode.
-- Bytecode is platform independent.
-- JVM loads classes lazily.
-- Each thread has its own stack.
-- Objects live in heap.
-- Method calls create stack frames.
-
-## Deep Dive
-
-#### Roadmap we will follow
-
-1. **What happens when you run a Java program**
-2. **JDK vs JRE vs JVM**
-3. **ClassLoader System**
-4. **JVM Memory Structure**
-5. **Heap Memory Deep Dive**
-6. **Stack Memory & Stack Frames**
-7. **String Pool Internals**
-8. **Object Creation in JVM**
-9. **Garbage Collection**
-10. **Execution Engine**
-11. **JIT Compiler**
-12. **Common Interview Traps**
-
----
-
-### What Happens When You Run a Java Program
-
-Suppose we have this program.
+```text
+javac Example.java
+java Example
+javap -c Example
+```
 
 ```java
-public class Main {
+class Example {
     public static void main(String[] args) {
-        Person p = new Person("Vishu");
-        p.sayHello();
-    }
-}
-
-class Person {
-    String name;
-
-    Person(String name) {
-        this.name = name;
-    }
-
-    void sayHello() {
-        System.out.println("Hello " + name);
+        System.out.println(2 + 3);
     }
 }
 ```
 
----
+Output: 5. javap shows bytecode, not machine instructions.
 
-### Step 1 — Compilation
+## Execution lifecycle
 
-You run
+1. Load class definitions and create runtime representations.
+2. Link: verify, prepare and optionally resolve symbolic references (resolution may be lazy).
+3. Initialize classes when required.
+4. Execute bytecode in frames; HotSpot may interpret and JIT-compile hot code.
+5. Reclaim unreachable managed objects through garbage collection.
 
-```
-javac Main.java
-```
+The JVMS specifies abstract runtime behavior; HotSpot implementation details are version- and collector-dependent.
 
-Java compiler converts **.java → .class**
+## Study sequence
 
-```
-Main.class
-Person.class
-```
+- [Memory structure](memory-structure.md)
+- [String pool and object creation](string-pool-and-object-creation.md)
+- [Class loaders and lifecycle](classloader-and-class-lifecycle.md)
+- [Garbage collection](garbage-collection.md)
+- [Execution engine and JIT](execution-engine-and-jit.md)
+- [Escape analysis](escape-analysis.md)
+- [Memory leaks and diagnostics](memory-leaks-and-diagnostics.md)
 
-These **.class files contain bytecode**.
+## Interview answer
 
-Important:
+Java is not purely interpreted: HotSpot usually begins interpreting or compiling with tiered compilation, then optimizes hot methods. GC manages heap object lifetime but cannot guarantee that unreachable objects are collected immediately or that external resources are released.
 
-Java does NOT compile to machine code.
+## References
 
-It compiles to **bytecode**.
-
-Example bytecode instruction:
-
-```
-aload_0
-invokespecial
-getfield
-invokevirtual
-```
-
-This bytecode is **platform independent**.
-
----
-
-### Step 2 — JVM Starts
-
-When you run
-
-```
-java Main
-```
-
-JVM starts.
-
-Now JVM performs these steps.
-
-```
-1 Load class
-2 Verify bytecode
-3 Prepare memory
-4 Initialize static variables
-5 Execute main method
-```
-
----
-
-### Step 3 — ClassLoader loads classes
-
-JVM loads:
-
-```
-Main.class
-Person.class
-System.class
-String.class
-```
-
-Important:
-
-Java loads classes **on demand (lazy loading)**.
-
----
-
-### Step 4 — JVM Creates Main Thread
-
-JVM starts **main thread**.
-
-Then it creates **stack memory for that thread**.
-
-```
-Main Thread
-   |
-   |--- Stack
-```
-
----
-
-### Step 5 — main() Stack Frame Created
-
-Inside stack a **stack frame** is created.
-
-```
-Stack
-
-| main() frame |
-```
-
-Stack frame contains:
-
-```
-Local variables
-Operand stack
-Method data
-```
-
----
-
-### Step 6 — Object Creation
-
-This line executes:
-
-```java
-Person p = new Person("Vishu");
-```
-
-JVM does:
-
-1 Allocate memory in **Heap**
-2 Create object
-3 Call constructor
-4 Store reference in stack
-
-Memory becomes:
-
-```
-Stack                        Heap
------                        -----
-p  ----------->        Person Object
-                       name = "Vishu"
-```
-
----
-
-### Step 7 — Method Call
-
-This line executes:
-
-```java
-p.sayHello();
-```
-
-New stack frame created.
-
-```
-Stack
-
-| sayHello() frame |
-| main() frame     |
-```
-
----
-
-### Step 8 — Output
-
-```
-Hello Vishu
-```
-
----
-
-### Step 9 — Method Ends
-
-`sayHello()` frame removed.
-
-```
-Stack
-
-| main() frame |
-```
-
----
-
-### Step 10 — Program Ends
-
-Main frame removed.
-
-Stack becomes empty.
-
----
-
-### PART 2 — JDK vs JRE vs JVM
-
-This question comes in **almost every Java interview**.
-
----
-
-### JDK
-
-Java Development Kit
-
-Used for **development**.
-
-Contains:
-
-```
-JDK
- ├── JRE
- ├── javac compiler
- ├── debugger
- ├── tools
-```
-
-Example tools:
-
-```
-javac
-javadoc
-jar
-jdb
-```
-
----
-
-### JRE
-
-Java Runtime Environment
-
-Used to **run Java programs**.
-
-Contains:
-
-```
-JRE
- ├── JVM
- └── Java libraries
-```
-
----
-
-### JVM
-
-Java Virtual Machine.
-
-It **runs Java bytecode**.
-
-Responsibilities:
-
-```
-Load classes
-Verify bytecode
-Manage memory
-Execute bytecode
-Garbage collection
-```
-
----
-
-### Diagram (Important for Interview)
-
-```
-Developer
-   |
-   v
- Java Code (.java)
-   |
-   v
- Compiler (javac)
-   |
-   v
- Bytecode (.class)
-   |
-   v
- JRE
-   |
-   v
- JVM
-   |
-   v
- OS / Hardware
-```
-
----
-
-### Common Interview Question
-
-##### Why Java is platform independent?
-
-Because:
-
-```
-Java → Bytecode
-Bytecode → JVM → Machine Code
-```
-
-Each OS has its own JVM.
-
-So same `.class` file runs everywhere.
-
----
-
-### Another Interview Question
-
-##### Is JVM platform independent?
-
-Answer:
-
-```
-No
-```
-
-JVM is **platform dependent**.
-
-Each OS has its own JVM.
-
-But **Java bytecode is platform independent**.
-
----
-
-### Quick Interview Traps
-
-##### Trap 1
-
-**Does Java compile to machine code?**
-
-No.
-
-It compiles to **bytecode**.
-
----
-
-##### Trap 2
-
-**Does JRE contain JVM?**
-
-Yes.
-
-```
-JDK → JRE → JVM
-```
-
----
-
-##### Trap 3
-
-**Can we run Java program without JDK?**
-
-Yes.
-
-If **JRE is installed**.
-
----
-
-### Very Important Concept
-
-Next we will study the **most asked JVM interview topic**:
+[JVMS introduction](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-1.html) · [JVMS structure](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html)

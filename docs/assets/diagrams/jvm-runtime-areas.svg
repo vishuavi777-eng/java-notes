@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+<title id="title">JVM runtime data areas</title><desc id="desc">Heap and method area shared by threads; each thread has a JVM stack, PC register and possible native method stack.</desc>
+<rect width="720" height="330" rx="12" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" font-size="17" fill="#172554">
+<rect x="24" y="24" width="672" height="120" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+<text x="360" y="53" text-anchor="middle" font-weight="bold">Shared runtime areas</text>
+<rect x="45" y="67" width="306" height="60" rx="8" fill="white"/><text x="198" y="91" text-anchor="middle" font-weight="bold">Heap</text><text x="198" y="112" text-anchor="middle" font-size="14">Objects and arrays</text>
+<rect x="369" y="67" width="306" height="60" rx="8" fill="white"/><text x="522" y="91" text-anchor="middle" font-weight="bold">Method area</text><text x="522" y="112" text-anchor="middle" font-size="14">Class structures and constant pools</text>
+<rect x="24" y="160" width="326" height="145" rx="10" fill="#e0f2fe" stroke="#0369a1"/><rect x="370" y="160" width="326" height="145" rx="10" fill="#e0f2fe" stroke="#0369a1"/>
+<g text-anchor="middle"><text x="187" y="189" font-weight="bold">Thread A</text><text x="533" y="189" font-weight="bold">Thread B</text>
+<text x="187" y="220">JVM stack / frames</text><text x="533" y="220">JVM stack / frames</text><text x="187" y="247">PC register</text><text x="533" y="247">PC register</text><text x="187" y="274">Native method stack*</text><text x="533" y="274">Native method stack*</text></g>
+<text x="360" y="321" font-size="12" text-anchor="middle">* If provided by the JVM implementation. Conceptual model, not a physical memory map.</text>
+</g></svg>

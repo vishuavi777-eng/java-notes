@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+<title id="title">Class lifecycle</title><desc id="desc">Loading, linking (verification, preparation and potentially lazy resolution), then initialization before active use.</desc>
+<rect width="600" height="320" rx="12" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" font-size="17" fill="#172554" text-anchor="middle">
+<rect x="120" y="15" width="360" height="52" rx="9" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="37" font-weight="bold">Loading</text><text x="300" y="56" font-size="14">Create runtime representation</text>
+<path d="M300 67 v23" stroke="#334155" stroke-width="2"/><path d="M294 83 l6 7 6 -7" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="40" y="95" width="520" height="110" rx="9" fill="#e0f2fe" stroke="#0369a1"/><text x="300" y="120" font-weight="bold">Linking</text>
+<g font-size="14"><text x="127" y="151" font-weight="bold">Verification</text><text x="127" y="172">Validate bytecode</text><text x="300" y="151" font-weight="bold">Preparation</text><text x="300" y="172">Static field storage</text><text x="473" y="151" font-weight="bold">Resolution</text><text x="473" y="172">Resolve references</text><text x="300" y="193" font-size="12">Resolution may occur lazily, including after initialization.</text></g>
+<path d="M300 205 v23" stroke="#334155" stroke-width="2"/><path d="M294 221 l6 7 6 -7" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="120" y="233" width="360" height="65" rx="9" fill="#dcfce7" stroke="#15803d"/><text x="300" y="259" font-weight="bold">Initialization</text><text x="300" y="281" font-size="14">Run class initialization before active use</text>
+</g></svg>

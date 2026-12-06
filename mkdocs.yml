@@ -88,6 +88,7 @@ nav:
           - Garbage Collection: java/jvm/garbage-collection.md
           - Execution Engine and JIT: java/jvm/execution-engine-and-jit.md
           - Escape Analysis: java/jvm/escape-analysis.md
+          - Memory Leaks and Diagnostics: java/jvm/memory-leaks-and-diagnostics.md
       - Variable & Data Type: java/01-variables-and-data-types.md
       - Type Conversion & Casting: java/02-type-conversion-and-casting.md
       - Operators: java/03-operators.md
@@ -101,6 +102,10 @@ nav:
       - Access Modifiers: java/11-access-modifiers.md
       - Abstract Class vs Interface: java/12-abstract-class-vs-interface.md
       - String / Builder / Buffer: java/13-string-stringbuilder-stringbuffer.md
+      - Arrays and Wrapper Classes: java/14-arrays-and-wrapper-classes.md
+      - Modern Java Features (8–21): java/modern-java-features.md
+      - Functional Interfaces and Lambdas: java/functional-interfaces-and-lambdas.md
+      - Annotations, Reflection and Serialization: java/annotations-reflection-and-serialization.md
       - Collections Framework Part 1:
           - Overview and Interfaces: java/collections-framework/index.md
           - ArrayList Internals: java/collections-framework/arraylist-internals.md

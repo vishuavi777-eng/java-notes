@@ -3,15 +3,25 @@
 ## Must Know
 
 - JVM loads, verifies, and executes Java bytecode.
-- JRE runs Java applications.
+- JRE is the runtime environment (JVM and libraries); modern JDKs need not package a separate JRE.
 - JDK includes tools for development.
-- Java is platform independent because bytecode runs on JVM.
+- Bytecode is portable across compatible JVMs, subject to platform-specific dependencies.
+
+## Core language
+
+- Primitives are values; references are values too. Java passes both by value.
+- Widening may lose precision; narrowing may truncate or wrap. Unboxing null throws.
+- Fields get default values; local variables require definite assignment.
+- String equality uses equals; wrapper identity is not numeric equality.
+- Constructor order: superclass first, then subclass field/instance initializers, then subclass body; avoid virtual calls from constructors.
+- final reference does not imply immutable object. Prefer private state and defensive copies.
+- Java 17 baseline: records, sealed types, switch expressions, instanceof patterns. Java 21 adds permanent switch patterns, virtual threads and sequenced collections.
 
 ## OOP
 
 - Encapsulation: hide data using classes and access methods.
 - Inheritance: reuse behavior from parent class.
-- Polymorphism: same method call behaves differently.
+- Polymorphism: overload resolution uses compile-time types; overriding dispatches on the actual receiver. Static methods and fields are hidden, not overridden.
 - Abstraction: hide implementation details.
 
 ## String
@@ -20,6 +30,23 @@
 - String literals are stored in String pool.
 - `StringBuilder` is mutable and not thread-safe.
 - `StringBuffer` is mutable and synchronized.
+
+## Exceptions
+
+- Checked exceptions must be caught or declared; unchecked exceptions need not be.
+- Catch the most specific matching type first. A finally return or throw can replace an earlier result or failure.
+- Try-with-resources closes in reverse order, preserves the body failure and attaches close failures as suppressed exceptions.
+
+## JVM and troubleshooting
+
+- Heap: shared objects; JVM stacks: per-thread frames; method area: class structures; HotSpot Metaspace: native class metadata.
+- Load, link (verify, prepare, resolve), initialize; class identity also includes defining loader.
+- GC traces reachability, can collect unreachable cycles, and cannot fix unnecessary reachable objects.
+- Java 17 HotSpot: G1 is common default, Parallel favors throughput, ZGC and Shenandoah target low pauses.
+- JIT can inline, deoptimize and eliminate allocations; escape analysis does not guarantee stack allocation.
+- Diagnose heap and native memory separately; correlate GC logs, JFR, thread dumps and retention paths.
+
+[Detailed JVM learning path](../java/jvm/index.md) · [Core Java features](../java/modern-java-features.md) · [OOP](../java/oop/index.md) · [Exceptions](../java/exception-handling/index.md)
 
 ## Collections
 

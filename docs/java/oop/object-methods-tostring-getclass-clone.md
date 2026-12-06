@@ -1,415 +1,69 @@
-# Object Methods: toString, getClass, and clone
+# Object Methods: toString, getClass, clone
 
-## Definition
+## Object methods
 
-Every Java class inherits common methods from `Object`, including `toString()`, `getClass()`, and `clone()`.
+Every class ultimately inherits Object.
 
-## Why It Matters
+| Method | Purpose |
+|---|---|
+| equals / hashCode | Logical equality and hashing |
+| toString | Human-readable representation |
+| getClass | Actual runtime Class object |
+| clone | Protected field-wise copying mechanism |
+| wait / notify / notifyAll | Monitor coordination (own the monitor) |
+| finalize | Deprecated Java 17 cleanup mechanism; avoid |
 
-These methods appear in debugging, logging, equality checks, reflection, and copy-related interview questions.
-
-## Core Example
-
-Overriding `toString()` makes logs and printed objects readable instead of showing class name plus hash-like text.
-
-## Common Traps
-
-- Default `toString()` is usually not useful for business output.
-- `getClass()` returns the runtime class.
-- `clone()` is tricky and often avoided.
-- Shallow copy and deep copy are different.
-- Cloneable does not define a public clone method.
-
-## Interview Answer
-
-Java objects inherit methods from `Object`. `toString()` gives a string representation and is commonly overridden for readable output. `getClass()` returns runtime class information. `clone()` can copy objects but is tricky because default cloning is shallow, so many codebases prefer copy constructors or factory methods.
-
-## Quick Revision
-
-- All classes extend Object directly or indirectly.
-- Override toString for readable logs.
-- getClass returns runtime class.
-- clone creates shallow copy by default.
-- Deep copy must copy nested objects.
-- Prefer clear copy methods over clone in many designs.
-
-## Deep Dive
-
-Now we move to **Object Class Methods**.
-
-These are extremely common interview topics:
-
-```
-equals()
-hashCode()
-toString()
-clone()
-getClass()
-```
-
-Most interview questions come from:
-
-```
-equals()
-hashCode()
-toString()
-```
-
-You already understand **equals + hashCode**, so let's finish OOP with:
-
-### `toString()` Method
-
----
-
-### What is `toString()` ?
-
-Every class in Java inherits from:
-
-```
-java.lang.Object
-```
-
-Inside `Object` class there is:
+Default toString is typically the class name, @ and hexadecimal hashCode; it is not a memory address. Never include passwords or tokens in diagnostic strings.
 
 ```java
-public String toString()
-```
-
-Default implementation looks like:
-
-```
-ClassName@HexHashCode
-```
-
----
-
-### Example
-
-```java
-class Person {
-    String name = "Vishu";
-}
-
-public class Test {
-
+class Example {
     public static void main(String[] args) {
-
-        Person p = new Person();
-        System.out.println(p);
+        Object x = "hello";
+        System.out.println(x.getClass().getSimpleName());
+        System.out.println(x.toString());
     }
 }
 ```
 
----
+Output: String, then hello.
 
-### Output
+## Shallow vs deep copy
 
-Example output:
-
-```
-Person@4a54c0de
-```
-
-Why?
-
-Because internally Java calls:
+Shallow copying creates a new outer object and copies fields; references still point to shared nested objects. Deep copying recursively copies the mutable state that must be independent. Immutable objects may be shared safely.
 
 ```java
-p.toString()
-```
-
----
-
-### Default `toString()` Implementation
-
-Inside Object class:
-
-```java
-public String toString() {
-    return getClass().getName() + "@" + Integer.toHexString(hashCode());
-}
-```
-
-So output becomes:
-
-```
-ClassName@HashCode
-```
-
----
-
-### Overriding `toString()`
-
-Usually we override it to print meaningful data.
-
-Example:
-
-```java
-class Person {
-
-    String name;
-    int age;
-
-    Person(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-
-    public String toString() {
-        return name + " " + age;
+import java.util.*;
+class Example {
+    public static void main(String[] args) {
+        List<List<Integer>> original = new ArrayList<>();
+        original.add(new ArrayList<>(List.of(1)));
+        List<List<Integer>> shallow = new ArrayList<>(original);
+        List<List<Integer>> deep = new ArrayList<>();
+        for (List<Integer> row : original) deep.add(new ArrayList<>(row));
+        original.get(0).add(2);
+        System.out.println(shallow);
+        System.out.println(deep);
     }
 }
 ```
 
-Usage:
+Output: [[1, 2]] then [[1]].
 
-```java
-Person p = new Person("Vishu", 30);
-System.out.println(p);
-```
+## clone mechanics
 
-Output:
+Object.clone is protected and generally requires the runtime class to implement Cloneable, a marker interface; otherwise it throws CloneNotSupportedException. The default mechanism copies fields as if by assignment and does not run normal constructors. Arrays support clone, which is shallow for reference elements.
 
-```
-Vishu 30
-```
+Prefer copy constructors or static copy factories to express ownership and invariants explicitly. List.copyOf is a shallow unmodifiable snapshot, not a recursive deep copy.
 
----
+## Interview questions
 
-### Interview Question
+- Can getClass be overridden? No, it is final.
+- Does clone call the constructor? Object.clone's default mechanism does not.
+- Is toString a serialization format? No; use a defined format such as JSON when appropriate.
+- Why avoid finalize? Its invocation is not guaranteed and timing is unpredictable. Use try-with-resources for deterministic cleanup.
 
-Why override `toString()`?
+See [equality](equals-hashcode-and-identity.md) and [try-with-resources](../exception-handling/try-with-resources.md).
 
-Answer:
+## References
 
-```
-To provide a meaningful string representation of an object.
-```
-
-Very useful for:
-
-```
-logging
-debugging
-printing objects
-```
-
----
-
-### Example in Collections
-
-```java
-List<Person> list = new ArrayList<>();
-
-list.add(new Person("Vishu",30));
-
-System.out.println(list);
-```
-
-If `toString()` is overridden:
-
-```
-[Vishu 30]
-```
-
-Otherwise:
-
-```
-[Person@15db9742]
-```
-
----
-
-### Another Important Object Method
-
-### `getClass()`
-
-Example:
-
-```java
-Person p = new Person();
-
-System.out.println(p.getClass());
-```
-
-Output:
-
-```
-class Person
-```
-
----
-
-### One More Important OOP Topic
-
-Before finishing OOP, we should cover:
-
-### `clone()` Method
-
-This is sometimes asked in interviews.
-
-Example:
-
-```java
-class Person implements Cloneable {
-
-    int age = 30;
-
-    protected Object clone() throws CloneNotSupportedException {
-        return super.clone();
-    }
-}
-```
-
-Usage:
-
-```java
-Person p1 = new Person();
-Person p2 = (Person) p1.clone();
-```
-
-Now:
-
-```
-p1 ≠ p2
-```
-
-But they contain **same data**.
-
----
-
-### Interview Trap
-
-Difference between:
-
-```
-Shallow Copy
-Deep Copy
-```
-
-Example:
-
-```
-clone() → shallow copy by default
-```
-
----
-
-### Shallow Copy Example
-
-```java
-class Person {
-    Address address;
-}
-```
-
-If we clone:
-
-```
-Person cloned
-```
-
-Both objects share same:
-
-```
-Address reference
-```
-
----
-
-### Deep Copy
-
-Deep copy creates **completely independent objects**.
-
-Example:
-
-```
-clone Person
-clone Address
-```
-
-Now:
-
-```
-No shared references
-```
-
----
-
-### OOP Interview Summary
-
-You can answer like this if interviewer asks **Explain OOP in Java**:
-
-```
-Java follows four main OOP principles:
-
-Encapsulation – binding data and methods together and controlling access using access modifiers.
-
-Inheritance – allowing one class to acquire properties and behavior of another class for code reuse.
-
-Polymorphism – allowing the same method name to have multiple behaviors using method overloading and overriding.
-
-Abstraction – hiding internal implementation and exposing only necessary functionality using abstract classes and interfaces.
-```
-
----
-
-### Your OOP Knowledge Now Covers
-
-You understand:
-
-```
-Encapsulation
-Inheritance
-Polymorphism
-Abstraction
-Method Overriding rules
-Dynamic method dispatch
-super vs this
-Constructor chaining
-equals vs hashCode
-HashSet behavior
-toString
-clone basics
-```
-
-This is **very solid OOP knowledge for interviews**.
-
----
-
-### Now the Next Best Topic
-
-For backend interviews the **most logical next topic** is:
-
-```
-Java Concurrency (Deep)
-```
-
-Because interviews ask things like:
-
-```
-synchronized
-volatile
-deadlock
-thread pool
-race condition
-Java Memory Model
-```
-
----
-
-If you want, I can start with **Java Concurrency Deep Dive** including:
-
-```
-Thread vs Runnable
-Thread lifecycle
-synchronized
-volatile
-happens-before rule
-deadlock
-thread pool
-ExecutorService
-ConcurrentHashMap
-```
-
-These are **very frequently asked in Java interviews**.
+[Object API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html) · [Cloneable API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Cloneable.html)

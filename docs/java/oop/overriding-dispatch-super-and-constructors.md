@@ -1,481 +1,80 @@
-# Overriding, Dispatch, super, and Constructors
+# Overriding, Dynamic Dispatch, super and Constructors
 
-## Definition
+## Compile time vs runtime
 
-Method overriding lets a child class provide a new implementation for an inherited method. Dynamic dispatch chooses the overridden method using the runtime object type.
-
-## Why It Matters
-
-This topic explains real polymorphism in Java and many interview traps around parent references, child objects, `super`, `this`, and constructor chaining.
-
-## Core Example
-
-`Animal a = new Dog(); a.sound();` calls `Dog.sound()` if `sound()` is overridden.
-
-## Common Traps
-
-- Overridden instance methods are resolved at runtime.
-- Static methods are hidden, not overridden.
-- `super` calls parent behavior.
-- `this` refers to the current object.
-- Constructor chaining always reaches a superclass constructor.
-
-## Interview Answer
-
-In overriding, a subclass provides its own implementation of a parent instance method. When the method is called through a parent reference, Java uses dynamic method dispatch and executes the method from the actual runtime object. Static methods do not use this mechanism; they are resolved by reference type.
-
-## Quick Revision
-
-- Overriding needs inheritance.
-- Runtime object decides overridden method.
-- Parent reference can point to child object.
-- Static methods are method hiding.
-- `super` accesses parent members.
-- Constructors chain to parent constructors.
-
-## Deep Dive
-
-#### Definition (Interview Ready)
-
-```text
-Method overriding happens when a subclass provides
-its own implementation of a method defined in the parent class.
-```
-
----
-
-#### Example
-
-```java
-class Animal {
-    void sound() {
-        System.out.println("Animal sound");
-    }
-}
-
-class Dog extends Animal {
-    void sound() {
-        System.out.println("Dog barking");
-    }
-}
-```
-
-Usage:
-
-```java
-Animal a = new Dog();
-a.sound();
-```
-
-Output:
-
-```
-Dog barking
-```
-
-This is **runtime polymorphism**.
-
----
-
-### 2️⃣ Dynamic Method Dispatch
-
-This is the **core of runtime polymorphism**.
-
-Example:
-
-```java
-Animal a = new Dog();
-a.sound();
-```
-
-Here:
-
-```
-Reference type → Animal
-Object type → Dog
-```
-
-JVM decides method **based on object type**, not reference type.
-
-So:
-
-```
-Dog.sound()
-```
-
-runs.
-
----
-
-### Interview Rule
-
-```text
-Method call depends on object type,
-variable access depends on reference type.
-```
-
-Example:
-
-```java
-class Animal {
-    int x = 10;
-}
-
-class Dog extends Animal {
-    int x = 20;
-}
-```
-
-```java
-Animal a = new Dog();
-System.out.println(a.x);
-```
-
-Output:
-
-```
-10
-```
-
-Because variables are resolved at **compile time**.
-
----
-
-### Interview Note
-
-```
-Methods → runtime decision
-Variables → compile-time decision
-```
-
----
-
-### 3️⃣ Rules of Method Overriding
-
-For overriding to happen:
-
-##### Rule 1 — Same method name
-
-```
-Parent: sound()
-Child: sound()
-```
-
----
-
-##### Rule 2 — Same parameters
-
-```java
-void sound()
-```
-
-must match.
-
----
-
-##### Rule 3 — Return type must be same or compatible
-
-Example:
-
-```java
-class Animal {
-    Animal get() { return this; }
-}
-
-class Dog extends Animal {
-    Dog get() { return this; }
-}
-```
-
-This is called **Covariant Return Type**.
-
----
-
-##### Rule 4 — Access modifier cannot be more restrictive
-
-Example:
-
-Parent:
-
-```java
-protected void sound()
-```
-
-Child:
-
-```java
-public void sound()
-```
-
-Allowed.
-
-But:
-
-Parent:
-
-```java
-public void sound()
-```
-
-Child:
-
-```java
-private void sound()
-```
-
-❌ Not allowed.
-
----
-
-##### Rule 5 — Cannot override final method
-
-```java
-final void sound()
-```
-
-cannot be overridden.
-
----
-
-##### Rule 6 — Cannot override static method
-
-Static methods are **hidden**, not overridden.
-
-We will see this next.
-
----
-
-### 4️⃣ Method Hiding (Static Methods)
-
-Example:
-
-```java
-class Animal {
-    static void sound() {
-        System.out.println("Animal sound");
-    }
-}
-
-class Dog extends Animal {
-    static void sound() {
-        System.out.println("Dog sound");
-    }
-}
-```
-
-Usage:
-
-```java
-Animal a = new Dog();
-a.sound();
-```
-
-Output:
-
-```
-Animal sound
-```
-
-Because **static methods are resolved using reference type**.
-
-This is called **method hiding**.
-
----
-
-### Interview Rule
-
-```
-Instance method → overridden
-Static method → hidden
-```
-
----
-
-### 5️⃣ super vs this
-
-#### this
-
-Refers to **current object**.
-
-Example:
-
-```java
-class Person {
-    String name;
-
-    Person(String name) {
-        this.name = name;
-    }
-}
-```
-
-Here:
-
-```
-this.name
-```
-
-refers to object variable.
-
----
-
-#### super
-
-Refers to **parent class**.
-
-Example:
-
-```java
-class Animal {
-    void eat() {
-        System.out.println("Animal eating");
-    }
-}
-
-class Dog extends Animal {
-
-    void eat() {
-        super.eat();
-        System.out.println("Dog eating");
-    }
-}
-```
-
-Output:
-
-```
-Animal eating
-Dog eating
-```
-
----
-
-### 6️⃣ Constructor Chaining
-
-Constructors execute **from parent to child**.
-
-Example:
+Compiler checks members and overloads using the declared reference type. At runtime an overridden instance method is selected using the actual receiver's class.
 
 ```java
 class Parent {
-    Parent() {
-        System.out.println("Parent constructor");
-    }
+    String name = "parent";
+    static String kind() { return "parent static"; }
+    String speak() { return "parent method"; }
 }
-
 class Child extends Parent {
-    Child() {
-        System.out.println("Child constructor");
-    }
+    String name = "child";
+    static String kind() { return "child static"; }
+    @Override String speak() { return "child method"; }
 }
-```
-
-Usage:
-
-```java
-Child c = new Child();
-```
-
-Output:
-
-```
-Parent constructor
-Child constructor
-```
-
-Because JVM automatically calls:
-
-```
-super()
-```
-
-first.
-
----
-
-### Interview Trap
-
-If parent constructor has parameters:
-
-```java
-class Parent {
-    Parent(int x) {}
-}
-```
-
-Child must call:
-
-```java
-super(x);
-```
-
-otherwise compilation error.
-
----
-
-### Famous Interview Question
-
-Predict output:
-
-```java
-class Parent {
-    Parent() {
-        System.out.println("Parent");
-    }
-}
-
-class Child extends Parent {
-    Child() {
-        System.out.println("Child");
-    }
-}
-
-public class Test {
+class Example {
     public static void main(String[] args) {
         Parent p = new Child();
+        System.out.println(p.name);
+        System.out.println(p.kind());
+        System.out.println(p.speak());
     }
 }
 ```
 
 Output:
 
-```
-Parent
-Child
-```
-
-Constructor runs based on **object creation**, not reference type.
-
----
-
-### Important Interview Trap
-
-Methods follow:
-
-```
-runtime polymorphism
+```text
+parent
+parent static
+child method
 ```
 
-But constructors **do not**.
+Fields are hidden, static methods are hidden, instance methods are overridden. Use class names for static calls in production.
 
-Constructors are **not overridden**.
+## Overriding rules
 
----
+Same signature (subject to subsignatures with generics), same or covariant return type, no narrower visibility, no broader checked exceptions. Unchecked exceptions are not subject to this restriction. Private methods are not inherited; final methods cannot be overridden. Constructors are not inherited or overridden. Use @Override to detect incorrect signatures.
 
-### Final Interview Notes (Important)
+## super and this
 
-Remember this summary:
+this refers to the current object; super accesses superclass members from subclass code and bypasses overriding for an explicitly selected superclass method. Neither is available in static context. A Java 17 constructor may begin with this(...) or super(...), not both. The chain must eventually invoke a superclass constructor.
 
+```java
+class Base {
+    Base(int id) { System.out.println("Base " + id); }
+    String label() { return "base"; }
+}
+class Derived extends Base {
+    Derived() { this(7); }
+    Derived(int id) { super(id); }
+    @Override String label() { return super.label() + " + derived"; }
+}
+class Example {
+    public static void main(String[] args) {
+        System.out.println(new Derived().label());
+    }
+}
 ```
-Method overriding → runtime polymorphism
-Method overloading → compile-time polymorphism
 
-Methods → runtime binding
-Variables → compile-time binding
+Output: Base 7, then base + derived on the next line.
 
-Static methods → method hiding
-Instance methods → overriding
-```
+## Constructor trap
 
----
+An overridden method called from a superclass constructor still dispatches to the subclass implementation, even when subclass fields have not yet been initialized. See [initialization](initialization-and-constructor-traps.md).
 
+## Interview follow-ups
+
+- Downcasting changes the static type of a reference, not its object.
+- A null receiver cannot invoke an instance method; a static call through a null reference can work but is misleading.
+- A superclass method calling another overridable method on this also dispatches dynamically.
+- Interface default methods follow class-wins and most-specific-interface rules; resolve unrelated defaults explicitly.
+
+See [Overloading and overriding](../07-method-overloading-and-overriding.md) for overload resolution.
+
+## References
+
+[JLS inheritance and overriding](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8) · [JLS method invocation](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12)

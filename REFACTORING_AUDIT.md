@@ -388,3 +388,7 @@ Scope: supplied docs.zip and gpt-notes.zip; GitHub mkdocs.yml inspected. This is
 ## Milestone 1 — Collections pilot
 
 See [COLLECTIONS_PILOT_AUDIT.md](COLLECTIONS_PILOT_AUDIT.md) for the detailed concept-level audit, revised canonical pages and validation limitations. Collections pilot ready for owner review; baseline page inventory above is retained for historical comparison.
+
+## Milestone 2 — Core Java, OOP and JVM
+
+See [CORE_JAVA_OOP_JVM_AUDIT.md](CORE_JAVA_OOP_JVM_AUDIT.md) for the concept-by-concept coverage audit, 30 rewritten pages, 5 additional lessons, and validation limitations. Baseline inventory and backlog above remain historical.

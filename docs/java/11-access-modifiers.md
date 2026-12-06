@@ -1,398 +1,75 @@
-# Access Modifiers
+# Access Modifiers and Packages
 
 ## Definition
 
-Access modifiers control where classes, fields, methods, and constructors can be accessed from.
+Access modifiers control which code can access types and members. Use the narrowest visibility that supports the intended API.
 
-## Why It Matters
+| Modifier | Same class | Same package | Subclass outside package | Other package |
+|---|---|---|---|---|
+| private | Yes | No* | No | No |
+| Package-private (no keyword) | Yes | Yes | No | No |
+| protected | Yes | Yes | Yes, restricted receiver | No |
+| public | Yes | Yes | Yes | Yes, subject to module accessibility |
 
-They are important for encapsulation, API design, package structure, and inheritance behavior.
+*Nested types belonging to the same top-level nest can access each other's private members under Java rules.
 
-## Core Example
+Top-level types can be public or package-private, not private/protected. Nested member types can use those modifiers. Fields, constructors and methods have their own access rules. Package p1 and p1.sub are different packages.
 
-`private` fields can be accessed only inside the same class. `public` methods can be accessed from anywhere.
+## Cross-package protected rule
+
+In the package of declaration, protected is accessible to ordinary same-package code. In a subclass outside that package, protected instance access through a qualified receiver requires the receiver's compile-time type to be that subclass or a subtype of it.
+
+The following are separate files:
+
+```text
+// p1/A.java
+package p1;
+public class A {
+    protected int x = 10;
+}
+
+// p2/B.java
+package p2;
+import p1.A;
+public class B extends A {
+    void test(B b, A a) {
+        System.out.println(this.x);  // legal
+        System.out.println(super.x); // legal
+        System.out.println(b.x);     // legal
+        // System.out.println(a.x);  // illegal even if a refers to a B
+    }
+}
+```
+
+The restriction prevents a subclass in another package from accessing protected state of an arbitrary superclass instance. Protected constructors have additional rules: a cross-package subclass may invoke super(...), but cannot generally instantiate an arbitrary superclass using new A(...).
+
+## Encapsulation and module access
+
+```java
+class Employee {
+    private int salary;
+    public int getSalary() { return salary; }
+    public void setSalary(int salary) {
+        if (salary < 0) throw new IllegalArgumentException("salary");
+        this.salary = salary;
+    }
+}
+```
+
+Encapsulation protects invariants, not merely hiding fields. Package-private helpers keep implementation details internal to a package. In Java's module system (Java 9+), a public class in an unexported package may not be accessible to another module. Reflection access may also be limited by module opens rules.
 
 ## Common Traps
 
-- Default access means package-private.
-- Protected is not simply public to subclasses everywhere.
-- Top-level classes can be public or package-private only.
-- Private members are not inherited as accessible members.
-- Access level cannot be reduced when overriding.
+- default access is not a Java modifier keyword.
+- A public field in a package-private type is not necessarily reachable from outside.
+- protected does not mean "only subclasses"; package peers can access.
+- Access is checked using declared types and lexical context, not only runtime objects.
+- Overrides may increase visibility, not reduce it.
 
 ## Interview Answer
 
-Java access modifiers define visibility. `private` is only inside the class. Default or package-private is inside the same package. `protected` is available in the same package and through inheritance rules. `public` is available everywhere.
+Java has private, package-private, protected and public access. Protected allows same-package access and restricted subclass access across packages. For cross-package instance access, a subclass cannot use an arbitrary superclass-typed receiver. I use private state and a carefully designed public API to protect invariants.
 
-## Quick Revision
+## References
 
-- private: same class.
-- default: same package.
-- protected: same package plus subclass rules.
-- public: everywhere.
-- Top-level class cannot be private/protected.
-- Overriding cannot reduce visibility.
-
-## Deep Dive
-
-Java has 4 access levels:
-
-1️⃣ `private`
-2️⃣ *default* (no modifier)
-3️⃣ `protected`
-4️⃣ `public`
-
----
-
-### 1️⃣ private
-
-> Accessible only inside the same class.
-
-```java
-class Test {
-    private int x = 10;
-}
-```
-
-❌ Not accessible outside class.
-
----
-
-### 2️⃣ default (package-private)
-
-If you don’t write any modifier:
-
-```java
-class Test {
-    int x = 10;   // default
-}
-```
-
-Accessible:
-
-* Inside same class
-* Same package
-
-❌ Not accessible from different package
-
----
-
-### 3️⃣ protected
-
-Accessible:
-
-* Same class
-* Same package
-* Subclass (even in different package)
-
----
-
-### 4️⃣ public
-
-Accessible everywhere.
-
----
-
-### 📘 Visibility Table (Very Important)
-
-| Modifier  | Same Class | Same Package | Subclass (diff pkg) | Other Package |
-| --------- | ---------- | ------------ | ------------------- | ------------- |
-| private   | ✅          | ❌            | ❌                   | ❌             |
-| default   | ✅          | ✅            | ❌                   | ❌             |
-| protected | ✅          | ✅            | ✅                   | ❌             |
-| public    | ✅          | ✅            | ✅                   | ✅             |
-
-Memorize this table.
-
----
-
-### 🔥 Important: protected in Different Package (Common Trap)
-
-If subclass is in different package:
-
-```java
-package p1;
-public class A {
-    protected int x = 10;
-}
-```
-
-```java
-package p2;
-import p1.A;
-
-class B extends A {
-    void show() {
-        System.out.println(x);  // ✅ allowed
-    }
-}
-```
-
-But:
-
-```java
-A obj = new A();
-System.out.println(obj.x);  // ❌ not allowed
-```
-
-Important rule:
-
-> In different package, protected members are accessible only through inheritance, not through object reference.
-
-Very common interview trap.
-
----
-
-### 🔥 Now Test Your Understanding
-
-Assume:
-
-Package `p1`:
-
-```java
-package p1;
-
-public class A {
-    protected int x = 10;
-}
-```
-
-Package `p2`:
-
-```java
-package p2;
-import p1.A;
-
-class B extends A {
-    void test() {
-        A obj = new A();
-        System.out.println(obj.x);   // Line 1
-        System.out.println(this.x);  // Line 2
-    }
-}
-```
-
-Question:
-
-Does Line 1 compile?
-Does Line 2 compile?
-
----
-
-### ✅ Line 1
-
-```java
-A obj = new A();
-System.out.println(obj.x);   // Line 1
-```
-
-❌ **Does not compile**.
-
-Reason:
-
-* `x` is `protected`
-* `B` is in a **different package** (`p2`)
-* In different package, `protected` access is allowed **only via inheritance**, not via an object of the parent class.
-
-So `obj.x` is not accessible.
-
----
-
-### ✅ Line 2
-
-```java
-System.out.println(this.x);  // Line 2
-```
-
-✅ **Compiles**.
-
-Reason:
-
-* `B` extends `A`, so `B` inherits `x`
-* Accessing via `this.x` uses inherited member (inheritance path), which is allowed even across packages.
-
----
-
-### ✅ About `super.x`
-
-In this exact case, `super.x` also **compiles**.
-
-Because:
-
-* `super.x` means “access the inherited `x` from parent”
-* That’s still inheritance-based access (allowed)
-
-So inside `B` (subclass), both are valid:
-
-```java
-System.out.println(this.x);
-System.out.println(super.x);
-```
-
----
-
-### 🧠 Interview one-liner to remember
-
-> In a different package, `protected` members are accessible only through the subclass instance (`this`/`super`), not through a parent-class reference (`new A()`).
-
----
-
-#### 🔥 Next Access Modifier Trap (very common)
-
-Assume:
-
-* `p1.A` has `protected int x`
-* `p2.B extends A`
-
-Now inside `B`, what about this?
-
-```java
-B b = new B();
-System.out.println(b.x);
-```
-
-Does this compile? Why?
-
-It **DOES compile**.
-
----
-
-### Let’s Analyze
-
-We are inside class `B` (subpackage p2), which extends `A` (package p1).
-
-```java
-B b = new B();
-System.out.println(b.x);
-```
-
-##### Why this compiles:
-
-* `x` is protected
-* `B` extends `A`
-* `b` is a `B` object
-* We are inside subclass context
-
-Access is happening through:
-✔ subclass
-✔ subclass object
-
-So this is allowed.
-
----
-
-### Important Rule (Precise Version)
-
-In different package:
-
-Protected member is accessible only:
-
-✔ Inside subclass
-✔ Through subclass type reference
-
-Not allowed:
-
-```java
-A obj = new A();
-System.out.println(obj.x);  // ❌
-```
-
-Because:
-
-* That is parent-type reference
-* Not inheritance access path
-
----
-
-### 🧠 Final Clear Rule
-
-| Case                       | Different Package | Allowed? |
-| -------------------------- | ----------------- | -------- |
-| obj.x (where obj is A)     | ❌                 | No       |
-| this.x                     | ✅                 | Yes      |
-| super.x                    | ✅                 | Yes      |
-| b.x (b is subclass object) | ✅                 | Yes      |
-
----
-
-### 🔥 Now Ultimate Protected Trap
-
-Inside `B`, what about this?
-
-```java
-A obj = new B();
-System.out.println(obj.x);
-```
-
-Compile or not?
-Why?
-
-This one is **NOT compile** ❌
-
----
-
-### Why `A obj = new B(); obj.x` does NOT compile
-
-```java
-A obj = new B();
-System.out.println(obj.x);
-```
-
-Even though the **object** is `B`, the **reference type** is `A`.
-
-In a different package, Java’s protected access check is based on **where you are (subclass)** *and* **the type of the reference used to access the member**.
-
-✅ Allowed access across packages must be through a reference that is:
-
-* `this` / `super`, or
-* a reference whose compile-time type is the subclass (like `B b`)
-
-Here, access is through an `A` reference (`obj`), so it fails.
-
-So compiler error (conceptually):
-
-> `x has protected access in A`
-
----
-
-### ✅ What compiles instead
-
-```java
-B b = new B();
-System.out.println(b.x);   // ✅
-```
-
-or
-
-```java
-System.out.println(this.x);  // ✅
-```
-
----
-
-### 🧠 Interview One-Liner
-
-> In a different package, protected members are accessible in a subclass only via subclass instance (`this`, `super`, or a reference typed as the subclass), not via a parent-typed reference even if it points to a subclass object.
-
----
-
-#### Quick check (final for access modifiers)
-
-If `x` was **default** (no modifier) in `A` instead of protected, would `this.x` inside `B` compile across packages?
-
-
-✅ Correct — it would **not compile**.
-
-Reason (interview-style, one line):
-
-> Default (package-private) access is only within the same package, so a subclass in a different package cannot access it—even through inheritance (`this.x`).
-
----
-
-### 📘 Notes Snapshot: Access Modifiers (copy-paste)
-
-* `private`: only same class
-* *default* (package-private): same package only
-* `protected`: same package + subclass (even different package), but **cross-package access must be via subclass instance** (`this/super` or subclass-typed reference)
-* `public`: everywhere
-
+[JLS accessibility](https://docs.oracle.com/javase/specs/jls/se17/html/jls-6.html) · [JLS protected access](https://docs.oracle.com/javase/specs/jls/se17/html/jls-6.html#jls-6.6.2)
