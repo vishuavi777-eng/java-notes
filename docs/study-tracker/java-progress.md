@@ -77,3 +77,10 @@
 - [ ] [throw vs throws](../java/exception-handling/throw-throws-and-propagation.md)
 - [ ] [try-with-resources](../java/exception-handling/try-with-resources.md)
 - [ ] [Custom exceptions](../java/exception-handling/custom-exceptions.md)
+
+## Collections — Additional Advanced Topics
+
+- [ ] [Queues, Deques and PriorityQueue](../java/collections-framework/queues-and-deques.md)
+- [ ] [Collection utilities and immutability](../java/collections-framework/collection-utilities-and-immutability.md)
+- [ ] [Concurrent collections](../java/collections-framework/concurrent-collections.md)
+- [ ] [Generics and PECS](../java/collections-framework/generics.md)

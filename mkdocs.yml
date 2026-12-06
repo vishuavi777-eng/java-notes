@@ -108,6 +108,10 @@ nav:
           - HashSet Internals: java/collections-framework/hashset-internals.md
           - HashMap Internals: java/collections-framework/hashmap-internals.md
           - Fail-Fast, TreeMap, Comparable, Comparator: java/collections-framework/fail-fast-treemap-comparable-comparator.md
+          - Queues, Deques and PriorityQueue: java/collections-framework/queues-and-deques.md
+          - Collection Utilities and Immutability: java/collections-framework/collection-utilities-and-immutability.md
+          - Concurrent Collections: java/collections-framework/concurrent-collections.md
+          - Generics and PECS: java/collections-framework/generics.md
       - Collections Framework Part 2: java/15-collections-framework-part-2.md
       - Stream API:
           - Overview: java/stream-api/index.md

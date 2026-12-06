@@ -23,10 +23,18 @@
 
 ## Collections
 
-- `ArrayList`: dynamic array, fast random access.
-- `LinkedList`: node-based, fast insert/delete at known node.
-- `HashMap`: key-value storage, uses hashing.
-- `HashSet`: unique values, backed by HashMap.
+- ArrayList: dynamic reference array; O(1) get, amortized O(1) append, O(n) indexed insertion/deletion.
+- LinkedList: doubly linked nodes; O(1) endpoints, O(n) indexed access.
+- HashMap: expected O(1) lookup; default capacity 16, load factor 0.75; tree bins improve collisions but don't guarantee logarithmic lookup for every key.
+- HashSet: HashMap-backed uniqueness; equality and hash-code contract.
+- LinkedHashMap: insertion or access order; access-order supports LRU.
+- TreeMap / TreeSet: red-black tree, logarithmic operations, comparison zero defines uniqueness.
+- ArrayDeque: efficient FIFO/LIFO; PriorityQueue: heap, not sorted iteration.
+- ConcurrentHashMap: atomic per-key operations, weakly consistent iteration, no null keys/values.
+- List.copyOf: unmodifiable shallow snapshot; unmodifiableList: backed read-only view.
+- Generics: invariant; producer extends, consumer super; type erasure.
+
+[Detailed Collections learning path](../java/collections-framework/index.md) · [Complexity and interview revision](../java/15-collections-framework-part-2.md)
 
 ## Multithreading
 

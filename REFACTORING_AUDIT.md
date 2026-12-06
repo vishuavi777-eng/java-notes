@@ -384,3 +384,7 @@ Scope: supplied docs.zip and gpt-notes.zip; GitHub mkdocs.yml inspected. This is
 | SQL Query Practice Plan | 27670 |
 | Multithreading | 43143 |
 | Custom AI Agent Development | 2867 |
+
+## Milestone 1 — Collections pilot
+
+See [COLLECTIONS_PILOT_AUDIT.md](COLLECTIONS_PILOT_AUDIT.md) for the detailed concept-level audit, revised canonical pages and validation limitations. Collections pilot ready for owner review; baseline page inventory above is retained for historical comparison.

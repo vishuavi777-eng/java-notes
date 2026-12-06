@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" role="img" aria-labelledby="title desc">
+<title id="title">ArrayList capacity growth</title><desc id="desc">A list of capacity two is full with A and B. Appending C allocates a new backing array of capacity three and copies references.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="638" height="228" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-family="system-ui,sans-serif" fill="#172554" font-size="16" text-anchor="middle">
+<text x="145" y="35" font-weight="700">Before append</text><text x="480" y="35" font-weight="700">After append</text>
+<rect x="60" y="68" width="84" height="64" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="102" y="105">A</text>
+<rect x="146" y="68" width="84" height="64" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="188" y="105">B</text>
+<rect x="352" y="68" width="84" height="64" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="394" y="105">A</text>
+<rect x="438" y="68" width="84" height="64" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="480" y="105">B</text>
+<rect x="524" y="68" width="84" height="64" rx="6" fill="#dcfce7" stroke="#15803d"/><text x="566" y="105">C</text>
+<path d="M246 100H338" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/><text x="292" y="83" font-size="12">add(C)</text>
+<text x="145" y="158" font-size="14">size 2 · capacity 2</text><text x="480" y="158" font-size="14">size 3 · capacity 3</text>
+<text x="320" y="199" font-size="14">Allocate a larger array, copy references, append the new element.</text>
+</g></svg>
