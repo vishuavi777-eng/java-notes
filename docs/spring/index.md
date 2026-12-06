@@ -11,6 +11,10 @@
 | JUnit, Mockito, and Spring testing | [Theory](../technical-interview-prep/spring-testing/deep.md) · [Lab](../technical-interview-prep/spring-testing/tutorial.md) | [Notes](../technical-interview-prep/spring-testing/compact.md) | [Diagram](../technical-interview-prep/spring-testing/diagrams.md) |
 | Docker and CI/CD | [Theory](../technical-interview-prep/docker-ci-cd/deep.md) · [Lab](../technical-interview-prep/docker-ci-cd/tutorial.md) | [Notes](../technical-interview-prep/docker-ci-cd/compact.md) | [Diagram](../technical-interview-prep/docker-ci-cd/diagrams.md) |
 
+## Recommended foundational learning path
+
+The canonical detailed notes are [Core Spring Boot](core/index.md), [Spring MVC and REST](rest-api/index.md), [validation and errors](validation-exception/index.md), and the [Java 17 / Boot 4.1.0 Employee API lab](rest-api/employee-api-lab.md). Read these before the advanced persistence, security and testing modules.
+
 ## Definition
 
 Spring Boot is a Java framework that helps build production-ready applications quickly using auto-configuration, embedded servers, and Spring ecosystem integration.

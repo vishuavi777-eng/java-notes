@@ -1,83 +1,82 @@
-# Dependency Injection
+# Dependency Injection and Autowiring
 
-## Definition
+## Why constructor injection?
 
-Dependency injection means Spring provides required objects to a class instead of the class creating them manually.
-
-## Why It Matters
-
-Dependency injection keeps code loosely coupled, easier to test, and easier to maintain.
-
-## Core Example
+Dependencies become explicit and required, can be final, and a plain Java test can pass a fake collaborator. Container injects implementations rather than the class creating them.
 
 ```java
-@Service
-public class EmployeeService {
-    private final EmployeeRepository employeeRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Service;
 
-    public EmployeeService(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+interface EmployeeNotifier {
+    String channel();
+}
+
+@Service
+@Primary
+class EmailNotifier implements EmployeeNotifier {
+    public String channel() { return "email"; }
+}
+
+@Service
+class SmsNotifier implements EmployeeNotifier {
+    public String channel() { return "sms"; }
+}
+
+@Service
+class EmployeeService {
+    private final EmployeeNotifier notifier;
+
+    EmployeeService(@Qualifier("smsNotifier") EmployeeNotifier notifier) {
+        this.notifier = notifier;
     }
+
+    String channel() { return notifier.channel(); }
 }
 ```
 
-## Common Traps
+Expected channel: sms. A single constructor does not need @Autowired. If the qualifier is removed, the primary eligible candidate (email) is selected.
 
-- Using field injection without understanding drawbacks.
-- Creating repository or service objects manually.
-- Not knowing why constructor injection is preferred.
-- Injecting too many dependencies into one class.
+## Constructor, setter, field
 
-## Interview Answer
+| Style | Use / trade-off |
+|---|---|
+| Constructor | Required collaborators; explicit contract/final fields |
+| Setter | Optional or reconfigurable dependency when justified |
+| Field | Concise but hides required dependencies, awkward plain tests; avoid by default |
 
-Dependency injection is a design pattern where dependencies are provided from outside. In Spring Boot, the container injects beans into other beans. Constructor injection is preferred because dependencies are visible, required dependencies are enforced, fields can be final, and testing becomes easier.
+With multiple constructors, annotate the intended candidate when required. Spring applies constructor resolution rules (including primary/default constructor possibilities) rather than choosing randomly. @Autowired(required=false) and optional injection are distinct from ignoring required failures.
 
-## Quick Revision
+## Candidate resolution
 
-- DI reduces tight coupling.
-- Spring injects beans automatically.
-- Constructor injection is preferred.
-- Avoid field injection in production code.
-- Too many dependencies can mean the class has too many responsibilities.
+Spring resolves eligible dependencies primarily by type (including generics), applies qualifiers and candidate rules. @Primary gives preference for single-valued injection if applicable; a matching qualifier narrows candidates before that selection. Parameter/field name fallback may select a matching bean name under applicable rules (constructor parameter names require metadata, generally -parameters). Modern Spring also supports @Fallback (Framework 6.2+). Do not reduce resolution to "always type then name" or a universal fixed simplified precedence.
 
-## Deep Dive
+| Need | Pattern |
+|---|---|
+| Specific implementation | @Qualifier |
+| Default among several | @Primary |
+| Optional / lazy retrieval | `Optional<T>`, `ObjectProvider<T>` |
+| All implementations | `List<Interface>` / `Map<String,Interface>` (bean names as keys) |
 
-### Constructor Injection
+@Order can order injected collections but does not set singleton startup order. @DependsOn expresses initialization dependency rather than normal wiring. @Resource has different by-name semantics; prefer constructor injection for required dependencies.
 
-```java
-@Service
-public class CallAllocationService {
-    private final EmployeeRepository employeeRepository;
-    private final CallRepository callRepository;
+## Circular dependencies
 
-    public CallAllocationService(EmployeeRepository employeeRepository,
-                                 CallRepository callRepository) {
-        this.employeeRepository = employeeRepository;
-        this.callRepository = callRepository;
-    }
-}
-```
+If A's constructor requires B and B's constructor requires A, neither can be constructed first. Boot disallows circular references by default; enabling them does not solve constructor cycles. Redesign responsibilities, extract shared logic, or use events where suitable. @Lazy or ObjectProvider can defer lookup, but do not hide a flawed design.
 
-### Why Constructor Injection Is Better
+## How to diagnose
 
-- Dependencies are clear.
-- Object can be immutable.
-- Easy to write unit tests.
-- Required dependencies cannot be missed.
+- NoSuchBeanDefinitionException / UnsatisfiedDependencyException: missing type, scan, profile or conditional bean.
+- NoUniqueBeanDefinitionException: multiple eligible candidates without disambiguation.
+- BeanCurrentlyInCreationException: possible cycle or early initialization issue.
 
-### Field Injection Problem
+Inspect cause chain and context configuration. Test business service without Boot by constructing it with a fake or mock.
 
-```java
-@Autowired
-private EmployeeRepository employeeRepository;
-```
+## Interview answer
 
-This hides dependencies and makes testing harder.
+Spring resolves managed dependencies and injects them into beans. I prefer constructor injection for required collaborators. Qualifier selects a specific candidate, Primary supplies a default, and I redesign circular dependencies rather than enabling them blindly.
 
-### Common Interview Questions
+## References
 
-- What is dependency injection?
-- Constructor injection vs field injection?
-- Why does DI improve testing?
-- What happens if two beans of the same type exist?
-
+[Autowired](https://docs.spring.io/spring-framework/reference/7.0/core/beans/annotation-config/autowired.html) · [Qualifiers](https://docs.spring.io/spring-framework/reference/7.0/core/beans/annotation-config/autowired-qualifiers.html) · [Dependencies](https://docs.spring.io/spring-framework/reference/7.0/core/beans/dependencies/factory-collaborators.html)

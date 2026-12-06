@@ -261,12 +261,16 @@ nav:
           - Beans and ApplicationContext: spring/core/beans-and-application-context.md
           - Dependency Injection: spring/core/dependency-injection.md
           - Configuration Properties and Profiles: spring/core/configuration-properties.md
+          - Auto-configuration and Startup: spring/core/auto-configuration-and-startup.md
+          - AOP and Proxies: spring/core/aop-and-proxies.md
       - REST API Development:
           - Overview: spring/rest-api/index.md
           - Controller and RestController: spring/rest-api/controller-restcontroller.md
           - Request Mapping and HTTP Methods: spring/rest-api/request-mapping.md
           - Request Body, ResponseEntity, and DTO: spring/rest-api/request-response-dto.md
           - Layered Architecture: spring/rest-api/layered-architecture.md
+          - DispatcherServlet and Request Flow: spring/rest-api/dispatcher-servlet-and-request-flow.md
+          - Hands-on Employee API Lab: spring/rest-api/employee-api-lab.md
       - Validation and Exception Handling:
           - Overview: spring/validation-exception/index.md
           - Validation DTO: spring/validation-exception/validation-dto.md

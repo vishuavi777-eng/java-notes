@@ -57,6 +57,21 @@ management.endpoint.health.show-details=when_authorized
 
 Health checks can tell whether the Employee Task API is running and whether important dependencies like database are available.
 
+### Health, readiness and liveness
+
+Add spring-boot-starter-actuator. Endpoint access, web exposure and authentication are distinct controls: exposure does not grant or secure access. Health is exposed over web by default in a standard Boot configuration; inspect version and custom security config before assuming more. Use a narrow exposure list, protect sensitive management endpoints, and restrict network access. Avoid exposing env, configprops, heapdump and loggers to untrusted clients.
+
+For an orchestrated deployment, readiness determines whether traffic should be sent to the instance; liveness detects when the process needs restarting. Do not put shared downstream failures into liveness checks or you may trigger restart storms. Readiness membership is a deliberate design choice. Boot can expose liveness/readiness health groups; outside Kubernetes explicitly enable probes when needed.
+
+```properties
+management.endpoint.health.probes.enabled=true
+management.endpoints.web.exposure.include=health
+```
+
+The health group paths are /actuator/health/liveness and /actuator/health/readiness when enabled. Micrometer metrics and observations complement logging/tracing; Actuator is not a monitoring backend. Use an authorized scrape/telemetry configuration and measure request latency, error rates, pool saturation and dependency health.
+
+See [auto-configuration](../core/auto-configuration-and-startup.md) and [official Boot endpoints](https://docs.spring.io/spring-boot/4.1/reference/actuator/endpoints.html).
+
 ### Common Interview Questions
 
 - What is Actuator?

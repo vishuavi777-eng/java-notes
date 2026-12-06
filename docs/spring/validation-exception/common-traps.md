@@ -1,89 +1,31 @@
-# Common Validation and Exception Traps
+# Validation and Exception Handling — Interview Traps
 
-## Definition
+| Trap | Correct approach |
+|---|---|
+| Add constraints without validation trigger | Use @Valid/@Validated at supported boundary and validation provider |
+| @Email implies required | Pair with @NotBlank if required |
+| @Valid means not null | Add @NotNull separately where needed |
+| All failures are MethodArgumentNotValidException | Distinguish conversion, binding, direct method constraints and business errors |
+| Controller advice catches filter exceptions | MVC advice resolves MVC failures; use filter/security boundary |
+| @ExceptionHandler(Exception.class) makes all errors consistent | Broad catch may override framework handling and turn valid 4xx into misleading 500 |
+| Business uniqueness checked only in service | Enforce durable unique constraint and handle concurrent conflict |
+| Return entity/input DTO exposing internal fields | Separate request and response contracts |
+| Nullable PATCH DTO perfectly distinguishes absence/null | Document patch format; preserve distinction where required |
+| Log full request/exception to client | Safe errors, correlation ID, internal logs only |
 
-Validation and exception traps are common mistakes that make APIs unclear, unsafe, or difficult to maintain.
+## Request diagnostic sequence
 
-## Why It Matters
+1. Check path + method + request media type and Accept.
+2. Check conversion (JSON syntax/types).
+3. Check validation provider, constraints, @Valid cascade and method validation type.
+4. Check service/domain and persistence errors.
+5. Check local handler/advice precedence and HTTP status/response media type.
+6. Check whether failure occurred outside MVC (filter/security or container).
 
-Good backend developers do not only make APIs work. They make APIs predictable when something goes wrong.
+Test positive request, malformed JSON, missing/blank field, invalid email, unknown employee, duplicate email, unsupported media type and error shape. Do not assume validation annotation itself prevents invalid method calls in plain Java tests.
 
-## Core Example
+See [Employee lab](../rest-api/employee-api-lab.md), [DTO validation](validation-dto.md), [global exception handler](global-exception-handler.md).
 
-Bad pattern:
+## References
 
-```java
-try {
-    return taskService.createTask(request);
-} catch (Exception ex) {
-    return null;
-}
-```
-
-Better pattern:
-
-```java
-@RestControllerAdvice
-public class GlobalExceptionHandler {
-    // centralized handlers
-}
-```
-
-## Common Traps
-
-- Forgetting `@Valid`.
-- Catching generic `Exception` everywhere.
-- Returning null from controller.
-- Returning stack trace to API client.
-- Using same error message for every failure.
-- Handling business rules as field validation.
-
-## Interview Answer
-
-Common mistakes include forgetting `@Valid`, handling exceptions inside every controller, returning raw exception details, and using wrong HTTP status codes. A better approach is to validate DTOs at the API boundary and use global exception handling for consistent error responses.
-
-## Quick Revision
-
-- Use `@Valid` with request DTO.
-- Keep validation at API boundary.
-- Keep business rules in service layer.
-- Use custom exceptions for business failures.
-- Use global exception handling.
-- Return stable error response format.
-
-## Deep Dive
-
-### Trap: Validation Annotation Without `@Valid`
-
-```java
-public TaskResponse createTask(@RequestBody CreateTaskRequest request) {
-    return taskService.createTask(request);
-}
-```
-
-Validation annotations on DTO may not run without `@Valid`.
-
-Correct:
-
-```java
-public TaskResponse createTask(@Valid @RequestBody CreateTaskRequest request) {
-    return taskService.createTask(request);
-}
-```
-
-### Trap: Business Rule in DTO
-
-DTO validation should check input format. Business rules should be checked in service.
-
-Example:
-
-- DTO: `employeeId` must not be null.
-- Service: employee must exist and must be active.
-
-### Common Interview Questions
-
-- What happens if `@Valid` is missing?
-- Why should business validation be in service?
-- Why should we avoid generic catch blocks?
-- How do you keep API error responses consistent?
-
+[MVC validation](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-validation.html) · [Exception resolution](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-servlet/exceptionhandlers.html)

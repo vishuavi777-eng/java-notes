@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 569" role="img" aria-labelledby="title desc"><title id="title">Managed bean lifecycle (typical)</title><desc id="desc">Bean definition Then Instantiate Then Populate dependencies Then Initialize Then After-init processing Then Use managed bean Then Context close</desc><rect width="680" height="569" rx="12" fill="#f8fafc"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#172554"><text x="340" y="29" font-size="20" font-weight="bold">Managed bean lifecycle (typical)</text>
+<rect x="106" y="48" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="68" font-size="16" font-weight="bold">Bean definition</text><text x="340" y="85" font-size="13">Metadata, scope and creation recipe</text>
+<path d="M340 96 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="117" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="137" font-size="16" font-weight="bold">Instantiate</text><text x="340" y="154" font-size="13">Constructor or factory method</text>
+<path d="M340 165 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="186" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="206" font-size="16" font-weight="bold">Populate dependencies</text><text x="340" y="223" font-size="13">Remaining properties and aware callbacks</text>
+<path d="M340 234 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="255" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="275" font-size="16" font-weight="bold">Initialize</text><text x="340" y="292" font-size="13">Before-init processors, PostConstruct, init methods</text>
+<path d="M340 303 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="324" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="344" font-size="16" font-weight="bold">After-init processing</text><text x="340" y="361" font-size="13">May return an AOP proxy</text>
+<path d="M340 372 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="393" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="413" font-size="16" font-weight="bold">Use managed bean</text><text x="340" y="430" font-size="13">Context provides the managed reference</text>
+<path d="M340 441 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="462" width="468" height="48" rx="8" fill="#dcfce7" stroke="#475569"/><text x="340" y="482" font-size="16" font-weight="bold">Context close</text><text x="340" y="499" font-size="13">Singleton destruction callbacks</text>
+</g></svg>

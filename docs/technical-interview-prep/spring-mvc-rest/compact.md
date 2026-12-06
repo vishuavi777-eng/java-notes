@@ -1,5 +1,7 @@
 # Spring MVC and REST APIs — Compact Interview Notes
 
+[Updated canonical lessons](../../spring/rest-api/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Deep preparation notes](deep.md) · [Request flow diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Spring MVC request flow

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" role="img" aria-labelledby="title desc"><title id="title">Spring Boot startup (simplified)</title><desc id="desc">SpringApplication.run Then Context creation Then Refresh: definitions Then Refresh: managed beans Then Application started Then Application ready</desc><rect width="680" height="500" rx="12" fill="#f8fafc"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#172554"><text x="340" y="29" font-size="20" font-weight="bold">Spring Boot startup (simplified)</text>
+<rect x="106" y="48" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="68" font-size="16" font-weight="bold">SpringApplication.run</text><text x="340" y="85" font-size="13">Prepare environment and application type</text>
+<path d="M340 96 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="117" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="137" font-size="16" font-weight="bold">Context creation</text><text x="340" y="154" font-size="13">Initializers and primary sources</text>
+<path d="M340 165 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="186" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="206" font-size="16" font-weight="bold">Refresh: definitions</text><text x="340" y="223" font-size="13">Scan, import conditions, metadata processing</text>
+<path d="M340 234 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="255" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="275" font-size="16" font-weight="bold">Refresh: managed beans</text><text x="340" y="292" font-size="13">Inject, initialize, proxy; web server lifecycle</text>
+<path d="M340 303 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="324" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="344" font-size="16" font-weight="bold">Application started</text><text x="340" y="361" font-size="13">Run ApplicationRunner / CommandLineRunner</text>
+<path d="M340 372 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="393" width="468" height="48" rx="8" fill="#dcfce7" stroke="#475569"/><text x="340" y="413" font-size="16" font-weight="bold">Application ready</text><text x="340" y="430" font-size="13">Readiness event after runners</text>
+</g></svg>

@@ -1,63 +1,32 @@
 # Validation and Exception Handling
 
-## Definition
+## Validate at the right boundary
 
-Validation checks whether API input is correct. Exception handling converts application errors into clear HTTP responses.
+Input validation protects API contract: required fields, size, format and range. Business validation protects domain rules: employee email uniqueness, valid task assignment, allowed state transition. Database constraints protect persistence integrity under concurrent writes. Do not move every business rule into DTO annotations.
 
-## Why It Matters
+A request can fail at routing, message conversion, validation, service or persistence. Each layer should preserve meaningful cause internally and expose an appropriate status/error response to the client.
 
-Real APIs must reject invalid input clearly and return consistent error responses. This is important for frontend apps, mobile apps, backend clients, and interview discussions.
+| Layer | Example failure | Typical status |
+|---|---|---|
+| Routing / negotiation | Unknown path, method, media type | 404/405/415/406 |
+| Input conversion | Invalid JSON or parameter type | 400 |
+| Bean/method validation | Blank name, negative ID | 400 |
+| Business rule | Missing employee, duplicate email | 404/409 |
+| Unexpected server error | Internal dependency/code failure | 500 (or specific gateway/service status by contract) |
 
-## Core Example
+## Learning order
 
-```java
-public record CreateEmployeeRequest(
-    @NotBlank String name,
-    @Email String email
-) {}
-```
+- [DTO and method validation](validation-dto.md)
+- [Global exception handler](global-exception-handler.md)
+- [ProblemDetail and error contracts](custom-error-response.md)
+- [HTTP status codes](http-status-codes.md)
+- [Common traps](common-traps.md)
+- [Hands-on Employee API](../rest-api/employee-api-lab.md)
 
-## Common Traps
+## Interview answer
 
-- Adding validation annotations but forgetting `@Valid`.
-- Returning raw stack traces to the client.
-- Handling exceptions inside every controller method.
-- Returning `200 OK` for failed requests.
-- Mixing request validation with business validation.
+I validate request structure at the web boundary with Jakarta Bean Validation, enforce business rules in service/domain, and enforce persistence constraints in the database. Controller advice maps expected exceptions to consistent HTTP responses without exposing internals. Conversion/filter errors can occur before controller invocation and need their appropriate handling boundary.
 
-## Interview Answer
+## References
 
-Spring Boot supports validation using Bean Validation annotations like `@NotBlank`, `@Email`, `@Size`, and `@Positive`. We trigger validation using `@Valid` in controller methods. For errors, we use `@RestControllerAdvice` with `@ExceptionHandler` to return consistent API error responses.
-
-## Quick Revision
-
-- Use DTO validation annotations.
-- Add `@Valid` in controller method.
-- Use `@RestControllerAdvice` for global error handling.
-- Return consistent error response.
-- Use correct HTTP status codes.
-- Do not expose internal stack traces.
-
-## Deep Dive
-
-### Study Order
-
-1. Validation DTOs
-2. `@Valid` in controller methods
-3. Global exception handler
-4. Custom error response
-5. HTTP status codes
-6. Common validation and exception traps
-
-### Employee Task Project Connection
-
-In the Employee Task / Call Allocation System, validation is needed when creating employees, creating tasks, assigning tasks, and updating task status. Exception handling is needed when employee ID or task ID does not exist.
-
-### Common Interview Questions
-
-- How do you validate request body in Spring Boot?
-- What is `@Valid`?
-- What is `@RestControllerAdvice`?
-- How do you return custom error responses?
-- Which HTTP status code is used for validation errors?
-
+[MVC Validation](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-validation.html) · [MVC errors](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-ann-rest-exceptions.html)

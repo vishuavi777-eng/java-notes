@@ -1,78 +1,52 @@
-# `@SpringBootApplication`
+# SpringBootApplication and Application Startup
 
-## Definition
-
-`@SpringBootApplication` is the main annotation used to start a Spring Boot application. It combines configuration, auto-configuration, and component scanning.
-
-## Why It Matters
-
-This annotation is usually the first thing an interviewer asks about Spring Boot startup. You should know what it does internally.
-
-## Core Example
+## What does @SpringBootApplication do?
 
 ```java
+package com.vishwambhar.microservices.employee_service;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 @SpringBootApplication
-public class EmployeeTaskApplication {
+public class EmployeeApplication {
     public static void main(String[] args) {
-        SpringApplication.run(EmployeeTaskApplication.class, args);
+        SpringApplication.run(EmployeeApplication.class, args);
     }
 }
 ```
 
-## Common Traps
+@SpringBootApplication is a composed annotation:
 
-- Saying it only starts the application.
-- Not knowing the three main annotations inside it.
-- Keeping the main class outside the root package.
-- Assuming it scans every package in the project.
+| Annotation | Role |
+|---|---|
+| @SpringBootConfiguration | Boot's configuration annotation, itself @Configuration |
+| @EnableAutoConfiguration | Imports eligible Boot auto-configurations |
+| @ComponentScan | Scans the application package and subpackages for components |
 
-## Interview Answer
+Component scanning discovers candidates and registers bean definitions, not necessarily immediate instances. Put application class above controller/service/repository packages; sibling packages require explicit scan/import. @SpringBootApplication(scanBasePackages=...) changes component scanning, not JPA entity/repository scan by itself.
 
-`@SpringBootApplication` is a convenience annotation. It includes `@Configuration`, `@EnableAutoConfiguration`, and `@ComponentScan`. It tells Spring Boot to start from this class, scan components in the current package and child packages, and configure beans automatically based on dependencies and properties.
+## Startup flow
 
-## Quick Revision
+![Spring application startup](../../assets/diagrams/spring-startup-lifecycle.svg)
 
-- `@Configuration`: class can define beans.
-- `@EnableAutoConfiguration`: Spring Boot configures common infrastructure.
-- `@ComponentScan`: scans annotated classes.
-- Main class should be in the root package.
+1. SpringApplication determines application type (servlet/reactive/non-web), creates environment and loads configuration.
+2. Creates appropriate ApplicationContext, applies initializers and registers application sources.
+3. During refresh, configuration parsing, scans and conditional imports contribute bean definitions. BeanFactoryPostProcessor can modify definitions; BeanPostProcessors are registered before regular beans.
+4. Context creates required non-lazy singletons, resolves dependencies and invokes initialization callbacks; auto-proxy processors can wrap beans. Web server infrastructure is created/started during context refresh (exact lifecycle hooks depend on context/server); do not claim all beans are created before any server work.
+5. Refresh completes; ApplicationStartedEvent, runners and ApplicationReadyEvent follow startup lifecycle. CommandLineRunner receives raw arguments; ApplicationRunner receives parsed ApplicationArguments. Readiness indicates completion of startup tasks, not proof all downstream services are healthy.
 
-## Deep Dive
+If startup fails, inspect the first meaningful exception/cause. Typical causes: unsatisfied dependency, ambiguous beans, config binding, missing driver, address already in use.
 
-### Internal Annotations
+## Common interview questions
 
-```java
-@Configuration
-@EnableAutoConfiguration
-@ComponentScan
-```
+- Is main special? It starts SpringApplication. The container, not main, manages bean creation.
+- Can we run Boot without an HTTP server? Yes; non-web applications and command-line jobs are valid.
+- Does @ComponentScan create every object? No; only eligible definitions are registered, with instantiation governed by scope, dependencies and lazy configuration.
+- Can Boot use an external server? Yes when packaged/configured for a supported deployment model; executable jar with embedded server is common.
 
-### Component Scanning Rule
+See [auto-configuration](auto-configuration-and-startup.md) and [bean lifecycle](beans-and-application-context.md).
 
-If the main class is in:
+## References
 
-```text
-com.example.taskallocation
-```
-
-Spring scans:
-
-```text
-com.example.taskallocation.controller
-com.example.taskallocation.service
-com.example.taskallocation.repository
-```
-
-It may not scan sibling packages outside this root unless configured.
-
-### Interview Example
-
-In my Employee Task / Call Allocation System, the main class starts the app. Spring Boot scans controllers like `EmployeeController`, services like `TaskService`, and repositories like `EmployeeRepository`.
-
-### Common Interview Questions
-
-- What does `@SpringBootApplication` contain?
-- Why should the main class be placed in the root package?
-- What is auto-configuration?
-- What is component scanning?
-
+[SpringBootApplication](https://docs.spring.io/spring-boot/4.1/reference/using/using-the-springbootapplication-annotation.html) · [SpringApplication](https://docs.spring.io/spring-boot/4.1/reference/features/spring-application.html) · [Code layout](https://docs.spring.io/spring-boot/4.1/reference/using/structuring-your-code.html)

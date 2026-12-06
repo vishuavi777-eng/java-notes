@@ -1,75 +1,53 @@
-# Request Body, ResponseEntity, and DTO
+# Request Body, ResponseEntity and DTO
 
-## Definition
+## Request and response contracts
 
-`@RequestBody` reads JSON request data into a Java object. `ResponseEntity` gives control over HTTP status and headers. DTOs define request and response shapes.
-
-## Why It Matters
-
-Clean API contracts are important in real projects. DTOs protect your database model and make validation easier.
-
-## Core Example
+@RequestBody selects HttpMessageConverter using content type and target Java type, often JSON to DTO. Conversion can fail before validation. DTO defines client input/output independently of persistence. Avoid exposing entity relationships, lazy proxies, private fields or server-generated ID as writable input.
 
 ```java
-@PostMapping
-public ResponseEntity<EmployeeResponse> createEmployee(
-        @RequestBody CreateEmployeeRequest request) {
-    EmployeeResponse response = employeeService.createEmployee(request);
-    return ResponseEntity.status(HttpStatus.CREATED).body(response);
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+record CreateEmployeeRequest(
+    @NotBlank String name,
+    @NotBlank @Email String email
+) {}
+
+record EmployeeResponse(long id, String name, String email) {}
+```
+
+Java 17 records are concise immutable data carriers (shallow); Boot supports JSON binding with configured Jackson. A class with getters/constructor is also fine. Never use a public entity as a mass-assignment target.
+
+## ResponseEntity
+
+```java
+import java.net.URI;
+import org.springframework.http.ResponseEntity;
+
+class EmployeeResponseExample {
+    record EmployeeResponse(long id, String name, String email) {}
+    ResponseEntity<EmployeeResponse> created(EmployeeResponse employee) {
+        return ResponseEntity.created(URI.create("/employees/" + employee.id()))
+            .body(employee);
+    }
+    ResponseEntity<Void> deleted() {
+        return ResponseEntity.noContent().build();
+    }
 }
 ```
 
-## Common Traps
+201 Created + Location identifies new resource, 204 No Content has no response body. ResponseEntity controls status/headers/body; returning plain DTO commonly defaults to 200. @ResponseStatus is useful for fixed status but less flexible for conditional results. Content negotiation still applies.
 
-- Returning entity classes directly from API.
-- Accepting entity classes in request body.
-- Always returning `200 OK`.
-- Exposing sensitive fields in response.
+## Mapping and boundaries
 
-## Interview Answer
+Controller receives validated input; service checks business rules and maps domain state to response. Hand-written mapping is good for small DTOs; generated mapping can help larger APIs. Do not expose internal errors, passwords, security flags, audit fields or unbounded nested graphs. Use pagination/filter options for collection endpoints. Avoid mapping lazy relationships after transactional scope unless explicitly fetched.
 
-`@RequestBody` converts JSON request data into a Java object. DTOs are used as request and response models so the API contract is separate from database entities. `ResponseEntity` is used when we need to control HTTP status, headers, or response body.
+## Interview answer
 
-## Quick Revision
+@RequestBody converts HTTP payload to typed Java input, DTOs define the public contract separate from entities, and ResponseEntity controls HTTP metadata. I use separate create/update/response DTOs and never rely on entity serialization to design the API.
 
-- `@RequestBody` reads JSON body.
-- DTOs separate API model from DB model.
-- `ResponseEntity` controls status and headers.
-- Use `201 Created` after successful create.
-- Do not expose entity directly.
+See [validation](../validation-exception/validation-dto.md), [Employee lab](employee-api-lab.md).
 
-## Deep Dive
+## References
 
-### DTO Example
-
-```java
-public class CreateTaskRequest {
-    private String title;
-    private Long employeeId;
-}
-
-public class TaskResponse {
-    private Long id;
-    private String title;
-    private String status;
-}
-```
-
-### Entity vs DTO
-
-Entity is for database mapping. DTO is for API input and output.
-
-Benefits of DTO:
-
-- Hide internal fields.
-- Control API response.
-- Add validation.
-- Avoid exposing database structure.
-
-### Common Interview Questions
-
-- What is `@RequestBody`?
-- What is DTO?
-- Why not return entity from controller?
-- When should we use `ResponseEntity`?
-
+[Request body](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-methods/requestbody.html) · [ResponseEntity](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-methods/responseentity.html)

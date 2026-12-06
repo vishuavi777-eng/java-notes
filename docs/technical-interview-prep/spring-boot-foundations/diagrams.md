@@ -1,5 +1,7 @@
 # Spring Boot Foundations — Visual Revision
 
+[Updated canonical lessons](../../spring/core/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md)
 
 ## From startup to a ready application

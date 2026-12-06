@@ -1,69 +1,33 @@
-# REST API Development
+# Spring MVC and REST API Development
 
-## Definition
+## MVC vs REST
 
-REST API development in Spring Boot means creating HTTP endpoints that receive requests, call business logic, and return structured responses.
+Spring MVC is a servlet-based web framework using a front controller and request mappings. It can render server-side views or write HTTP response bodies. REST is an architectural style for resource-oriented APIs, not a synonym for JSON or Spring. A REST API uses resource identifiers, HTTP semantics, stateless requests and cacheability where applicable.
 
-## Why It Matters
+Employee and Task examples use resource URLs such as /employees/{id} and /tasks/{id}. Each request supplies sufficient context; the database may retain resource state. Stateless does not mean the server is forbidden from storing employees.
 
-Most Java backend applications expose REST APIs. Interviewers expect clean controller design, DTO usage, correct status codes, and separation between controller, service, and repository layers.
+## Request flow
 
-## Core Example
+![MVC request flow](../../assets/diagrams/spring-mvc-request-flow.svg)
 
-```java
-@RestController
-@RequestMapping("/api/employees")
-public class EmployeeController {
-    private final EmployeeService employeeService;
+Client → servlet container and filters → DispatcherServlet → handler mapping/adapter → controller → service → repository → response conversion. Handler exception resolvers map failures inside MVC to responses. Filters and Spring Security execute outside or around MVC; a controller advice does not automatically handle filter failures.
 
-    public EmployeeController(EmployeeService employeeService) {
-        this.employeeService = employeeService;
-    }
+## Learning order
 
-    @GetMapping("/{id}")
-    public EmployeeResponse getEmployee(@PathVariable Long id) {
-        return employeeService.getEmployee(id);
-    }
-}
-```
+1. [DispatcherServlet internals, filters and interceptors](dispatcher-servlet-and-request-flow.md)
+2. [Controller vs RestController](controller-restcontroller.md)
+3. [Request mapping and HTTP semantics](request-mapping.md)
+4. [Request body, response, DTO](request-response-dto.md)
+5. [Layered architecture](layered-architecture.md)
+6. [Validation and error handling](../validation-exception/index.md)
+7. [Hands-on Employee API lab](employee-api-lab.md)
 
-## Common Traps
+See [REST API design notes](../../rest-api/index.md) for the broader HTTP architecture and [Spring Data JPA](../data-jpa/index.md) for persistence. Build and test the simple Employee API before adding a database or authentication.
 
-- Putting business logic in controller.
-- Returning entity objects directly.
-- Using wrong HTTP status codes.
-- Not validating request bodies.
-- Ignoring pagination for list APIs.
+## Interview answer
 
-## Interview Answer
+Spring MVC uses DispatcherServlet as front controller. It finds a handler, resolves arguments with converters and validation, invokes the controller and writes a response or view. I keep HTTP responsibilities in controllers, business logic in services and persistence in repositories; errors use consistent HTTP semantics.
 
-In Spring Boot, REST APIs are created using `@RestController`, mapping annotations like `@GetMapping` and `@PostMapping`, DTOs for request and response, and services for business logic. The controller should be thin and should delegate business logic to the service layer.
+## References
 
-## Quick Revision
-
-- `@RestController` returns JSON response.
-- `@RequestMapping` defines base path.
-- `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping` map HTTP methods.
-- Use DTOs for API contracts.
-- Keep controllers thin.
-
-## Deep Dive
-
-### Request Flow
-
-```text
-Client -> Controller -> Service -> Repository -> Database
-```
-
-### Employee Task Project Connection
-
-In the Employee Task system, REST APIs can create employees, create tasks, assign tasks, update task status, and list employee work.
-
-### Common Interview Questions
-
-- What is REST API?
-- What is `@RestController`?
-- Controller vs service responsibility?
-- Why should we use DTOs?
-- What status code should be returned after create?
-
+[Spring MVC](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc.html) · [MVC processing](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-servlet/sequence.html)

@@ -65,6 +65,12 @@ spring.datasource.url=${DB_URL}
 logging.level.com.example=INFO
 ```
 
+### Configuration activation and precedence
+
+The same executable artifact can run in every environment. Use SPRING_PROFILES_ACTIVE or --spring.profiles.active=prod from the deployment environment. A profile-specific file overrides the base file in the appropriate location; external sources and command line can override both. Profiles can also select bean definitions using @Profile("dev") or @Profile("!dev"). Do not define spring.profiles.active inside profile-specific documents, and do not put secrets into any committed profile file.
+
+See [typed configuration and profiles](../core/configuration-properties.md) for binding, property precedence and examples.
+
 ### Common Interview Questions
 
 - What are Spring profiles?

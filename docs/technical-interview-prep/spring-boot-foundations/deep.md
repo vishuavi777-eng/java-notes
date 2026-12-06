@@ -1,5 +1,7 @@
 # Spring Boot Foundations — Deep Preparation
 
+[Updated canonical lessons](../../spring/core/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Compact interview notes](compact.md) · [Startup diagram](diagrams.md)
 
 ## 1. Spring Framework and Spring Boot

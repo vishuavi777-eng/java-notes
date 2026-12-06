@@ -1,66 +1,74 @@
-# Configuration Properties and Profiles
+# External Configuration, ConfigurationProperties and Profiles
 
-## Definition
+## Why externalize configuration?
 
-Configuration properties store external values like server port, database URL, app name, and environment-specific settings. Profiles separate configuration for dev, test, and production.
+Keep the same compiled artifact across environments. Ports, timeouts, feature flags and endpoint URLs are deployment configuration, not hardcoded business logic. Secrets belong in approved secret stores or injected runtime configuration, not source control.
 
-## Why It Matters
+## Property sources and precedence
 
-Real projects need different settings for local development, testing, and production. Hardcoding values makes deployment risky.
+Boot combines defaults, configuration files, environment, system properties and other sources. Later/higher-priority sources override earlier/lower ones. Practical subset for a normal application (low to high): packaged config → external config → OS environment → Java system properties → command-line arguments. Profile-specific config generally overrides non-profile config in the same location. Tests, imports and special sources can change the overall order; consult exact reference for edge cases.
 
-## Core Example
+Example: application.yml sets server.port=8080, environment SERVER_PORT=8081, command line --server.port=8082. Typically final port is 8082.
 
-```properties
-spring.application.name=employee-task-system
-server.port=8080
-spring.profiles.active=dev
+```yaml
+employee:
+  client:
+    base-url: https://example.invalid
+    timeout: 2s
 ```
 
-## Common Traps
+The URL is illustrative; do not call it. Use environment variables such as EMPLOYEE_CLIENT_BASEURL (relaxed binding removes hyphens) or a configuration import per deployment policy.
 
-- Hardcoding database URLs and secrets.
-- Mixing development and production settings.
-- Committing passwords into source code.
-- Not understanding profile-specific files.
+## @Value vs @ConfigurationProperties
 
-## Interview Answer
+@Value useful for individual values and expressions. @ConfigurationProperties binds grouped, typed data (relaxed names, durations, nested objects), supports validation and metadata. Prefer groups for application configuration.
 
-Spring Boot reads configuration from files like `application.properties` or `application.yml`. Profiles allow different configuration for different environments, such as `dev`, `test`, and `prod`. This helps keep application code the same while changing environment-specific values externally.
+```java
+import java.net.URI;
+import java.time.Duration;
+import jakarta.validation.constraints.NotNull;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
-## Quick Revision
-
-- `application.properties` stores configuration.
-- Profiles separate environment settings.
-- Use environment variables for secrets.
-- Do not hardcode production values.
-- Keep code independent from deployment environment.
-
-## Deep Dive
-
-### Profile Files
-
-```text
-application.properties
-application-dev.properties
-application-prod.properties
+@Validated
+@ConfigurationProperties(prefix = "employee.client")
+public record EmployeeClientProperties(
+    @NotNull URI baseUrl,
+    @NotNull Duration timeout
+) {}
 ```
 
-### Example
+Register through @ConfigurationPropertiesScan on the application or @EnableConfigurationProperties(EmployeeClientProperties.class) on configuration. Record constructor binding works in current Boot; do not additionally create a scanned component with ordinary DI constructors. Add starter-validation for constraints. Validate positive timeout explicitly if required; @NotNull alone does not enforce range.
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/task_db
-spring.datasource.username=root
-spring.datasource.password=${DB_PASSWORD}
+## Profiles
+
+application.yml holds shared defaults. application-dev.yml and application-prod.yml override values for active profiles. Set spring.profiles.active externally (e.g. SPRING_PROFILES_ACTIVE=prod). @Profile controls bean registration, not just config file selection.
+
+```java
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+@Configuration(proxyBeanMethods = false)
+class EmployeeEnvironment {
+    @Bean
+    @Profile("dev")
+    String employeeMode() { return "development"; }
+
+    @Bean
+    @Profile("!dev")
+    String productionMode() { return "non-dev"; }
+}
 ```
 
-### Employee Task Project Connection
+Illustrative beans only; do not inject a bare String globally in production. Profiles can be combined and default profile applies when no active profiles set. Avoid defining spring.profiles.active in a profile-specific file. Do not store production passwords in application-prod.yml.
 
-For the Employee Task system, local development can use a local MySQL database, while production can use a different database server. The same code can run in both places using different configuration.
+## Interview answer
 
-### Common Interview Questions
+Boot resolves properties from multiple sources with documented precedence. I use typed @ConfigurationProperties with validation for related settings and @Value for simple values. Profiles control environment-specific config and bean registration. The same artifact can be deployed using external configuration and secret injection.
 
-- What is `application.properties`?
-- What are Spring profiles?
-- How do you manage different environment settings?
-- Where should passwords and secrets be stored?
+See [profiles](../production/profiles.md), [external config](../production/external-configuration.md).
 
+## References
+
+[Externalized configuration](https://docs.spring.io/spring-boot/4.1/reference/features/external-config.html) · [Profiles](https://docs.spring.io/spring-boot/4.1/reference/features/profiles.html)

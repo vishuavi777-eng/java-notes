@@ -1,5 +1,7 @@
 # Spring MVC and REST APIs — Visual Revision
 
+[Updated canonical lessons](../../spring/rest-api/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md)
 
 ## Follow POST /employees

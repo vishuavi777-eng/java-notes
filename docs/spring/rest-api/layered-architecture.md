@@ -1,77 +1,50 @@
-# Layered Architecture in REST APIs
+# Layered Architecture in Spring Boot
 
-## Definition
+## Responsibilities
 
-Layered architecture separates controller, service, repository, and database responsibilities.
+| Layer | Responsibility |
+|---|---|
+| Controller | HTTP mapping, binding, status and headers |
+| Application/service | Use cases, business rules, transaction boundaries |
+| Repository | Persistence abstraction, queries |
+| Domain | Invariants and business state |
+| DTO | Public request/response contract |
+| External client | Encapsulates downstream HTTP/messaging calls |
 
-## Why It Matters
+Employee create flow: Controller accepts CreateEmployeeRequest, validates it, passes it to EmployeeService. Service normalizes/validates business rules, checks duplicate email, persists employee and maps response DTO. Repository stores data; controller returns 201 Location. Database uniqueness is still required because concurrent requests can pass an application-level check simultaneously.
 
-This is one of the most important Spring Boot interview topics. Good layer separation makes code easier to test, maintain, and change.
+## Dependency direction
 
-## Core Example
-
-```text
-Controller -> Service -> Repository -> Database
-```
-
-## Common Traps
-
-- Writing business logic in controller.
-- Calling repository directly from controller.
-- Returning entity objects from every layer.
-- Making service methods only pass data without business value.
-
-## Interview Answer
-
-In Spring Boot, we commonly use layered architecture. The controller handles HTTP requests, the service layer contains business logic, and the repository layer handles database operations. This separation keeps the code clean and makes testing easier.
-
-## Quick Revision
-
-- Controller: HTTP request and response.
-- Service: business logic.
-- Repository: database access.
-- DTO: API data shape.
-- Entity: database table mapping.
-
-## Deep Dive
-
-### Employee Task Flow
-
-```text
-POST /api/tasks
--> TaskController
--> TaskService
--> TaskRepository
--> MySQL
-```
-
-### Example Responsibility Split
-
-Controller:
+Prefer constructor injection and one-way dependencies. Service should not depend on controller or HTTP status objects; throw domain exception and map it at the web boundary. Controller may call service interface or concrete class depending on design; an interface for every class is not mandatory. Repository should not invoke controller/service to complete a query.
 
 ```java
-@PostMapping
-public TaskResponse createTask(@RequestBody CreateTaskRequest request) {
-    return taskService.createTask(request);
+interface EmployeeRepository {
+    boolean existsByEmail(String email);
+}
+
+class EmployeeService {
+    private final EmployeeRepository repository;
+    EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+    boolean canRegister(String email) {
+        return !repository.existsByEmail(email);
+    }
 }
 ```
 
-Service:
+This is pure Java design illustrating injection; canRegister is advisory, not a durable uniqueness guarantee. For real writes enforce unique DB constraint and map conflict appropriately.
 
-```java
-public TaskResponse createTask(CreateTaskRequest request) {
-    Employee employee = employeeRepository.findById(request.getEmployeeId())
-        .orElseThrow(() -> new EmployeeNotFoundException(request.getEmployeeId()));
+## Production considerations
 
-    Task task = new Task(request.getTitle(), employee);
-    return TaskResponse.from(taskRepository.save(task));
-}
-```
+Controllers/services are singleton by default; do not store request data in fields. Put transaction at use case boundary, avoid remote calls inside long transactions where possible, and design retry/idempotency explicitly. Separate external client DTOs from persistence model. Use dedicated pagination and projection where needed. Keep application logs free of sensitive payloads.
 
-### Common Interview Questions
+See [Employee API lab](employee-api-lab.md), [transaction boundaries](../data-jpa/transactional.md) and [AOP](../core/aop-and-proxies.md).
 
-- Explain controller, service, repository layers.
-- Where should business logic be written?
-- Why should controller not call database directly?
-- How does layered architecture help testing?
+## Interview answer
 
+I separate HTTP, business and persistence concerns. Controllers delegate to services; services own use cases and collaborate with repositories/clients. DTOs protect public contracts and dependency injection enables isolated testing. I avoid putting business logic in controller or relying on per-request mutable singleton fields.
+
+## References
+
+[Spring IoC](https://docs.spring.io/spring-framework/reference/7.0/core/beans/basics.html) · [MVC controllers](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann.html)

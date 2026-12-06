@@ -1,5 +1,7 @@
 # Spring Boot Foundations — Compact Interview Notes
 
+[Updated canonical lessons](../../spring/core/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Deep preparation notes](deep.md) · [Startup diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Spring Framework and Spring Boot

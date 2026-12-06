@@ -1,63 +1,34 @@
-# HTTP Status Codes for Errors
+# HTTP Status Codes and Error Semantics
 
-## Definition
+## Common codes
 
-HTTP status codes tell the client whether the request succeeded or failed, and what type of failure happened.
+| Code | Meaning in Employee API |
+|---|---|
+| 200 OK | Successful read/update with response |
+| 201 Created | Resource created, Location header when appropriate |
+| 204 No Content | Successful operation with no body |
+| 400 Bad Request | Malformed JSON, invalid binding or validation |
+| 401 Unauthorized | Authentication required/invalid; challenge when applicable |
+| 403 Forbidden | Request understood but access denied |
+| 404 Not Found | Missing route/resource (can also conceal forbidden resource) |
+| 405 Method Not Allowed | Method unsupported for path; Allow header |
+| 406 Not Acceptable | No acceptable response representation |
+| 409 Conflict | Duplicate email/current-state conflict |
+| 412 Precondition Failed | If-Match/version condition failed |
+| 415 Unsupported Media Type | Request format unsupported |
+| 422 Unprocessable Content | Semantically invalid content when defined by API contract |
+| 429 Too Many Requests | Rate limit; Retry-After when appropriate |
+| 500 Internal Server Error | Unexpected server failure |
+| 502 / 503 / 504 | Gateway bad response, unavailable service, gateway timeout respectively |
 
-## Why It Matters
+Validation 400 is a common Spring MVC default; 422 is a legitimate explicit API design choice, not an automatic default. A repeated DELETE can return 404 while remaining idempotent. Never attach a body to 204. Do not use 401 for every business error or 500 for expected validation. Avoid retrying permanent client errors; consider idempotency and Retry-After for transient failures.
 
-Correct status codes make APIs easier to use and debug. Interviewers often check whether you understand common backend API responses.
+## Interview answer
 
-## Core Example
+I map failures according to HTTP semantics, not exception class names alone: invalid input 400, missing resource 404, state conflict 409, unexpected failure 500. Security and infrastructure errors have separate boundaries. Status is meaningful even when a client does not parse the error body.
 
-```java
-return ResponseEntity.status(HttpStatus.NOT_FOUND)
-    .body(new ErrorResponse("TASK_NOT_FOUND", "Task not found"));
-```
+See [global advice](global-exception-handler.md), [request mapping](../rest-api/request-mapping.md).
 
-## Common Traps
+## References
 
-- Returning `200 OK` for failed requests.
-- Returning `500 Internal Server Error` for validation errors.
-- Confusing `401` and `403`.
-- Not using `409 Conflict` for duplicate or state conflicts.
-
-## Interview Answer
-
-In REST APIs, we should return proper HTTP status codes. Validation errors usually return `400 Bad Request`, unauthenticated requests return `401`, forbidden requests return `403`, missing resources return `404`, duplicate or conflicting operations return `409`, and unexpected server failures return `500`.
-
-## Quick Revision
-
-- `400`: bad request or validation error.
-- `401`: not authenticated.
-- `403`: authenticated but not allowed.
-- `404`: resource not found.
-- `409`: conflict.
-- `500`: server error.
-
-## Deep Dive
-
-| Status | Meaning | Example |
-| --- | --- | --- |
-| `400` | Invalid request | Missing title in create task request |
-| `401` | Not authenticated | No token or invalid token |
-| `403` | Not allowed | User does not have admin role |
-| `404` | Not found | Employee ID does not exist |
-| `409` | Conflict | Duplicate email or invalid state change |
-| `500` | Server error | Unexpected application failure |
-
-### Employee Task Project Examples
-
-- Create employee with invalid email: `400 Bad Request`.
-- Assign task to missing employee: `404 Not Found`.
-- Create employee with duplicate email: `409 Conflict`.
-- Access admin API without login: `401 Unauthorized`.
-- Access admin API with normal user role: `403 Forbidden`.
-
-### Common Interview Questions
-
-- Difference between `401` and `403`?
-- When do you return `400`?
-- When do you return `404`?
-- When should `409 Conflict` be used?
-
+[HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110) · [429](https://www.rfc-editor.org/rfc/rfc6585)

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 431" role="img" aria-labelledby="title desc"><title id="title">Method invocation through a proxy</title><desc id="desc">Caller Then Proxy and advisor chain Then Target method Then Return or throw Then Caller receives outcome</desc><rect width="680" height="431" rx="12" fill="#f8fafc"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#172554"><text x="340" y="29" font-size="20" font-weight="bold">Method invocation through a proxy</text>
+<rect x="106" y="48" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="68" font-size="16" font-weight="bold">Caller</text><text x="340" y="85" font-size="13">Calls an injected managed bean</text>
+<path d="M340 96 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="117" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="137" font-size="16" font-weight="bold">Proxy and advisor chain</text><text x="340" y="154" font-size="13">Match pointcut; run applicable before advice</text>
+<path d="M340 165 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="186" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="206" font-size="16" font-weight="bold">Target method</text><text x="340" y="223" font-size="13">Execute business logic via proceed</text>
+<path d="M340 234 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="255" width="468" height="48" rx="8" fill="#dbeafe" stroke="#475569"/><text x="340" y="275" font-size="16" font-weight="bold">Return or throw</text><text x="340" y="292" font-size="13">After / around advice; preserve result or error</text>
+<path d="M340 303 v19 m-5 -6 l5 6 5 -6" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="106" y="324" width="468" height="48" rx="8" fill="#dcfce7" stroke="#475569"/><text x="340" y="344" font-size="16" font-weight="bold">Caller receives outcome</text><text x="340" y="361" font-size="13">Direct self-invocation bypasses new advice boundary</text>
+</g></svg>

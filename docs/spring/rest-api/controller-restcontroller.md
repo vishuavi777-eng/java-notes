@@ -1,74 +1,48 @@
 # Controller and RestController
 
-## Definition
+## Controller vs RestController
 
-`@Controller` is used for web MVC pages. `@RestController` is used for REST APIs and returns data directly in the response body.
-
-## Why It Matters
-
-Backend interviews often check whether you understand how Spring handles HTTP requests and JSON responses.
-
-## Core Example
+@Controller is a scanned MVC component. Its usual String return can represent a logical view name. @ResponseBody tells MVC to write return value through an HTTP message converter. @RestController combines @Controller and @ResponseBody: response-body handling is default for methods. It does not guarantee JSON; media negotiation and converter support determine representation.
 
 ```java
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@Controller
+class PageController {
+    @GetMapping("/employees-page")
+    String employeesPage() { return "employees"; } // view needs template/view resolver
+
+    @GetMapping("/plain")
+    @ResponseBody
+    String plain() { return "hello"; }
+}
+
 @RestController
-@RequestMapping("/api/tasks")
-public class TaskController {
-    private final TaskService taskService;
+class ApiController {
+    record Status(String state) {}
 
-    public TaskController(TaskService taskService) {
-        this.taskService = taskService;
-    }
+    @GetMapping("/api/status")
+    Status status() { return new Status("ok"); }
 }
 ```
 
-## Common Traps
+With compatible configured converters, /api/status returns an object representation (commonly JSON). A view endpoint requires a configured view technology and corresponding template; it is not part of the REST lab.
 
-- Using `@Controller` for REST API and forgetting `@ResponseBody`.
-- Writing business logic in controller.
-- Returning database entities directly.
-- Making one controller handle too many modules.
+## Thin controller
 
-## Interview Answer
+Controller binds path/query/body, triggers validation, delegates to service and chooses status/headers. Business rules belong in services. Repository handles persistence. Do not call remote clients or implement multi-entity business transactions directly in HTTP controller.
 
-`@RestController` is a combination of `@Controller` and `@ResponseBody`. It tells Spring that the class handles web requests and method return values should be written directly to the HTTP response, usually as JSON.
+Default singleton controllers serve concurrent requests. Do not store mutable current employee/request fields in a controller. Use local variables or appropriate request-scoped context.
 
-## Quick Revision
+## Interview answer
 
-- `@Controller`: often used for views.
-- `@RestController`: used for REST APIs.
-- `@ResponseBody`: returns data, not a view.
-- Controller should handle HTTP layer only.
+@Controller is for MVC handlers, often views; @RestController defaults to writing return values to response body through converters. ResponseEntity also chooses status and headers. The controller delegates business decisions to a service and remains stateless.
 
-## Deep Dive
+See [DTOs and ResponseEntity](request-response-dto.md) and [request internals](dispatcher-servlet-and-request-flow.md).
 
-### Thin Controller
+## References
 
-```java
-@PostMapping
-public TaskResponse createTask(@RequestBody CreateTaskRequest request) {
-    return taskService.createTask(request);
-}
-```
-
-The controller receives the request and delegates to service.
-
-### Good Controller Responsibilities
-
-- Map URL and HTTP method.
-- Read request data.
-- Trigger validation.
-- Return response DTO and status.
-
-### Bad Controller Responsibilities
-
-- Writing SQL logic.
-- Applying complex business rules.
-- Updating multiple tables directly.
-
-### Common Interview Questions
-
-- Difference between `@Controller` and `@RestController`?
-- What does `@ResponseBody` do?
-- Why should controller stay thin?
-
+[Controller declaration](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann.html) · [ResponseEntity](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-methods/responseentity.html)

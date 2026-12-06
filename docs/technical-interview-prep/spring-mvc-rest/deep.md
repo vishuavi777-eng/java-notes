@@ -1,5 +1,7 @@
 # Spring MVC and REST APIs — Deep Preparation
 
+[Updated canonical lessons](../../spring/rest-api/index.md) · [Employee API hands-on lab](../../spring/rest-api/employee-api-lab.md)
+
 [Compact interview notes](compact.md) · [Request flow diagrams](diagrams.md)
 
 ## 1. How Spring MVC handles a request

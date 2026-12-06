@@ -2,26 +2,33 @@
 
 ## Core
 
-- `@SpringBootApplication` = configuration + auto-configuration + component scanning.
-- Bean = object managed by Spring.
-- ApplicationContext = Spring container.
-- Constructor injection is preferred.
-- Profiles separate dev, test, and prod configuration.
+- Spring Framework provides IoC, MVC and AOP; Boot adds starters, dependency management, conditional auto-configuration and startup.
+- SpringBootApplication = Boot configuration + auto-configuration + component scan. Scanning registers definitions, not all instances immediately.
+- BeanFactory manages beans; ApplicationContext adds events, resources and infrastructure. Singleton per definition/context, not thread-safe by default.
+- Lifecycle: instantiate → inject → init callbacks → post-process/proxy → destroy singleton on graceful shutdown.
+- Constructor injection exposes required dependencies; Qualifier narrows candidates, Primary prefers default. Redesign circular dependencies.
+- Auto-configuration imports candidates, evaluates conditions, can back off for user beans. Use --debug condition report.
+- ConfigurationProperties binds typed groups; profile-specific configuration and external property sources override defaults.
+- AOP: proxy intercepts calls; JDK interface vs subclass proxy; self-invocation bypasses new advice boundary.
 
 ## REST API
 
-- Controller handles HTTP request and response.
-- Service handles business logic.
-- Repository handles database.
-- DTO protects API boundary.
-- Use correct HTTP methods and status codes.
+- Filter → DispatcherServlet → HandlerMapping → HandlerAdapter (convert/bind/validate) → controller → service → repository → return handler/converter.
+- Controller may render views; RestController defaults to response body. ResponseEntity sets status, headers, body.
+- DTO protects public contract; services enforce rules; repository persists. Stateless singleton controllers/services.
+- GET safe/idempotent; PUT replace; PATCH documented partial changes; DELETE idempotent. 201 Location, 204 no body.
+- Content-Type = sent format; Accept = wanted format; 415 unsupported body, 406 unacceptable response.
+- Filter wraps servlet chain, interceptor wraps MVC handler, AOP wraps managed methods.
 
-## Validation and Exception
+## Validation and exception handling
 
-- Use DTO validation annotations.
-- Add `@Valid` in controller method.
-- Use `@RestControllerAdvice` for global error handling.
-- Return consistent error response.
+- Jakarta validation: NotBlank for required strings, Email for format; Valid cascades, NotNull ensures presence.
+- Conversion error before validation; MethodArgumentNotValidException for DTO; HandlerMethodValidationException for direct constraints.
+- Controller advice resolves MVC errors (local handlers first); filters/security have own error boundaries.
+- ProblemDetail provides standard error contract; do not leak internals. 400 malformed/invalid, 404 missing, 409 conflict, 500 unexpected.
+- Business and persistence invariants separate from DTO validation.
+
+[Spring foundations](../spring/core/index.md) · [MVC request flow](../spring/rest-api/dispatcher-servlet-and-request-flow.md) · [Employee API lab](../spring/rest-api/employee-api-lab.md)
 
 ## JPA
 

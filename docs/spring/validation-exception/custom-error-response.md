@@ -1,90 +1,61 @@
-# Custom Error Response
+# Consistent Error Responses and ProblemDetail
 
-## Definition
+## Why an error contract?
 
-A custom error response is a standard JSON structure returned when an API request fails.
+Clients need predictable status, stable error codes and safe field errors. Avoid returning a success status with an error message. RFC 9457 Problem Details defines standard members type, title, status, detail, instance and extensible fields. A custom JSON contract can also work when consistently documented.
 
-## Why It Matters
-
-Frontend, mobile apps, and API clients need predictable error responses. A consistent structure makes error handling easier.
-
-## Core Example
-
-```java
-public record ErrorResponse(
-    String code,
-    String message
-) {}
-```
-
-## Common Traps
-
-- Returning different error formats from different APIs.
-- Returning stack traces.
-- Returning technical exception class names to users.
-- Not including field-level validation errors.
-- Making error messages too vague.
-
-## Interview Answer
-
-A custom error response gives a consistent error format for all API failures. It can include fields like error code, message, timestamp, path, and validation errors. This helps clients handle errors properly and improves API maintainability.
-
-## Quick Revision
-
-- Keep error format consistent.
-- Include error code and message.
-- Add field errors for validation failures.
-- Avoid stack traces in response.
-- Use proper HTTP status with the response body.
-
-## Deep Dive
-
-### Simple Error Response
-
-```java
-public record ErrorResponse(
-    String code,
-    String message,
-    String path
-) {}
-```
-
-### Validation Error Response
-
-```java
-public record ValidationErrorResponse(
-    String code,
-    String message,
-    Map<String, String> fieldErrors
-) {}
-```
-
-Example JSON:
+Example domain failure (illustrative):
 
 ```json
 {
-  "code": "VALIDATION_FAILED",
-  "message": "Invalid request data",
-  "fieldErrors": {
-    "title": "Title is required",
-    "employeeId": "Employee id is required"
-  }
+  "type": "about:blank",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Employee 42 not found",
+  "instance": "/employees/42",
+  "code": "EMPLOYEE_NOT_FOUND"
 }
 ```
 
-### Practical Fields
+type can be a stable problem-type URI; instance identifies an occurrence/resource as appropriate; actual HTTP status remains authoritative. Do not leak rejected values that may contain credentials or sensitive data, stack traces, SQL or internal class names.
 
-- `timestamp`
-- `path`
-- `code`
-- `message`
-- `fieldErrors`
-- `traceId`
+## Field-level validation errors
 
-### Common Interview Questions
+Use a list rather than a map if multiple constraints may fail on one field. Cross-field violations may have no field path; preserve object-level errors where needed. This example chooses field/name and safe constraint message only.
 
-- Why do we need custom error response?
-- What should an error response contain?
-- How do you return validation field errors?
-- Should stack trace be sent to the client?
+```java
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
 
+@RestControllerAdvice
+class ValidationAdvice {
+    record FieldViolation(String field, String message) {}
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ProblemDetail invalid(MethodArgumentNotValidException e) {
+        List<FieldViolation> violations = e.getBindingResult().getFieldErrors()
+            .stream().map(f -> new FieldViolation(f.getField(), "Invalid value"))
+            .toList();
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.BAD_REQUEST, "Request validation failed");
+        problem.setProperty("code", "INVALID_REQUEST");
+        problem.setProperty("violations", violations);
+        return problem;
+    }
+}
+```
+
+For more helpful user messages, expose approved constraint messages that do not include secret values or internal implementation. This small example covers field violations only; production also handles global errors and method validation. Framework may supply instance from request path. Use application/problem+json when supported by content negotiation.
+
+## Interview answer
+
+I return correct HTTP status plus a standardized error shape, preferably ProblemDetail with a stable code and safe details. Validation errors include field/object violations; logs carry correlation ID and internal diagnostics without exposing sensitive data.
+
+See [global advice](global-exception-handler.md), [status codes](http-status-codes.md).
+
+## References
+
+[Spring error responses](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-ann-rest-exceptions.html) · [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)

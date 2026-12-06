@@ -74,3 +74,12 @@
 - [ ] [Design principles in Spring Boot](../spring/interview-system-design/design-principles-in-spring.md)
 - [ ] [Common Spring Boot interview questions](../spring/interview-system-design/common-spring-boot-interview-questions.md)
 - [ ] [Employee Task project explanation](../spring/interview-system-design/employee-task-project-explanation.md)
+
+## Foundations and MVC — Additional Topics
+
+- [ ] [Bean lifecycle and scopes](../spring/core/beans-and-application-context.md)
+- [ ] [Auto-configuration and condition report](../spring/core/auto-configuration-and-startup.md)
+- [ ] [AOP, JDK and CGLIB proxies](../spring/core/aop-and-proxies.md)
+- [ ] [DispatcherServlet, filters and interceptors](../spring/rest-api/dispatcher-servlet-and-request-flow.md)
+- [ ] [Employee API hands-on lab](../spring/rest-api/employee-api-lab.md)
+- [ ] [ProblemDetail and method validation](../spring/validation-exception/custom-error-response.md)

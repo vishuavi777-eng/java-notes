@@ -1,74 +1,51 @@
-# Request Mapping and HTTP Methods
+# Request Mapping, HTTP Methods and Idempotency
 
-## Definition
+## Mapping and input binding
 
-Request mapping connects an HTTP request path and method to a Java controller method.
-
-## Why It Matters
-
-Correct API design makes backend systems easier to understand, test, and maintain.
-
-## Core Example
+@RequestMapping can combine a class-level resource path with method-level mappings. @GetMapping, @PostMapping, @PutMapping, @PatchMapping and @DeleteMapping constrain HTTP method. Mapping can also constrain params, headers, consumes and produces.
 
 ```java
-@RequestMapping("/api/tasks")
-public class TaskController {
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/employees")
+class EmployeeLookupController {
     @GetMapping("/{id}")
-    public TaskResponse getTask(@PathVariable Long id) {
-        return taskService.getTask(id);
+    String byId(@PathVariable("id") long id,
+                @RequestParam(name = "includeTasks", defaultValue = "false") boolean includeTasks) {
+        return "employee " + id + ", tasks=" + includeTasks;
     }
 }
 ```
 
-## Common Traps
+GET /employees/7?includeTasks=true returns illustrative text. A path variable identifies a resource; query parameters represent options/filtering. @RequestHeader binds a header, @RequestBody converts request body, @ModelAttribute binds form/query fields, @RequestPart handles multipart parts. Explicit parameter names avoid dependence on compiler parameter metadata. Type conversion failures generally result in 400.
 
-- Using `POST` for every operation.
-- Not using resource-based URLs.
-- Confusing `@PathVariable` and `@RequestParam`.
-- Not using proper status codes.
+## HTTP methods
 
-## Interview Answer
+| Method | Intent | Safe? | Idempotent? | Typical success |
+|---|---|---|---|---|
+| GET | Read | Yes | Yes | 200 |
+| POST | Process/create | No | Not guaranteed | 201 for creation |
+| PUT | Replace target representation | No | Yes | 200/204, or 201 if created |
+| PATCH | Apply partial change | No | Not guaranteed | 200/204 |
+| DELETE | Remove target association | No | Yes | 204 |
 
-Spring Boot provides mapping annotations like `@GetMapping`, `@PostMapping`, `@PutMapping`, `@PatchMapping`, and `@DeleteMapping`. These annotations map HTTP requests to controller methods. REST APIs should use HTTP methods based on action: GET for read, POST for create, PUT or PATCH for update, and DELETE for delete.
+Idempotent means same intended effect on server state after repeated identical request, not necessarily same status. DELETE may return 204 then 404; resource remains deleted. POST can implement idempotency key semantics, PATCH setting a fixed value can be idempotent while increment patch is not. Safe methods should not perform state-changing business actions merely because GET is easy to call.
 
-## Quick Revision
+## PUT vs PATCH
 
-- GET: read data.
-- POST: create data.
-- PUT: full update.
-- PATCH: partial update.
-- DELETE: remove data.
-- `@RequestMapping`: common base path.
+PUT expects a full replacement representation for this API. PATCH applies a documented patch format. For JSON Merge Patch, omission leaves field unchanged while null requests removal; ordinary nullable DTO cannot distinguish both without extra representation. Validate final resource after patch, not just fields present. Avoid overwriting hidden/server-owned fields. If concurrent edits matter use versioning or ETag/If-Match (412 on failed precondition).
 
-## Deep Dive
+The [Employee API lab](employee-api-lab.md) uses a narrow active-status PATCH command with explicit required field; it does not claim general JSON Merge Patch support.
 
-### Employee Task API Example
+## Content negotiation and errors
 
-```text
-GET    /api/employees
-POST   /api/employees
-GET    /api/tasks/{id}
-POST   /api/tasks
-PATCH  /api/tasks/{id}/status
-DELETE /api/tasks/{id}
-```
+Content-Type describes sent body; Accept lists response media preferences. consumes restricts accepted content types, produces restricts response media. Unsupported body type -> 415; unacceptable response format -> 406; malformed JSON/type mismatch -> 400. Wrong method for known path can return 405 with Allow; absent route -> 404.
 
-### Path Variable vs Request Param
+## Interview answer
 
-```java
-@GetMapping("/{id}")
-public TaskResponse getTask(@PathVariable Long id) { }
+Mappings select controller method by path, HTTP method and other constraints. GET is safe/idempotent, PUT replaces state, PATCH applies changes and DELETE is idempotent. I define request/response formats, correct statuses, validation and concurrency behavior rather than using GET/POST for everything.
 
-@GetMapping
-public List<TaskResponse> getTasks(@RequestParam String status) { }
-```
+## References
 
-Use path variable for resource identity. Use request param for filters, search, sorting, and pagination.
-
-### Common Interview Questions
-
-- Difference between GET and POST?
-- PUT vs PATCH?
-- `@PathVariable` vs `@RequestParam`?
-- What is a resource-based URL?
-
+[Request mapping](https://docs.spring.io/spring-framework/reference/7.0/web/webmvc/mvc-controller/ann-requestmapping.html) · [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110) · [PATCH](https://www.rfc-editor.org/rfc/rfc5789) · [Merge patch](https://www.rfc-editor.org/rfc/rfc7396)

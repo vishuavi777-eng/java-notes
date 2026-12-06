@@ -57,6 +57,12 @@ payment.api.key=${PAYMENT_API_KEY}
 
 The Employee Task API should read MySQL credentials and JWT secret from environment variables during deployment.
 
+### Runtime configuration and secrets
+
+Environment variables are one possible injection route, not inherently a secret store. Use approved platform secret management, scoped access, rotation and audit controls; avoid putting secrets on command lines, logs, exception bodies or exposed Actuator endpoints. Boot config imports can read mounted configuration trees (e.g. configtree:/run/secrets/ where configured). Choose fail-fast behavior for required configuration, validate typed properties at startup, and keep non-secret defaults separate.
+
+See [ConfigurationProperties and precedence](../core/configuration-properties.md) and [Boot external configuration](https://docs.spring.io/spring-boot/4.1/reference/features/external-config.html).
+
 ### Common Interview Questions
 
 - What is externalized configuration?
