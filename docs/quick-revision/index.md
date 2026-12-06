@@ -11,6 +11,7 @@ Use this section before interviews for fast revision. These pages do not replace
 - [REST API](rest-api.md)
 - [Microservices and Resilience4j](microservices.md)
 - [Redis and Caching](redis-caching.md)
+- [RabbitMQ and Kafka](messaging.md)
 - [SQL / MySQL](sql-mysql.md)
 - [DSA](dsa.md)
 - [Java Coding Problems](java-coding-problems.md)

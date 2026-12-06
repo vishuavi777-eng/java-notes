@@ -1,5 +1,7 @@
 # RabbitMQ and Kafka — Hands-on Tutorial
 
+[Canonical lessons](../../messaging/index.md) · [Quick revision](../../quick-revision/messaging.md) · [Spring Task/Notification lab](../../messaging/task-notification-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Comparison diagram](diagrams.md)
 
 Use the Employee Task example from the extracted messaging conversation. With RabbitMQ, send a task assignment to the notification queue. With Kafka, store task events in a topic so notifications and audit can each read them. The examples use the Java clients directly so you can see where the broker confirms a publish and where the consumer acknowledges or commits progress. [Original conversation](https://chatgpt.com/share/6b105c5f-8df8-83ec-b24a-abc444df7bf1)

@@ -1,5 +1,7 @@
 # RabbitMQ and Kafka — Compact Interview Notes
 
+[Canonical lessons](../../messaging/index.md) · [Quick revision](../../quick-revision/messaging.md) · [Spring Task/Notification lab](../../messaging/task-notification-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Comparison diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Why use a message broker?

@@ -1,5 +1,7 @@
 # RabbitMQ and Kafka — Visual Revision
 
+[Canonical lessons](../../messaging/index.md) · [Quick revision](../../quick-revision/messaging.md) · [Spring Task/Notification lab](../../messaging/task-notification-lab.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md)
 
 ## Follow one task event through both brokers

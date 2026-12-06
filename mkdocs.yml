@@ -386,6 +386,24 @@ nav:
       - Redis in microservices: redis-caching/microservices.md
       - Employee department cache lab: redis-caching/employee-cache-lab.md
 
+  - RabbitMQ and Kafka:
+      - Overview: messaging/index.md
+      - Messaging fundamentals: messaging/fundamentals.md
+      - RabbitMQ vs Kafka: messaging/broker-comparison.md
+      - RabbitMQ routing: messaging/rabbitmq-routing.md
+      - Publisher confirms and consumer ACKs: messaging/rabbitmq-reliability.md
+      - Retries and dead letters: messaging/rabbitmq-retries.md
+      - Consumers, prefetch and concurrency: messaging/rabbitmq-consumers.md
+      - Kafka topics, partitions and storage: messaging/kafka-storage.md
+      - Consumer groups, offsets and rebalances: messaging/kafka-consumers.md
+      - Replication, ISR and KRaft: messaging/kafka-replication.md
+      - Producer internals: messaging/kafka-producers.md
+      - Idempotence and transactions: messaging/kafka-transactions.md
+      - Delivery guarantees, outbox and inbox: messaging/delivery-guarantees.md
+      - Spring messaging integration: messaging/spring-messaging.md
+      - Observability and operations: messaging/observability.md
+      - Task notification lab: messaging/task-notification-lab.md
+
   - SQL / MySQL:
       - Overview: sql-mysql/index.md
       - SQL Basics: sql-mysql/sql-basics.md
@@ -442,6 +460,7 @@ nav:
       - REST API: quick-revision/rest-api.md
       - Microservices and Resilience4j: quick-revision/microservices.md
       - Redis and Caching: quick-revision/redis-caching.md
+      - RabbitMQ and Kafka: quick-revision/messaging.md
       - SQL / MySQL: quick-revision/sql-mysql.md
       - DSA: quick-revision/dsa.md
       - Java Coding Problems: quick-revision/java-coding-problems.md
@@ -458,6 +477,7 @@ nav:
       - REST API Progress: study-tracker/rest-api-progress.md
       - Microservices Progress: study-tracker/microservices-progress.md
       - Redis and Caching Progress: study-tracker/redis-caching-progress.md
+      - Messaging Progress: study-tracker/messaging-progress.md
       - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
       - DSA Progress: study-tracker/dsa-progress.md
       - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md

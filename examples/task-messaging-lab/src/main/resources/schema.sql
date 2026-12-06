@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS tasks (
+    task_id VARCHAR(36) PRIMARY KEY,
+    title VARCHAR(200) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS task_outbox (
+    event_id VARCHAR(36) PRIMARY KEY,
+    task_id VARCHAR(36) NOT NULL,
+    payload CLOB NOT NULL,
+    published BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS processed_events (
+    event_id VARCHAR(36) PRIMARY KEY
+);
+CREATE TABLE IF NOT EXISTS notification_effects (
+    event_id VARCHAR(36) PRIMARY KEY,
+    task_id VARCHAR(36) NOT NULL,
+    title VARCHAR(200) NOT NULL
+);

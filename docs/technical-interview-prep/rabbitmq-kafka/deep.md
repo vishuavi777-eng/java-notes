@@ -1,5 +1,7 @@
 # RabbitMQ and Kafka — Deep Preparation Notes
 
+[Canonical lessons](../../messaging/index.md) · [Quick revision](../../quick-revision/messaging.md) · [Spring Task/Notification lab](../../messaging/task-notification-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Comparison diagram](diagrams.md)
 
 The extracted messaging conversation starts with asynchronous communication, moves through RabbitMQ routing and Kafka's producer and consumer internals, and ends with Task Service sending messages to Notification Service. Use the same task assignment to follow both systems. [Original conversation](https://chatgpt.com/share/6b105c5f-8df8-83ec-b24a-abc444df7bf1)

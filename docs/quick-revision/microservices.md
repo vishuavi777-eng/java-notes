@@ -19,3 +19,5 @@
 **Employee/Task answer:** Task Service owns tasks; Employee Service owns eligibility. If Employee is unavailable, return honest 503, do not invent eligibility or save an invalid assignment. Replay successful idempotency keys without calling Employee again. Use bounded Feign timeouts and one selective retry, circuit breaker, bulkhead and rate limiter.
 
 [Detailed lessons](../microservices/index.md) · [Lab](../microservices/employee-task-lab.md) · [Tracker](../study-tracker/microservices-progress.md)
+
+See [RabbitMQ and Kafka](../messaging/index.md) and its [study tracker](../study-tracker/messaging-progress.md).

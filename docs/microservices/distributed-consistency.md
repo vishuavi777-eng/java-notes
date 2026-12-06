@@ -33,3 +33,5 @@ Eventual consistency is a business decision: define allowed delay, intermediate 
 **Interview answer:** I use one transaction per service, outbox for reliable event publication, idempotent consumers for duplicates, and a saga when multiple local business actions must complete or compensate.
 
 See [communication contracts](communication-contracts.md), [retry](retry.md), [transaction management](../spring/data-jpa/transactional.md) if applicable.
+
+For detailed messaging reliability and the Spring Task/Notification lab, see [RabbitMQ and Kafka](../messaging/index.md).

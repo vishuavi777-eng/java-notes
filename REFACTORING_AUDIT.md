@@ -428,3 +428,7 @@ See [MICROSERVICES_RESILIENCE_AUDIT.md](MICROSERVICES_RESILIENCE_AUDIT.md) for t
 ## Milestone 11 — Redis and Caching
 
 See [REDIS_CACHING_AUDIT.md](REDIS_CACHING_AUDIT.md) for the source concept audit, dedicated lessons and four new diagrams, quick revision/tracker, JDBC-backed Spring Redis cache example, eleven passing reference checks and actual Redis/Spring runtime limitations. Existing interview note URLs retained.
+
+## Milestone 12 — RabbitMQ and Kafka
+
+See [RABBITMQ_KAFKA_AUDIT.md](RABBITMQ_KAFKA_AUDIT.md) for the original conversation concept audit, canonical lessons, five new diagrams, quick revision and tracker, Spring Task/Notification outbox and idempotent-consumer lab with RabbitMQ/Kafka profiles, twelve passing reference checks and broker/runtime verification limitations. Existing interview note URLs preserved.

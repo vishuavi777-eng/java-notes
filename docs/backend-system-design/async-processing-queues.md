@@ -63,3 +63,5 @@ When a task is assigned:
 - What should be processed in background?
 - How do you handle failed jobs?
 
+
+For detailed messaging reliability and the Spring Task/Notification lab, see [RabbitMQ and Kafka](../messaging/index.md).

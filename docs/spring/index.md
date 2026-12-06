@@ -96,3 +96,5 @@ How would I test this?
 ```
 
 For shared Redis caching, see [Redis and Caching](../redis-caching/index.md).
+
+For detailed messaging reliability and the Spring Task/Notification lab, see [RabbitMQ and Kafka](../messaging/index.md).
