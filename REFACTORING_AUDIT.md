@@ -416,3 +416,7 @@ See [SECURITY_JWT_AUDIT.md](SECURITY_JWT_AUDIT.md) for the concept-level audit, 
 ## Milestone 8 — JUnit, Mockito and Spring Boot Testing
 
 See [SPRING_TESTING_AUDIT.md](SPRING_TESTING_AUDIT.md) for the concept-level audit, six rewritten lessons, eight added lessons, three diagrams and separate Employee test project. Dependency-free checks passed; full Maven/JUnit and Docker runtime limitations recorded.
+
+## Milestone 9 — MySQL and Advanced SQL
+
+See [MYSQL_SQL_AUDIT.md](MYSQL_SQL_AUDIT.md) for the concept-level audit, twelve rewritten lessons, seven new lessons, four diagrams and a checked-in Employee/Sales SQL lab with 30 expected-result exercises. SQLite common-subset checks passed; MySQL engine runtime and strict MkDocs verification limitations recorded.

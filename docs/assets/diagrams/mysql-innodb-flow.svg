@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-label="InnoDB read and write paths">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#475569"/></marker></defs>
+<rect width="760" height="320" rx="14" fill="#f8fafc"/>
+<text x="380" y="32" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172554">InnoDB read and write paths</text>
+<path d="M210 97.5 L285 97.5" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M475 97.5 L550 97.5" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="512.5" y="90.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">flush / read</text>
+<path d="M285 97.5 L210 247.5" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="247.5" y="165.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">undo</text>
+<path d="M380.0 130 L380.0 215" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="380.0" y="165.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">log</text>
+<path d="M475 247.5 L550 247.5" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="512.5" y="240.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">flush</text>
+<rect x="20" y="65" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="115.0" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">SQL executor</text>
+<text x="115.0" y="112.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">query plan</text>
+<rect x="285" y="65" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="380.0" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Buffer pool</text>
+<text x="380.0" y="112.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">data/index pages</text>
+<rect x="550" y="65" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="645.0" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Data files</text>
+<text x="645.0" y="112.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">page storage</text>
+<rect x="20" y="215" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="115.0" y="243.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Undo</text>
+<text x="115.0" y="262.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">old row versions</text>
+<rect x="285" y="215" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="380.0" y="243.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Redo</text>
+<text x="380.0" y="262.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">crash recovery</text>
+<rect x="550" y="215" width="190" height="65" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="645.0" y="243.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Redo log files</text>
+<text x="645.0" y="262.0" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">durable commit</text>
+</svg>

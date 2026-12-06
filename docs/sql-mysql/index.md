@@ -1,73 +1,23 @@
 # SQL and MySQL Roadmap
 
-## MySQL interview notes and lab
+SQL expresses what result is required; the database optimizer chooses how to obtain it. This module targets MySQL 8.4 LTS with InnoDB, while separating relational SQL from engine-specific behavior. For Spring integration, see [JPA](../spring/data-jpa/index.md).
 
-[Deep notes](../technical-interview-prep/mysql/deep.md) · [Compact notes](../technical-interview-prep/mysql/compact.md) · [Join diagram](../technical-interview-prep/mysql/diagrams.md) · [Runnable SQL exercises](../technical-interview-prep/mysql/tutorial.md)
+## Study order
 
-## Definition
+| Stage | Lessons |
+|---|---|
+| Query fundamentals | [SQL basics](sql-basics.md), [keys](primary-key-foreign-key.md), [joins](joins.md), [aggregation](group-by-having.md) |
+| Advanced queries | [Subqueries and sets](subqueries-set-operations.md), [window functions](window-functions.md), [CTEs](common-table-expressions.md), [pagination](pagination-queries.md) |
+| Database design | [Normalization](normalization.md), [Employee Task design](employee-task-database-design.md) |
+| Engine and concurrency | [InnoDB architecture](innodb-architecture.md), [transactions](transactions-acid.md), [isolation](isolation-levels.md), [locks and deadlocks](locking-deadlocks.md) |
+| Performance | [Indexes](indexes.md), [query optimization](query-optimization.md) |
+| Practice | [30 solved SQL exercises](advanced-sql-practice.md), [MySQL lab](mysql-lab.md) |
 
-SQL is used to store, read, filter, join, update, and analyze data in relational databases. MySQL is a popular relational database used in many backend applications.
+## Interview workflow
 
-## Why It Matters
+1. Identify the grain: one employee, department, order, or line item.
+2. Choose how to handle missing matches, NULL, ties, duplicates, and dates.
+3. Write the simplest correct query; trace two or three rows including edge cases.
+4. For production, inspect plans and measure with realistic cardinality.
 
-Backend developers work with databases every day. Java and Spring Boot interviews commonly ask SQL queries, joins, indexes, transactions, and database design.
-
-## Core Example
-
-```sql
-SELECT id, name, email
-FROM employees
-WHERE status = 'ACTIVE';
-```
-
-## Common Traps
-
-- Knowing only basic `SELECT`.
-- Not understanding joins.
-- Creating indexes without knowing why.
-- Ignoring transactions.
-- Not thinking about query performance.
-- Not designing tables properly.
-
-## Interview Answer
-
-SQL is used to work with relational data. In backend projects, we use SQL to create tables, insert records, read data, join related tables, filter results, update records, and manage transactions. MySQL is commonly used with Java and Spring Boot applications for storing application data.
-
-## Quick Revision
-
-- SQL works with relational tables.
-- Primary key uniquely identifies a row.
-- Foreign key connects tables.
-- Joins combine related data.
-- Indexes improve read performance.
-- Transactions protect data consistency.
-
-## Deep Dive
-
-### Study Order
-
-1. SQL basics
-2. Primary key and foreign key
-3. Joins
-4. Group By and Having
-5. Indexes
-6. Transactions and ACID
-7. Isolation levels
-8. Normalization
-9. Query optimization
-10. Pagination queries
-11. Employee Task database design
-
-### Employee Task Project Connection
-
-In the Employee Task / Call Allocation System, MySQL can store employees, tasks, call records, task status history, roles, and assignment details.
-
-### Common Interview Questions
-
-- What is SQL?
-- What is primary key and foreign key?
-- Inner join vs left join?
-- What is index?
-- What is transaction?
-- How do you design tables for your project?
-
+[Compact notes](../technical-interview-prep/mysql/compact.md) · [Deep interview notes](../technical-interview-prep/mysql/deep.md) · [Visual revision](../technical-interview-prep/mysql/diagrams.md) · [Previous tutorial](../technical-interview-prep/mysql/tutorial.md) · [Quick revision](../quick-revision/sql-mysql.md)

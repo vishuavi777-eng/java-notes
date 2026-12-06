@@ -1,71 +1,56 @@
 # SQL Basics
 
-## Definition
+Relational tables represent facts and relationships; SQL is declarative. MySQL supports data definition (CREATE/ALTER/DROP), manipulation (INSERT/UPDATE/DELETE), queries (SELECT), transaction control (COMMIT/ROLLBACK) and access control (GRANT/REVOKE). These categories are teaching conventions, not separate execution engines.
 
-SQL basics include commands to create, read, update, and delete data from relational database tables.
+## Query reasoning order
 
-## Why It Matters
+FROM/JOIN → WHERE → GROUP BY → HAVING → window calculations and SELECT projection → DISTINCT → ORDER BY → LIMIT. This is a logical model, not a guarantee of physical execution order; MySQL may rewrite predicates and reorder joins.
 
-Every backend developer should be comfortable writing basic SQL queries without depending only on ORM tools.
+~~~sql
+SELECT employee_id, name, salary AS monthly_salary
+FROM employees
+WHERE active = 1 AND salary >= 100000
+ORDER BY monthly_salary DESC, employee_id
+LIMIT 5;
+~~~
 
-## Core Example
+A SELECT alias is not generally available to WHERE in the same query block. MySQL allows aliases in GROUP BY, HAVING and ORDER BY. Sort by a unique tie-breaker to make results repeatable; without ORDER BY, no ordering is promised.
 
-```sql
-SELECT *
-FROM tasks
-WHERE status = 'OPEN';
-```
+## NULL, predicates and CASE
 
-## Common Traps
+NULL means missing/unknown, not zero or an empty string. Comparisons with NULL normally yield UNKNOWN; WHERE and HAVING keep only TRUE. Use IS NULL/IS NOT NULL; MySQL's null-safe equality operator is `<=>`. AND/OR/NOT follow three-valued logic. Use parentheses for business rules.
 
-- Using `SELECT *` everywhere.
-- Forgetting `WHERE` in update or delete queries.
-- Not understanding NULL.
-- Confusing `WHERE` and `HAVING`.
-- Not limiting large result sets.
+~~~sql
+SELECT name, CASE
+    WHEN stock_quantity = 0 THEN 'OUT OF STOCK'
+    WHEN stock_quantity <= 5 THEN 'CRITICAL'
+    WHEN stock_quantity < 20 THEN 'LOW STOCK'
+    ELSE 'IN STOCK'
+END AS inventory_status
+FROM products
+WHERE active = 1;
+~~~
 
-## Interview Answer
+CASE evaluates the first matching branch; missing ELSE yields NULL. COALESCE returns the first non-null argument. NULLIF(a,b) returns NULL if equal (useful for guarding division by zero). BETWEEN includes both endpoints. For DATETIME, use a half-open range:
 
-SQL is used to work with relational databases. Common SQL operations include `SELECT` to read data, `INSERT` to add data, `UPDATE` to modify data, and `DELETE` to remove data. We use `WHERE` to filter rows and `ORDER BY` to sort results.
+~~~sql
+SELECT order_id FROM orders
+WHERE order_date >= '2024-02-01' AND order_date < '2024-03-01';
+~~~
 
-## Quick Revision
+Use LIKE 'A%' for a prefix, LIKE '%A%' for contains (ordinary B-tree indexes rarely narrow the latter); collation controls case sensitivity. Use CONCAT, TRIM, CHAR_LENGTH, DATE_ADD and TIMESTAMPDIFF as appropriate; distinguish byte LENGTH from character length. Bind date and other values in prepared statements; do not concatenate user input.
 
-- `SELECT`: read data.
-- `INSERT`: add data.
-- `UPDATE`: modify data.
-- `DELETE`: remove data.
-- `WHERE`: filter rows.
-- `ORDER BY`: sort rows.
+## Safe data modification
 
-## Deep Dive
+~~~sql
+START TRANSACTION;
+UPDATE employees SET active=0 WHERE employee_id=7;
+SELECT employee_id,active FROM employees WHERE employee_id=7;
+ROLLBACK;
+~~~
 
-### Common Commands
+INSERT specifies columns; UPDATE/DELETE without WHERE affects all eligible rows. Preview predicates, use a transaction, inspect affected rows. DELETE is transactional on InnoDB; TRUNCATE and DROP are DDL with implicit commit, not rollbackable row deletes. AUTO_INCREMENT need not be gapless.
 
-```sql
-INSERT INTO employees (name, email)
-VALUES ('Amit Patil', 'amit@example.com');
+**Interview answer:** I choose the result grain first, filter with WHERE, group only when needed, and add deterministic sorting. I treat NULL explicitly and bind inputs. For writes I check predicates and transaction boundaries.
 
-UPDATE tasks
-SET status = 'DONE'
-WHERE id = 10;
-
-DELETE FROM tasks
-WHERE id = 10;
-```
-
-### Employee Task Examples
-
-```sql
-SELECT id, title, status
-FROM tasks
-WHERE employee_id = 5
-ORDER BY created_at DESC;
-```
-
-### Common Interview Questions
-
-- What is SQL?
-- Difference between `WHERE` and `ORDER BY`?
-- What happens if `UPDATE` has no `WHERE`?
-- Why should we avoid `SELECT *` in production queries?
-
+[MySQL SELECT](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [NULL](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html) · [Lab](mysql-lab.md)

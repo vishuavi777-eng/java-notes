@@ -1,5 +1,7 @@
 # MySQL Interview Preparation — Compact Notes
 
+**Canonical module:** [SQL / MySQL roadmap](../../sql-mysql/index.md) · [30 worked exercises and expected results](../../sql-mysql/advanced-sql-practice.md) · [Checked-in MySQL lab](../../sql-mysql/mysql-lab.md). The earlier tutorial remains a smaller independent Employee dataset; do not mix datasets.
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Query diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Tables, keys, and normalization

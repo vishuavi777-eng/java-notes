@@ -1,67 +1,31 @@
 # Primary Key and Foreign Key
 
-## Definition
+Keys identify rows and enforce relationships. Constraints are database guarantees, not just validations in Java.
 
-A primary key uniquely identifies each row in a table. A foreign key connects one table to another table.
+| Key | Meaning |
+|---|---|
+| Candidate | Minimal set uniquely identifying a row |
+| Primary | Chosen candidate key; unique, non-null, one per table; may be composite |
+| Unique | Enforces distinct non-null keys; MySQL permits multiple NULLs in a nullable UNIQUE index |
+| Foreign | Enforces a reference to a parent key; nullable FK permits no parent |
+| Surrogate | Generated identifier without domain meaning |
+| Natural | Business identifier, e.g. email; consider changes and collation |
 
-## Why It Matters
-
-Primary keys and foreign keys help maintain data identity and relationships between tables.
-
-## Core Example
-
-```sql
-CREATE TABLE tasks (
-    id BIGINT PRIMARY KEY,
-    employee_id BIGINT,
-    title VARCHAR(255),
-    FOREIGN KEY (employee_id) REFERENCES employees(id)
+~~~sql
+CREATE TABLE employee_roles (
+ employee_id INT NOT NULL, role_id INT NOT NULL,
+ PRIMARY KEY(employee_id,role_id),
+ FOREIGN KEY(employee_id) REFERENCES employees(employee_id),
+ FOREIGN KEY(role_id) REFERENCES roles(role_id)
 );
-```
+~~~
 
-## Common Traps
+This bridge models many-to-many and prevents duplicate assignments. A unique FK can model one-to-one; a regular FK models many-to-one. A self-reference can represent a manager but does not prevent cycles.
 
-- Creating tables without primary keys.
-- Not enforcing relationships with foreign keys.
-- Confusing primary key with unique key.
-- Using meaningful business data as primary key without thinking.
-- Not indexing foreign key columns.
+In MySQL 8.4 prefer references to primary/unique keys; nonstandard nonunique referenced keys are deprecated/restricted. Match column types, signedness and string collation. InnoDB requires supporting FK indexes and may create a child index automatically; check SHOW INDEX before adding another. RESTRICT/NO ACTION reject an invalid parent delete; CASCADE propagates it; SET NULL requires a nullable child key. Choose based on ownership and audit requirements.
 
-## Interview Answer
+Do not rely on checking email in the application before insertion: concurrent inserts can race. The unique constraint is the final arbiter; handle duplicate-key errors. A PK is also the usual InnoDB clustered index; a wide PK enlarges secondary indexes.
 
-A primary key uniquely identifies a row in a table and cannot be null. A foreign key is a column that refers to the primary key of another table. It helps maintain relationships and referential integrity between tables.
+**Interview answer:** A PK identifies a row; a FK protects referential integrity. A unique constraint enforces business uniqueness. I use bridge tables for many-to-many and match indexes to real query paths.
 
-## Quick Revision
-
-- Primary key uniquely identifies row.
-- Primary key cannot be null.
-- Foreign key creates relationship.
-- Foreign key references another table.
-- One employee can have many tasks.
-
-## Deep Dive
-
-### Employee and Task Relationship
-
-```text
-employees.id -> tasks.employee_id
-```
-
-This means one employee can have many tasks.
-
-### Unique Key
-
-```sql
-ALTER TABLE employees
-ADD CONSTRAINT uk_employee_email UNIQUE (email);
-```
-
-Email can be unique, but `id` is still usually the primary key.
-
-### Common Interview Questions
-
-- What is primary key?
-- What is foreign key?
-- Primary key vs unique key?
-- Why are foreign keys useful?
-
+[MySQL FK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [Indexes](indexes.md) · [Normalization](normalization.md)

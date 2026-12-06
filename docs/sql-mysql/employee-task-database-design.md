@@ -1,121 +1,55 @@
 # Employee Task Database Design
 
-## Definition
+One employee may have many tasks; an unassigned task has NULL employee_id. One task can have many immutable history entries. Roles are many-to-many. Keep ownership clear between Employee and Task services; an FK can enforce relationships only within a database/schema boundary the design intentionally shares.
 
-Employee Task database design means defining tables and relationships needed for employees, tasks, calls, assignments, roles, and status tracking.
+![Employee/task database relationships](../assets/diagrams/mysql-employee-erd.svg)
 
-## Why It Matters
+## Relational schema (single database example)
 
-Database design questions are common in backend interviews. This page connects SQL concepts with your Spring Boot project.
-
-## Core Example
-
-```text
-employees -> tasks -> task_history
-```
-
-## Common Traps
-
-- Storing everything in one table.
-- Not tracking task history.
-- Not using foreign keys.
-- Not planning indexes for list APIs.
-- Not separating employee and role data.
-
-## Interview Answer
-
-For an Employee Task / Call Allocation System, I would design separate tables for employees, tasks, call records, task history, and roles. Employees can have many tasks. A task can be assigned to one employee at a time. Task history can store status changes and assignment changes. Foreign keys maintain relationships, and indexes improve common searches like tasks by employee and status.
-
-## Quick Revision
-
-- `employees`: employee data.
-- `tasks`: task details and current status.
-- `calls`: call-specific records.
-- `task_history`: status and assignment history.
-- `roles`: user roles.
-- Add indexes on employee, status, and created date.
-
-## Deep Dive
-
-### Suggested Tables
-
-```text
-employees
-tasks
-task_history
-calls
-roles
-employee_roles
-```
-
-### Employees Table
-
-```sql
-CREATE TABLE employees (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    status VARCHAR(30) NOT NULL,
-    created_at DATETIME NOT NULL
-);
-```
-
-### Tasks Table
-
-```sql
-CREATE TABLE tasks (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    title VARCHAR(255) NOT NULL,
-    description TEXT,
-    employee_id BIGINT,
-    status VARCHAR(30) NOT NULL,
-    priority VARCHAR(30),
-    due_date DATE,
-    created_at DATETIME NOT NULL,
-    FOREIGN KEY (employee_id) REFERENCES employees(id)
-);
-```
-
-### Task History Table
-
-```sql
+~~~sql
+CREATE TABLE employee (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ name VARCHAR(100) NOT NULL,
+ email VARCHAR(150) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE task (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ employee_id BIGINT NULL,
+ title VARCHAR(255) NOT NULL,
+ status VARCHAR(20) NOT NULL,
+ created_at DATETIME(6) NOT NULL,
+ version BIGINT NOT NULL DEFAULT 0,
+ FOREIGN KEY(employee_id) REFERENCES employee(id),
+ INDEX ix_task_employee_status_date(employee_id,status,created_at,id)
+) ENGINE=InnoDB;
 CREATE TABLE task_history (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    task_id BIGINT NOT NULL,
-    old_status VARCHAR(30),
-    new_status VARCHAR(30),
-    changed_by BIGINT,
-    changed_at DATETIME NOT NULL,
-    FOREIGN KEY (task_id) REFERENCES tasks(id)
-);
-```
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ task_id BIGINT NOT NULL,
+ old_status VARCHAR(20) NULL,
+ new_status VARCHAR(20) NOT NULL,
+ changed_by BIGINT NOT NULL,
+ changed_at DATETIME(6) NOT NULL,
+ FOREIGN KEY(task_id) REFERENCES task(id),
+ INDEX ix_history_task_date(task_id,changed_at,id)
+) ENGINE=InnoDB;
+~~~
 
-### Useful Indexes
+Use status constraints, UTC timestamp convention, lifecycle rules and RBAC per product. Tables for calls hold call-specific details referencing a task; roles and employee_roles bridge protect duplicate grants. Actor IDs in history need a retention strategy; avoid cascading away audit records accidentally. Consider scope/tenant in unique keys, predicates and indexes if multi-tenant.
 
-```sql
-CREATE INDEX idx_tasks_employee_id ON tasks(employee_id);
-CREATE INDEX idx_tasks_status ON tasks(status);
-CREATE INDEX idx_tasks_employee_status ON tasks(employee_id, status);
-CREATE INDEX idx_task_history_task_id ON task_history(task_id);
-```
+## Assignment race
 
-### Common Interview Questions
+~~~sql
+START TRANSACTION;
+UPDATE task SET employee_id=2,status='ASSIGNED',version=version+1
+WHERE id=10 AND employee_id IS NULL AND status='OPEN' AND version=0;
+-- Only if affected rows = 1:
+INSERT INTO task_history(task_id,old_status,new_status,changed_by,changed_at)
+VALUES (10,'OPEN','ASSIGNED',5,UTC_TIMESTAMP(6));
+COMMIT;
+~~~
 
-- How would you design database tables for your project?
-- What are the relationships?
-- Which indexes would you add?
-- Why do we need task history?
-- How do you avoid duplicate employee email?
+Application must branch: if UPDATE affected zero rows, rollback and return a conflict; do not insert history. Version protects against stale modifications, conditional state protects the invariant. Both writes share the transaction. For an actual database-per-service design, Task references an external Employee ID and the system validates through contracts/events; use outbox and reconciliation rather than relying on cross-service FKs or remote calls within locks.
 
-### Related Interview Topics
+**Interview answer:** I model normalized ownership and history, choose composite indexes for assignment/list APIs, enforce uniqueness and use a conditional update plus history transaction to avoid lost updates.
 
-- [Spring Boot Project Explanation](../spring/interview-system-design/employee-task-project-explanation.md)
-- [Employee Task API Design](../rest-api/employee-task-api-design.md)
-- [Employee Task System Design](../backend-system-design/employee-task-system-design.md)
-- [Primary Key and Foreign Key](primary-key-foreign-key.md)
-- [Joins](joins.md)
-- [Indexes](indexes.md)
-- [Transactions and ACID](transactions-acid.md)
-- [Query Optimization](query-optimization.md)
-- [Pagination Queries](pagination-queries.md)
-- [Data Access with Spring Data JPA](../spring/data-jpa/index.md)
+[Normalization](normalization.md) · [Pagination](pagination-queries.md) · [Employee Task API](../rest-api/employee-task-api-design.md) · [System design](../backend-system-design/employee-task-system-design.md)

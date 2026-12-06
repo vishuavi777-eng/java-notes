@@ -1,86 +1,43 @@
-# Query Optimization
+# Query Optimization and EXPLAIN
 
-## Definition
+Start with real latency, affected requests, query fingerprint, rows examined, table sizes and workload. Optimize the costly part of a correct query, not an imagined cost.
 
-Query optimization means improving SQL queries so they run faster and use fewer resources.
+~~~sql
+EXPLAIN SELECT employee_id,salary
+FROM employees WHERE department_id=10 AND salary>=90000
+ORDER BY salary,employee_id;
 
-## Why It Matters
+EXPLAIN ANALYZE SELECT employee_id,salary
+FROM employees WHERE department_id=10 AND salary>=90000
+ORDER BY salary,employee_id;
+~~~
 
-Slow queries can make APIs slow, increase database load, and hurt user experience.
+EXPLAIN estimates access and cardinality; EXPLAIN ANALYZE executes a supported statement and shows actual iterator timings, rows and loops (use safe SELECTs on nonproduction data). Do not assume tiny lab tables select the intended index; a scan may be cheapest. MySQL supports EXPLAIN ANALYZE since 8.0.18.
 
-## Core Example
+| Field (traditional EXPLAIN) | Meaning |
+|---|---|
+| type | Access method: const (single unique match), eq_ref (unique match per preceding row), ref (nonunique equality), range, index scan, ALL table scan |
+| possible_keys / key | Candidate / chosen index |
+| key_len | Maximum length of key parts used, affected by types/nullability |
+| rows / filtered | Estimated rows examined per scan and percentage passing condition |
+| Extra | Using index: covering; Using index condition: index condition pushdown; Using filesort: extra sort (not necessarily on disk); Using temporary: intermediate table |
 
-Bad:
+EXPLAIN FORMAT=TREE/JSON provides additional detail. Compare actual rows/loops to estimates; stale statistics, skew and correlated predicates can produce inaccurate estimates. ANALYZE TABLE updates statistics; histograms can help selectivity estimates when appropriate. MySQL can select nested-loop/index lookups or hash joins depending on query and version.
 
-```sql
-SELECT *
-FROM tasks;
-```
+## Before and after
 
-Better:
+| Avoid blindly | Prefer when semantics match |
+|---|---|
+| YEAR(hired_on)=2024 | hired_on >= '2024-01-01' AND hired_on < '2025-01-01' |
+| SELECT * for list API | Required columns (may enable covering) |
+| Leading wildcard LIKE '%abc%' | Prefix if requirement permits; full-text/search tool for contains |
+| Mixed parameter types | Match types and collation |
+| DISTINCT hiding fan-out | Correct join grain or preaggregate |
+| Deep OFFSET | Keyset cursor if sequential paging fits |
+| One query per employee (ORM N+1) | Fetch join/projection/batch; see [JPA N+1](../spring/data-jpa/n-plus-one-problem.md) |
 
-```sql
-SELECT id, title, status
-FROM tasks
-WHERE status = 'OPEN'
-LIMIT 20;
-```
+Use a representative dataset, compare latency/query plan and write/storage cost before/after. Log slow queries safely, inspect performance_schema and sys views; use the real query with actual bound values and assess contention. Avoid forcing indexes unless evidence and maintenance plan justify it. EXISTS versus IN is a semantic and plan choice, not a universal performance hierarchy.
 
-## Common Traps
+**Interview answer:** I first confirm the bottleneck, then read EXPLAIN for access path, rows and chosen indexes. I compare estimates against safe EXPLAIN ANALYZE measurements, change query/index design, and verify the impact.
 
-- Selecting unnecessary columns.
-- Missing indexes.
-- Loading too many rows.
-- Using functions on indexed columns.
-- Ignoring query execution plan.
-- Optimizing without measuring.
-
-## Interview Answer
-
-Query optimization means writing efficient SQL and using proper indexes. We should select only required columns, filter early, use indexes for common search and join columns, avoid loading unnecessary data, use pagination, and check execution plans for slow queries.
-
-## Quick Revision
-
-- Select required columns only.
-- Add proper indexes.
-- Use pagination.
-- Avoid unnecessary joins.
-- Check query plan.
-- Measure before and after optimization.
-
-## Deep Dive
-
-### Practical Checklist
-
-- Avoid `SELECT *`.
-- Add indexes for frequent `WHERE` and `JOIN` columns.
-- Use `LIMIT` for list APIs.
-- Avoid leading wildcard search when possible.
-- Avoid functions on indexed columns in `WHERE`.
-- Review `EXPLAIN` output.
-
-### Employee Task Example
-
-Slow query:
-
-```sql
-SELECT *
-FROM tasks
-WHERE status = 'OPEN'
-ORDER BY created_at DESC;
-```
-
-Possible index:
-
-```sql
-CREATE INDEX idx_tasks_status_created_at
-ON tasks(status, created_at);
-```
-
-### Common Interview Questions
-
-- How do you optimize slow SQL query?
-- Why avoid `SELECT *`?
-- What is `EXPLAIN`?
-- How do indexes improve query performance?
-
+[EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [Plan fields](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)

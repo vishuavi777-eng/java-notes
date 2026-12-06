@@ -1,73 +1,22 @@
 # Normalization
 
-## Definition
+Normalization decomposes relations around functional dependencies, avoiding insert, update and delete anomalies. A functional dependency A → B means each value of A determines one value of B in valid data.
 
-Normalization is the process of organizing database tables to reduce duplicate data and improve data consistency.
+| Form | Rule | Example fix |
+|---|---|---|
+| 1NF | Atomic domain values; no repeating groups | Separate phone entries from a comma-separated list |
+| 2NF | 1NF and no nonprime attribute depends on part of a candidate key | In order_items(order_id,product_id), move product name to products |
+| 3NF | For each nontrivial X → A, X is a superkey or A is prime | Move department name from employees into departments |
+| BCNF | Every determinant of a nontrivial dependency is a superkey | Split relations with overlapping candidate-key anomalies |
 
-## Why It Matters
+A prime attribute belongs to some candidate key. Preserve lossless joins; dependency preservation is desirable and sometimes trades off with BCNF. Do not claim a single surrogate key alone normalizes a table; dependencies and candidate keys still matter.
 
-Good table design prevents duplicate, inconsistent, and hard-to-maintain data.
+## Employee Task design
 
-## Core Example
+Store employees and departments separately. Tasks hold employee_id rather than copied email; a bridge table associates employees and roles. Store historical facts such as an order's agreed unit price on order_items (not the mutable product price). An intentional historical snapshot is not uncontrolled duplication.
 
-Instead of storing employee name inside every task row, store employee details in `employees` table and reference it using `employee_id`.
+Denormalization, aggregates, materialized summaries and caches can improve reads at the cost of write complexity and staleness. Measure workloads; define ownership, refresh/rebuild strategy and consistency guarantees.
 
-## Common Traps
+**Interview answer:** I normalize to keep each fact in the correct place and enforce relationships. I denormalize only for a measured read path and explain how duplicated values remain consistent.
 
-- Storing repeated data in many rows.
-- Over-normalizing simple read-heavy data.
-- Not understanding one-to-many relationships.
-- Mixing unrelated fields in one table.
-- Not thinking about reporting queries.
-
-## Interview Answer
-
-Normalization organizes data into related tables and reduces duplication. For example, employee information should be stored once in the employees table, and tasks should store `employee_id` as a reference. This avoids repeating employee details in every task record.
-
-## Quick Revision
-
-- Normalization reduces duplication.
-- Improves data consistency.
-- Uses related tables.
-- Foreign keys connect tables.
-- Too much normalization can make queries complex.
-
-## Deep Dive
-
-### Employee Task Example
-
-Tables:
-
-```text
-employees
-tasks
-task_history
-roles
-employee_roles
-```
-
-Bad design:
-
-```text
-tasks table stores employee_name, employee_email, employee_phone repeatedly
-```
-
-Better design:
-
-```text
-tasks.employee_id references employees.id
-```
-
-### Common Normal Forms
-
-- 1NF: atomic values, no repeating groups.
-- 2NF: no partial dependency on composite key.
-- 3NF: no transitive dependency.
-
-### Common Interview Questions
-
-- What is normalization?
-- Why normalize database?
-- What is denormalization?
-- When can denormalization be useful?
-
+[Keys](primary-key-foreign-key.md) · [Employee Task schema](employee-task-database-design.md)

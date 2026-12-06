@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-label="Employee and task relationships">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#475569"/></marker></defs>
+<rect width="760" height="320" rx="14" fill="#f8fafc"/>
+<text x="380" y="32" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#172554">Employee and task relationships</text>
+<path d="M230 105.0 L275 105.0" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="252.5" y="98.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">1 → many</text>
+<path d="M485 105.0 L530 105.0" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="507.5" y="98.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">1 → many</text>
+<path d="M125.0 140 L125.0 220" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="125.0" y="173.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">1 → many</text>
+<path d="M275 255.0 L230 255.0" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="252.5" y="248.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155" stroke="#f8fafc" stroke-width="4" paint-order="stroke">1 → many</text>
+<rect x="20" y="70" width="210" height="70" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="125.0" y="100.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Employee</text>
+<text x="125.0" y="119.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">PK id</text>
+<rect x="275" y="70" width="210" height="70" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="380.0" y="100.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Task</text>
+<text x="380.0" y="119.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">FK employee_id</text>
+<rect x="530" y="70" width="210" height="70" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="635.0" y="100.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Task history</text>
+<text x="635.0" y="119.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">FK task_id</text>
+<rect x="20" y="220" width="210" height="70" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="125.0" y="250.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Employee roles</text>
+<text x="125.0" y="269.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">composite PK</text>
+<rect x="275" y="220" width="210" height="70" rx="9" fill="#e0e7ff" stroke="#6366a1"/>
+<text x="380.0" y="250.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">Role</text>
+<text x="380.0" y="269.5" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#172554">PK id</text>
+</svg>

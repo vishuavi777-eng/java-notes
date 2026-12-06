@@ -1,78 +1,56 @@
 # SQL Joins
 
-## Definition
+A join combines matching rows. Its result grain depends on cardinality, not just the tables' names.
 
-Joins combine rows from two or more tables based on related columns.
+| Join | Result |
+|---|---|
+| INNER | Matching pairs only |
+| LEFT | Every left row plus its matching right rows; unmatched right fields NULL |
+| RIGHT | Symmetric to LEFT |
+| CROSS | Cartesian combinations without a matching predicate |
+| Self | Same table with different aliases |
+| FULL OUTER | All matches plus unmatched from both sides; emulate in MySQL |
 
-## Why It Matters
+## Filter placement and counts
 
-Most real data is stored across multiple tables. Joins are one of the most common SQL interview topics.
+~~~sql
+SELECT d.name, COUNT(e.employee_id) AS active_count
+FROM departments d LEFT JOIN employees e
+ ON e.department_id=d.department_id AND e.active=1
+GROUP BY d.department_id,d.name
+ORDER BY d.department_id;
+~~~
 
-## Core Example
+![Filter placement in LEFT JOIN](../assets/diagrams/mysql-left-join-filter.svg)
 
-```sql
-SELECT t.id, t.title, e.name
-FROM tasks t
-INNER JOIN employees e ON t.employee_id = e.id;
-```
+The empty Support department is retained with count zero. Moving active=1 into WHERE removes unmatched departments (and departments with only inactive employees). COUNT(*) counts the NULL-extended row, not employees. For a null-safe anti-join use NOT EXISTS, or check a non-nullable right-side key IS NULL after LEFT JOIN.
 
-## Common Traps
+## Self join
 
-- Confusing inner join and left join.
-- Joining without proper condition.
-- Creating duplicate rows unexpectedly.
-- Not understanding many-to-many joins.
-- Joining large tables without indexes.
+~~~sql
+SELECT e.name,m.name AS manager
+FROM employees e LEFT JOIN employees m ON m.employee_id=e.manager_id;
+~~~
 
-## Interview Answer
+Use INNER JOIN with e.salary > m.salary to find employees earning more than their manager. For colleague pairs use a.manager_id=b.manager_id AND a.employee_id<b.employee_id (prevents self-pairs and mirrored pairs). Join repeatedly for fixed depth; [recursive CTE](common-table-expressions.md) handles variable depth.
 
-A join is used to fetch related data from multiple tables. Inner join returns only matching rows from both tables. Left join returns all rows from the left table and matching rows from the right table. If there is no match, right table columns return NULL.
+## FULL OUTER JOIN in MySQL
 
-## Quick Revision
+~~~sql
+SELECT d.department_id,e.employee_id
+FROM departments d LEFT JOIN employees e ON e.department_id=d.department_id
+UNION ALL
+SELECT d.department_id,e.employee_id
+FROM employees e LEFT JOIN departments d ON d.department_id=e.department_id
+WHERE d.department_id IS NULL;
+~~~
 
-- Inner join: matching rows only.
-- Left join: all left rows plus matching right rows.
-- Join condition usually uses primary key and foreign key.
-- Missing join condition can create wrong results.
-- Indexes help join performance.
+The first arm includes matches and unmatched departments; the second adds only unmatched employees. UNION ALL preserves legitimate repeated results.
 
-## Deep Dive
+## Multiplication and wrong totals
 
-### Inner Join
+An order with two items and two payments produces four rows if both children are joined directly. SUM(item amount) and SUM(payment amount) then each overcount. Preaggregate each child to one row per order before joining; COUNT(DISTINCT order_id) can fix an order count but not duplicated sums. Never add DISTINCT blindly; verify the intended grain. Multi-column relationships require every component of the key. Equality does not match NULL to NULL.
 
-```sql
-SELECT e.name, t.title
-FROM employees e
-INNER JOIN tasks t ON e.id = t.employee_id;
-```
+**Interview answer:** INNER returns matching pairs, LEFT preserves the left side. I put optional-side filters in ON when unmatched rows must remain. I check cardinality before aggregating.
 
-Returns employees who have matching tasks.
-
-### Left Join
-
-```sql
-SELECT e.name, t.title
-FROM employees e
-LEFT JOIN tasks t ON e.id = t.employee_id;
-```
-
-Returns all employees, even employees with no tasks.
-
-### Employee Task Example
-
-Find employees with their assigned task count:
-
-```sql
-SELECT e.id, e.name, COUNT(t.id) AS task_count
-FROM employees e
-LEFT JOIN tasks t ON e.id = t.employee_id
-GROUP BY e.id, e.name;
-```
-
-### Common Interview Questions
-
-- Inner join vs left join?
-- What happens when left join has no match?
-- Why do joins create duplicate rows?
-- How do indexes help joins?
-
+[MySQL join syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [Practice](advanced-sql-practice.md) · [ORM N+1](../spring/data-jpa/n-plus-one-problem.md)

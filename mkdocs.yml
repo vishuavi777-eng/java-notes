@@ -365,6 +365,13 @@ nav:
       - Query Optimization: sql-mysql/query-optimization.md
       - Pagination Queries: sql-mysql/pagination-queries.md
       - Employee Task Database Design: sql-mysql/employee-task-database-design.md
+      - Subqueries and Set Operations: sql-mysql/subqueries-set-operations.md
+      - Window Functions: sql-mysql/window-functions.md
+      - CTEs and Recursive Queries: sql-mysql/common-table-expressions.md
+      - InnoDB Architecture: sql-mysql/innodb-architecture.md
+      - Locks and Deadlocks: sql-mysql/locking-deadlocks.md
+      - Advanced SQL Practice: sql-mysql/advanced-sql-practice.md
+      - MySQL Lab: sql-mysql/mysql-lab.md
 
   - ChatGPT: chatgpt/index.md
 

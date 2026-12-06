@@ -14,9 +14,9 @@
 
 - [ ] [Primary key](../sql-mysql/primary-key-foreign-key.md)
 - [ ] [Foreign key](../sql-mysql/primary-key-foreign-key.md)
-- [ ] Unique key
-- [ ] One-to-many relationship
-- [ ] Many-to-many relationship
+- [ ] [Unique key](../sql-mysql/primary-key-foreign-key.md)
+- [ ] [One-to-many relationship](../sql-mysql/primary-key-foreign-key.md)
+- [ ] [Many-to-many relationship](../sql-mysql/primary-key-foreign-key.md)
 - [ ] [Normalization](../sql-mysql/normalization.md)
 - [ ] [Employee Task database design](../sql-mysql/employee-task-database-design.md)
 
@@ -40,3 +40,13 @@
 - [ ] [Dirty read](../sql-mysql/isolation-levels.md)
 - [ ] [Non-repeatable read](../sql-mysql/isolation-levels.md)
 - [ ] [Phantom read](../sql-mysql/isolation-levels.md)
+
+## Advanced SQL and InnoDB
+
+- [ ] [Subqueries and Set Operations](../sql-mysql/subqueries-set-operations.md)
+- [ ] [Window Functions](../sql-mysql/window-functions.md)
+- [ ] [CTEs and Recursive Queries](../sql-mysql/common-table-expressions.md)
+- [ ] [InnoDB Architecture](../sql-mysql/innodb-architecture.md)
+- [ ] [Locks and Deadlocks](../sql-mysql/locking-deadlocks.md)
+- [ ] [Advanced SQL Practice](../sql-mysql/advanced-sql-practice.md)
+- [ ] [MySQL Lab](../sql-mysql/mysql-lab.md)

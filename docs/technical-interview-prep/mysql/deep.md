@@ -1,5 +1,7 @@
 # MySQL Interview Preparation — Deep Notes
 
+**Canonical module:** [SQL / MySQL roadmap](../../sql-mysql/index.md) · [30 worked exercises and expected results](../../sql-mysql/advanced-sql-practice.md) · [Checked-in MySQL lab](../../sql-mysql/mysql-lab.md). The earlier tutorial remains a smaller independent Employee dataset; do not mix datasets.
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Query diagram](diagrams.md)
 
 The [Employee and Department lab](tutorial.md) brings together the query patterns from both extracted SQL chats. Use it to work through empty departments, tied salaries, reporting lines, isolation, and query plans.

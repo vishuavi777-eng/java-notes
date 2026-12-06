@@ -1,84 +1,26 @@
 # Pagination Queries
 
-## Definition
+Offset pagination is simple for random page numbers but deep offsets can read/discard many rows. Keyset (cursor) pagination uses the last sort key to resume an index range, usually better for sequential navigation.
 
-Pagination queries return data in smaller pages instead of returning all rows at once.
+~~~sql
+SELECT employee_id,name,salary FROM employees
+WHERE department_id=10
+ORDER BY salary DESC,employee_id DESC LIMIT 2 OFFSET 0;
+~~~
 
-## Why It Matters
+First page returns Asha and Mina. For the next page, pass both last values (100000, 3):
 
-Large APIs should not load thousands of records in one request. Pagination improves performance and user experience.
+~~~sql
+SELECT employee_id,name,salary FROM employees
+WHERE department_id=10
+ AND (salary<100000 OR (salary=100000 AND employee_id<3))
+ORDER BY salary DESC,employee_id DESC LIMIT 2;
+~~~
 
-## Core Example
+This returns Ravi and Dev. An ID-only predicate does not match the salary ordering. For ascending keys reverse the comparison; for mixed directions construct the corresponding lexicographic rule. Include unique tie-breaker and define NULL sort policy. A matching composite index (department_id,salary,employee_id) can support this backward scan. Verify actual plans.
 
-```sql
-SELECT id, title, status
-FROM tasks
-ORDER BY created_at DESC
-LIMIT 20 OFFSET 40;
-```
+Use opaque validated cursor tokens binding filter/order parameters; cap page size, fetch size+1 for hasNext, and do not trust unvalidated cursor inputs. Keyset paging cannot jump directly to arbitrary page numbers. Neither strategy automatically guarantees a stable snapshot across HTTP requests: inserts/deletes and updates to sort keys may change later pages. Consider immutable sort key and high-water mark or a defined snapshot for exports. Avoid expensive COUNT(*) on every page unless required.
 
-## Common Traps
+**Interview answer:** Offset is convenient but expensive at depth. I use keyset with a stable composite order and last-row values for high-volume sequential APIs.
 
-- Returning all rows.
-- Not using deterministic ordering.
-- Very large OFFSET causing slow queries.
-- Not limiting maximum page size.
-- Not indexing sort/filter columns.
-
-## Interview Answer
-
-Pagination is used to return records in pages. In MySQL, we commonly use `LIMIT` and `OFFSET`. For large datasets, offset pagination can become slow, so cursor-based pagination may be better. APIs should also return pagination metadata like page number, size, and total count when needed.
-
-## Quick Revision
-
-- Use `LIMIT` to control page size.
-- Use `OFFSET` to skip rows.
-- Always use `ORDER BY`.
-- Large offsets can be slow.
-- Cursor pagination is better for large data.
-
-## Deep Dive
-
-### Offset Pagination
-
-```sql
-SELECT id, title, status
-FROM tasks
-WHERE status = 'OPEN'
-ORDER BY created_at DESC
-LIMIT 20 OFFSET 0;
-```
-
-Next page:
-
-```sql
-LIMIT 20 OFFSET 20;
-```
-
-### Cursor Pagination
-
-```sql
-SELECT id, title, status
-FROM tasks
-WHERE id < 1000
-ORDER BY id DESC
-LIMIT 20;
-```
-
-### Employee Task Example
-
-```sql
-SELECT id, title, status, due_date
-FROM tasks
-WHERE employee_id = 5
-ORDER BY due_date ASC
-LIMIT 10 OFFSET 0;
-```
-
-### Common Interview Questions
-
-- How do you paginate in MySQL?
-- Why should pagination use `ORDER BY`?
-- What is offset pagination?
-- What is cursor pagination?
-
+[MySQL LIMIT optimization](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [Indexes](indexes.md)

@@ -1,69 +1,29 @@
 # Transactions and ACID
 
-## Definition
-
-A transaction is a group of database operations that should succeed or fail together. ACID defines transaction reliability properties.
-
-## Why It Matters
-
-Transactions protect data consistency when multiple database changes are part of one business operation.
-
-## Core Example
-
-```sql
-START TRANSACTION;
-UPDATE tasks SET status = 'ASSIGNED' WHERE id = 10;
-INSERT INTO task_history (task_id, status) VALUES (10, 'ASSIGNED');
-COMMIT;
-```
-
-## Common Traps
-
-- Updating multiple tables without transaction.
-- Not understanding rollback.
-- Thinking transaction is only for money transfer.
-- Keeping transaction open too long.
-- Doing slow external API calls inside transaction.
-
-## Interview Answer
-
-A transaction groups multiple database operations into one unit. If all operations succeed, the transaction commits. If something fails, the transaction rolls back. ACID means Atomicity, Consistency, Isolation, and Durability. These properties help keep database data correct and reliable.
-
-## Quick Revision
-
-- Transaction = all or nothing.
-- Commit saves changes.
-- Rollback cancels changes.
-- ACID protects consistency.
-- Use transactions for multi-step database updates.
-
-## Deep Dive
-
-### ACID
+A transaction defines a unit of database work. With InnoDB and autocommit enabled (default), standalone statements normally commit independently; START TRANSACTION groups statements until COMMIT or ROLLBACK.
 
 | Property | Meaning |
-| --- | --- |
-| Atomicity | All operations succeed or fail together |
-| Consistency | Data remains valid after transaction |
-| Isolation | Transactions do not interfere incorrectly |
-| Durability | Committed data is saved permanently |
+|---|---|
+| Atomicity | Commit the unit or undo pending changes |
+| Consistency | Valid state maintained by constraints and correct application logic |
+| Isolation | Rules for visibility and interaction between concurrent transactions |
+| Durability | Committed data survives failures according to flush, storage and replication settings |
 
-### Employee Task Example
+~~~sql
+START TRANSACTION;
+UPDATE tasks SET employee_id=2,status='ASSIGNED'
+WHERE task_id=3 AND employee_id IS NULL AND status='OPEN';
+-- Application checks affected row count = 1; otherwise rollback/conflict.
+-- In a real schema, insert the related task history in the same transaction.
+COMMIT;
+~~~
 
-When assigning a task:
+The conditional UPDATE prevents two assigners silently overwriting each other. A multi-step check may need a locking read or version predicate. Constraints alone do not enforce every business invariant.
 
-```text
-Update task employee_id
-Update task status
-Insert assignment history
-```
+SAVEPOINT s reserves a rollback position; ROLLBACK TO SAVEPOINT s undoes later changes but leaves the transaction open. COMMIT ends the unit. A failed SQL statement does not universally roll back the entire transaction: many errors roll back only the statement; deadlocks normally roll back the victim transaction. Always handle errors explicitly.
 
-These should happen in one transaction.
+Common DDL (CREATE/ALTER/DROP/TRUNCATE) causes implicit commit; atomic DDL is not user-transaction rollbackable. Keep DDL distinct from DML transactions. Durability depends on redo/binlog flush configuration and storage; no SQL transaction spans an ordinary remote HTTP call. For distributed events consider the outbox/idempotency pattern, not a long-held DB lock.
 
-### Common Interview Questions
+**Interview answer:** I group related database writes into a transaction, check invariants and handle rollback explicitly. Atomicity is not the same as isolation, and durability depends on the configured persistence guarantees.
 
-- What is transaction?
-- What is ACID?
-- Commit vs rollback?
-- Why are transactions important?
-
+[MySQL transaction control](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [Implicit commit](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [Spring transactions](../spring/data-jpa/transactional.md)
