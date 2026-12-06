@@ -36,3 +36,5 @@ Requirements -> APIs -> Database -> Main flow -> Scaling -> Failure handling -> 
 - Cache: dashboard summary if needed.
 - Scale: load balancer + multiple Spring Boot instances.
 
+
+See the dedicated [Microservices and Resilience4j lessons](../microservices/index.md) and [study tracker](../study-tracker/microservices-progress.md).

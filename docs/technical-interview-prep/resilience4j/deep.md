@@ -1,5 +1,7 @@
 # Resilience4j for Spring Boot Microservices
 
+[Canonical lessons](../../microservices/index.md) · [Quick revision](../../quick-revision/microservices.md) · [Employee/Task resilience lab](../../microservices/employee-task-lab.md)
+
 [Compact interview notes](compact.md) · [Two revision diagrams](diagrams.md)
 
 ## The problem in the Employee Task project

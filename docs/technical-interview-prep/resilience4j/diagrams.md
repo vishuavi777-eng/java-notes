@@ -1,5 +1,7 @@
 # Resilience4j Visual Revision
 
+[Canonical lessons](../../microservices/index.md) · [Quick revision](../../quick-revision/microservices.md) · [Employee/Task resilience lab](../../microservices/employee-task-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md)
 
 ## Circuit breaker states

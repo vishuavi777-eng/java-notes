@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1
+  port: 8082
+spring:
+  application:
+    name: task-service
+  profiles:
+    default: direct
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+    openfeign:
+      client:
+        config:
+          employee-service:
+            connectTimeout: 100
+            readTimeout: 250
+eureka:
+  client:
+    enabled: false

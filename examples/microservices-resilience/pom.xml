@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.1.0</version><relativePath/></parent>
+  <groupId>com.vishwambhar.microservices</groupId><artifactId>microservices-resilience</artifactId><version>1.0.0-SNAPSHOT</version><packaging>pom</packaging>
+  <properties><java.version>17</java.version><spring-cloud.version>2025.1.2</spring-cloud.version></properties>
+  <dependencyManagement><dependencies><dependency><groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-dependencies</artifactId><version>${spring-cloud.version}</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
+  <modules><module>employee-service</module><module>task-service</module><module>discovery-server</module><module>api-gateway</module></modules>
+</project>

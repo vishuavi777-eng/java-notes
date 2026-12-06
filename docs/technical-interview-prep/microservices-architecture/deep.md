@@ -1,5 +1,7 @@
 # Microservices Architecture and Communication — Deep Preparation
 
+[Canonical lessons](../../microservices/index.md) · [Quick revision](../../quick-revision/microservices.md) · [Employee/Task resilience lab](../../microservices/employee-task-lab.md)
+
 [Hands-on tutorial](tutorial.md) · [Compact interview notes](compact.md) · [Request flow diagram](diagrams.md)
 
 The extracted Microservices Masterclass starts by dividing an Employee Task application into business areas. The implementation adds a direct call from Task Service to Employee Service, then service discovery, an API gateway, shared configuration, and observability. Use the [two-service lab](tutorial.md) to see what changes when a business operation depends on a network call.

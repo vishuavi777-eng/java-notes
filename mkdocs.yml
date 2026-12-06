@@ -352,6 +352,22 @@ nav:
       - REST vs SOAP vs GraphQL: rest-api/rest-vs-soap-vs-graphql.md
       - Employee Task API Design: rest-api/employee-task-api-design.md
 
+  - Microservices and Resilience4j:
+      - Overview: microservices/index.md
+      - Service boundaries: microservices/service-boundaries.md
+      - Communication and contracts: microservices/communication-contracts.md
+      - Discovery, load balancing and gateway: microservices/discovery-gateway.md
+      - Configuration: microservices/configuration.md
+      - Distributed consistency: microservices/distributed-consistency.md
+      - Timeouts and deadlines: microservices/timeouts-deadlines.md
+      - Circuit breaker: microservices/circuit-breaker.md
+      - Retry: microservices/retry.md
+      - Bulkhead: microservices/bulkhead.md
+      - Rate limiter: microservices/rate-limiter.md
+      - Policy composition: microservices/policy-composition.md
+      - Observability: microservices/observability.md
+      - Employee/Task lab: microservices/employee-task-lab.md
+
   - SQL / MySQL:
       - Overview: sql-mysql/index.md
       - SQL Basics: sql-mysql/sql-basics.md
@@ -406,6 +422,7 @@ nav:
       - Java Core: quick-revision/java-core.md
       - Spring Boot: quick-revision/spring-boot.md
       - REST API: quick-revision/rest-api.md
+      - Microservices and Resilience4j: quick-revision/microservices.md
       - SQL / MySQL: quick-revision/sql-mysql.md
       - DSA: quick-revision/dsa.md
       - Java Coding Problems: quick-revision/java-coding-problems.md
@@ -420,6 +437,7 @@ nav:
       - Java Progress: study-tracker/java-progress.md
       - Spring Boot Progress: study-tracker/spring-boot-progress.md
       - REST API Progress: study-tracker/rest-api-progress.md
+      - Microservices Progress: study-tracker/microservices-progress.md
       - SQL / MySQL Progress: study-tracker/sql-mysql-progress.md
       - DSA Progress: study-tracker/dsa-progress.md
       - Java Coding Problems Progress: study-tracker/java-coding-problems-progress.md

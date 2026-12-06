@@ -420,3 +420,7 @@ See [SPRING_TESTING_AUDIT.md](SPRING_TESTING_AUDIT.md) for the concept-level aud
 ## Milestone 9 — MySQL and Advanced SQL
 
 See [MYSQL_SQL_AUDIT.md](MYSQL_SQL_AUDIT.md) for the concept-level audit, twelve rewritten lessons, seven new lessons, four diagrams and a checked-in Employee/Sales SQL lab with 30 expected-result exercises. SQLite common-subset checks passed; MySQL engine runtime and strict MkDocs verification limitations recorded.
+
+## Milestone 10 — Microservices and Resilience4j
+
+See [MICROSERVICES_RESILIENCE_AUDIT.md](MICROSERVICES_RESILIENCE_AUDIT.md) for the concept-by-concept audit, canonical lessons, three new diagrams, dedicated quick revision/tracker, four-module Employee/Task lab, and validation limitations. No existing interview note URLs removed.

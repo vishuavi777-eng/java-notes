@@ -1,0 +1,11 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+spring:
+  application:
+    name: employee-service
+  profiles:
+    default: direct
+eureka:
+  client:
+    enabled: false

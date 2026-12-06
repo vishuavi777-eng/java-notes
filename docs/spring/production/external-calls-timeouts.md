@@ -56,3 +56,5 @@ If task assignment sends an SMS notification and SMS provider is slow, task assi
 - What is fallback?
 - Why should we be careful with retries?
 
+
+For the full architecture and policy examples, see [Microservices and Resilience4j](../../microservices/index.md).

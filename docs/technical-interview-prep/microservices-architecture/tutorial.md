@@ -1,5 +1,7 @@
 # Microservices Architecture and Communication — Hands-on Tutorial
 
+[Canonical lessons](../../microservices/index.md) · [Quick revision](../../quick-revision/microservices.md) · [Employee/Task resilience lab](../../microservices/employee-task-lab.md)
+
 [Deep preparation notes](deep.md) · [Compact interview notes](compact.md) · [Request flow diagram](diagrams.md)
 
 This lab follows the extracted Employee Task project. Employee Service owns the employee status. Task Service owns the tasks and uses OpenFeign to check an assignee before creating a task. The lab uses two local processes with a configured URL and keeps the sample data in memory.

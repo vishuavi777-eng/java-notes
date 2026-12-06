@@ -1,5 +1,7 @@
 # Resilience4j Compact Interview Notes
 
+[Canonical lessons](../../microservices/index.md) · [Quick revision](../../quick-revision/microservices.md) · [Employee/Task resilience lab](../../microservices/employee-task-lab.md)
+
 [Deep preparation notes](deep.md) · [Two revision diagrams](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Why use resilience patterns?

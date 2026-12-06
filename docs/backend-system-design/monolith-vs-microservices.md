@@ -73,3 +73,5 @@ Later split notification or reporting if traffic grows.
 - What are microservice challenges?
 - What is modular monolith?
 
+
+For the full architecture and policy examples, see [Microservices and Resilience4j](../microservices/index.md).

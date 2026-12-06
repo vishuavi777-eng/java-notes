@@ -9,6 +9,7 @@ Use this section before interviews for fast revision. These pages do not replace
 - [Java Core](java-core.md)
 - [Spring Boot](spring-boot.md)
 - [REST API](rest-api.md)
+- [Microservices and Resilience4j](microservices.md)
 - [SQL / MySQL](sql-mysql.md)
 - [DSA](dsa.md)
 - [Java Coding Problems](java-coding-problems.md)

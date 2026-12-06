@@ -114,3 +114,5 @@
 - [ ] [Testcontainers](../spring/testing/testcontainers.md)
 - [ ] [JaCoCo and CI](../spring/testing/coverage-and-ci.md)
 - [ ] [Employee Testing Lab](../spring/testing/employee-testing-lab.md)
+
+See the dedicated [Microservices and Resilience4j lessons](../microservices/index.md) and [study tracker](../study-tracker/microservices-progress.md).

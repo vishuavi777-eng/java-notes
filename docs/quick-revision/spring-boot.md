@@ -76,3 +76,5 @@
 - [Testing roadmap and lab](../spring/testing/index.md).
 - Actuator, logging, profiles, timeouts, and external config matter in production.
 
+
+See the dedicated [Microservices and Resilience4j lessons](../microservices/index.md) and [study tracker](../study-tracker/microservices-progress.md).

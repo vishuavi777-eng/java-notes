@@ -19,3 +19,5 @@
 - [ ] [File upload design](../backend-system-design/file-upload-design.md)
 - [ ] [Notification system design](../backend-system-design/notification-system-design.md)
 - [ ] [Employee Task system design](../backend-system-design/employee-task-system-design.md)
+
+See the dedicated [Microservices and Resilience4j lessons](../microservices/index.md) and [study tracker](../study-tracker/microservices-progress.md).

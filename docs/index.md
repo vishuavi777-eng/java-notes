@@ -50,6 +50,7 @@ These sections prepare you for Java backend and Spring Boot developer interviews
 
 - [Spring Boot](spring/index.md)
 - [REST API](rest-api/index.md)
+- [Microservices and Resilience4j](microservices/index.md)
 - [SQL / MySQL](sql-mysql/index.md)
 - [Backend System Design](backend-system-design/index.md)
 

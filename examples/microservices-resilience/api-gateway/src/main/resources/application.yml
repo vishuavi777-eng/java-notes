@@ -1,0 +1,23 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: tasks
+              uri: lb://task-service
+              predicates:
+                - Path=/tasks,/tasks/**
+            - id: employees
+              uri: lb://employee-service
+              predicates:
+                - Path=/employees/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
