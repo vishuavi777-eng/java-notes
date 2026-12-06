@@ -440,3 +440,9 @@ See [DESIGN_SOLID_HLD_LLD_AUDIT.md](DESIGN_SOLID_HLD_LLD_AUDIT.md) for semantic 
 ## Milestone 14 — GenAI, LLM, RAG and Agentic AI
 
 See [GENAI_LLM_RAG_AGENTIC_AI_AUDIT.md](GENAI_LLM_RAG_AGENTIC_AI_AUDIT.md) for the source coverage audit, 13 canonical pages, four diagrams, quick revision and tracker, Spring AI 2.0 compatibility notes and offline Employee/Task agent control-flow lab (23 checks). Actual model/vector-store/production runtime and strict site build remain unverified. Milestone 15 is Docker, Jenkins and CI/CD.
+
+## Milestone 15 — Docker, Jenkins and CI/CD
+
+See [DOCKER_JENKINS_CI_CD_AUDIT.md](DOCKER_JENKINS_CI_CD_AUDIT.md) for source coverage, 14 canonical pages, four new diagrams, 28-question quick revision and tracker, Java 17 / Spring Boot 4.1.0 Employee delivery lab with Docker/Compose/Jenkinsfile and 13 passing mocked smoke-script checks. Real Maven/Docker/Jenkins integration and strict MkDocs validation remain pending.
+
+**Refactoring series:** All 15 planned milestones have now been documented, audited and delivered on the dedicated refactoring branch. Runtime limitations in the individual audits remain open verification items; publication/merge is a distinct step requiring approval.

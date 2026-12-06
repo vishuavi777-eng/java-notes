@@ -1,5 +1,7 @@
 # Docker and CI/CD — Compact Interview Notes
 
+[Expanded 28-question quick revision](../../quick-revision/docker-ci-cd.md) · [Full learning path](../../docker-ci-cd/index.md)
+
 [Deep preparation notes](deep.md) · [Hands-on tutorial](tutorial.md) · [Pipeline diagram](diagrams.md) · [Interview Practice](../../interview-practice/index.md)
 
 ## Images, containers, and registries

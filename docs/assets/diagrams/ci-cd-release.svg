@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 640 215" role="img" aria-label="Verified release and compatible rollback"><title>Verified release and compatible rollback</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/></marker></defs>
+<path d="M190 47 H230" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M407 47 H448" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M538 75 V138" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M450 167 H409" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M232 167 H192" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="15" y="20" width="175" height="55" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/>
+<text x="102.5" y="44.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Tested image</text>
+<text x="102.5" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">digest</text>
+<rect x="232" y="20" width="175" height="55" rx="8" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"/>
+<text x="319.5" y="44.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Staging health</text>
+<text x="319.5" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">business checks</text>
+<rect x="450" y="20" width="175" height="55" rx="8" fill="#d97706" fill-opacity=".12" stroke="#d97706"/>
+<text x="537.5" y="44.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Approval if</text>
+<text x="537.5" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">required</text>
+<rect x="450" y="140" width="175" height="55" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/>
+<text x="537.5" y="164.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Promote exact</text>
+<text x="537.5" y="181.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">digest</text>
+<rect x="232" y="140" width="175" height="55" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"/>
+<text x="319.5" y="172.5" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Monitor SLOs</text>
+<rect x="15" y="140" width="175" height="55" rx="8" fill="#d97706" fill-opacity=".12" stroke="#d97706"/>
+<text x="102.5" y="164.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">Failure: evaluate</text>
+<text x="102.5" y="181.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="currentColor">rollback / fix</text>
+</svg>

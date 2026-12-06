@@ -54,6 +54,7 @@ These sections prepare you for Java backend and Spring Boot developer interviews
 - [Redis and Caching](redis-caching/index.md)
 - [RabbitMQ and Kafka](messaging/index.md)
 - [GenAI, LLM, RAG and Agentic AI](genai/index.md)
+- [Docker, Jenkins and CI/CD](docker-ci-cd/index.md)
 - [SQL / MySQL](sql-mysql/index.md)
 - [Backend System Design (HLD and LLD)](backend-system-design/index.md)
 

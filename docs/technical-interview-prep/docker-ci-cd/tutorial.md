@@ -8,7 +8,7 @@ The Docker roadmap supplies the image and Compose workflow. The CI/CD roadmap su
 
 ## 1. Create the application and a test
 
-Use Java 21 or later, Maven, and Docker Engine or Docker Desktop with Buildx and Compose. Check them with `docker info`, `docker buildx version`, and `docker compose version`. Start a new directory for the lab.
+Use Java 17, Maven, Python 3, curl and Docker Engine or Docker Desktop with Buildx and Compose. Check them with `docker info`, `docker buildx version`, and `docker compose version`. The complete lab is checked in at `examples/employee-delivery-lab`; start there.
 
 ### `pom.xml`
 
@@ -21,11 +21,11 @@ Use Java 21 or later, Maven, and Docker Engine or Docker Desktop with Buildx and
         <version>4.1.0</version>
         <relativePath/>
     </parent>
-    <groupId>example</groupId>
+    <groupId>com.vishwambhar.microservices</groupId>
     <artifactId>employee-delivery-lab</artifactId>
     <version>1.0.0</version>
     <properties>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
     </properties>
     <dependencies>
         <dependency>
@@ -60,8 +60,10 @@ Use Java 21 or later, Maven, and Docker Engine or Docker Desktop with Buildx and
 
 ### `src/main/java/example/delivery/EmployeeDeliveryApplication.java`
 
+The checked-in example now uses the package com.vishwambhar.microservices.employee_service.
+
 ~~~java
-package example.delivery;
+package com.vishwambhar.microservices.employee_service;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -97,8 +99,10 @@ class EmployeeViewsController {
 
 ### `src/test/java/example/delivery/EmployeeViewsControllerTest.java`
 
+Use the matching com.vishwambhar.microservices.employee_service test directory.
+
 ~~~java
-package example.delivery;
+package com.vishwambhar.microservices.employee_service;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Answers;
@@ -141,19 +145,25 @@ Expect one passing test and `target/employee-delivery-lab.jar`. Surefire writes 
 .env
 target/*
 !target/employee-delivery-lab.jar
+.env.*
+**/*.pem
+**/*.key
+ci/
+Jenkinsfile
+README.md
 ~~~
 
 ### `Dockerfile`
 
 ~~~dockerfile
-FROM maven:3.9.11-eclipse-temurin-21 AS build
+FROM maven:3.9.11-eclipse-temurin-17 AS build
 WORKDIR /src
 COPY pom.xml .
 RUN mvn -B dependency:go-offline
 COPY src/ ./src/
 RUN mvn -B verify
 
-FROM eclipse-temurin:21-jre-jammy AS runtime-base
+FROM eclipse-temurin:17-jre-jammy AS runtime-base
 WORKDIR /app
 EXPOSE 8080
 USER 10001:10001
@@ -180,7 +190,9 @@ This target copies the JAR that Maven already tested and packaged. With BuildKit
 services:
   app:
     image: "${APP_IMAGE:-employee-delivery-lab:local}"
+    pull_policy: never
     environment:
+      SERVER_SHUTDOWN: graceful
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_CONNECT_TIMEOUT: 2s
       SPRING_DATA_REDIS_TIMEOUT: 2s
@@ -224,8 +236,10 @@ A **smoke test** checks enough of the running system to detect a broken deployme
 
 ~~~sh
 #!/bin/sh
+# Run from the example directory with a locally built APP_IMAGE.
 set -eu
-
+: "${APP_IMAGE:?Set APP_IMAGE to the tested local image}"
+export APP_IMAGE
 run_dir=$(mktemp -d)
 run_id=$(basename "$run_dir" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')
 export COMPOSE_PROJECT_NAME="employee-smoke-$run_id"
@@ -246,8 +260,13 @@ trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-docker compose up -d
+docker compose config --quiet
+docker compose up -d --no-build
 address=$(docker compose port app 8080)
+case "$address" in
+    127.0.0.1:*) ;;
+    *) echo "Unexpected published address: $address" >&2; exit 1 ;;
+esac
 base_url="http://$address"
 attempt=0
 until curl -fsS --max-time 3 "$base_url/actuator/health" >/dev/null 2>&1; do
@@ -260,33 +279,43 @@ until curl -fsS --max-time 3 "$base_url/actuator/health" >/dev/null 2>&1; do
 done
 
 body=$(curl -fsS --max-time 5 -X POST "$base_url/employees/42/views")
-printf '%s\n' "$body" | grep -Eq '"views"[[:space:]]*:[[:space:]]*1[[:space:]]*[,}]'
-printf 'Smoke test passed with %s\n' "$body"
+printf '%s\n' "$body" | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x == {"employeeId":42,"views":1}, x'
+body2=$(curl -fsS --max-time 5 -X POST "$base_url/employees/42/views")
+printf '%s\n' "$body2" | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x == {"employeeId":42,"views":2}, x'
+printf 'Smoke test passed: %s; %s\n' "$body" "$body2"
 ~~~
 
 ~~~bash
 APP_IMAGE=employee-delivery-lab:local sh ci/smoke.sh
 ~~~
 
-Expect `Smoke test passed with {"employeeId":42,"views":1}`. The temporary Redis volume starts empty. The script deletes that volume in cleanup, leaving the manual stack's volume separate.
+Expect two validated responses, with views 1 and 2. The temporary Redis volume starts empty. The script deletes that volume in cleanup, leaving the manual stack's volume separate.
 
 ## 5. Put the same steps in Jenkins
 
-Use a **Pipeline script from SCM** job that checks out this lab repository. The controller needs Pipeline, Git, and JUnit support. Set up a trusted agent with the label `docker` and Java 21 or later, Maven, Git, Docker with Buildx and Compose, and curl on its path. The agent runs the shell commands and has access to its Docker engine. [Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)
+Use a **Pipeline script from SCM** job that checks out this lab repository. The controller needs Pipeline, Git, and JUnit support. Set up a trusted agent with the label `docker-java17` and Java 17 build JDK, Maven, Git, Docker with Buildx and Compose, Python 3 and curl on its path. The agent runs the shell commands and has access to its Docker engine. [Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)
 
 ### `Jenkinsfile`
 
 ~~~groovy
 pipeline {
-    agent { label 'docker' }
+    // Trusted disposable agent only. Never grant Docker access to untrusted PR code.
+    agent { label 'docker-java17' }
     options {
         skipDefaultCheckout()
         disableConcurrentBuilds()
+        skipStagesAfterUnstable()
         timeout(time: 20, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+    environment {
+        LAB_DIR = 'examples/employee-delivery-lab'
     }
     stages {
         stage('Checkout') {
             steps {
+                // Dedicated workspace: remove stale test results before checkout.
+                deleteDir()
                 script {
                     def revision = checkout scm
                     env.APP_IMAGE = "employee-delivery-lab:${revision.GIT_COMMIT}-${env.BUILD_NUMBER}"
@@ -295,30 +324,52 @@ pipeline {
         }
         stage('Verify and package') {
             steps {
-                sh 'mvn -B clean verify'
-                archiveArtifacts artifacts: 'target/employee-delivery-lab.jar', fingerprint: true
+                dir(env.LAB_DIR) {
+                    sh '''
+                        set -eu
+                        java -version
+                        if [ -f mvnw ]; then
+                            ./mvnw -B clean verify
+                        else
+                            mvn -B clean verify
+                        fi
+                        test -s target/employee-delivery-lab.jar
+                        ls target/surefire-reports/TEST-*.xml >/dev/null
+                    '''
+                }
+                archiveArtifacts artifacts: 'examples/employee-delivery-lab/target/employee-delivery-lab.jar', fingerprint: true
             }
             post {
                 always {
-                    junit testResults: 'target/surefire-reports/TEST-*.xml', allowEmptyResults: true
+                    junit testResults: 'examples/employee-delivery-lab/target/surefire-reports/TEST-*.xml', allowEmptyResults: true
                 }
             }
         }
-        stage('Build image') {
+        stage('Build exact JAR image') {
             steps {
-                sh 'docker buildx build --load --target runtime --tag "$APP_IMAGE" .'
+                dir(env.LAB_DIR) {
+                    sh 'docker buildx build --load --target runtime --tag "$APP_IMAGE" .'
+                }
             }
         }
         stage('Smoke test') {
             steps {
-                sh 'sh ci/smoke.sh'
+                dir(env.LAB_DIR) {
+                    sh 'sh ci/smoke.sh'
+                }
             }
+        }
+    }
+    post {
+        always {
+            // Remove only this build's tagged image; never prune shared resources.
+            sh 'if [ -n "${APP_IMAGE:-}" ]; then docker image rm "$APP_IMAGE" || true; fi'
         }
     }
 }
 ~~~
 
-Commit the lab files and put them in a repository the Jenkins agent can read. Keep `target/` out of Git. Add the repository URL and branch to the job's SCM settings and set the script path to `Jenkinsfile`. Run **Build Now** and check the console, the archived JAR, and **Test Result**. [Declarative Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
+Use the checked-in lab files in this repository. Keep `target/` out of Git. Add the repository URL and branch to the job's SCM settings and set the script path to `examples/employee-delivery-lab/Jenkinsfile`. Run **Build Now** and check the console, the archived JAR, and **Test Result**. [Declarative Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
 
 In a lab branch, change the expected test value from 3 to 4 and run again. Maven fails the verify stage, Jenkins can still publish the test report in `post`, and the image build and smoke test do not run. Restore the assertion after the exercise.
 
@@ -326,4 +377,7 @@ In a lab branch, change the expected test value from 3 to 4 and run again. Maven
 
 For a release, push the tested image to your team's registry and record the digest returned by the registry. Deploy that digest to staging and check health and a business request. With continuous delivery, an authorized person can approve promoting the same digest to production. Keep the previous healthy digest so the deployment system can redeploy it if the new version fails. Check database compatibility before rolling back app code. [Image digests](https://docs.docker.com/dhi/core-concepts/digests/) · [Deployment strategies](deep.md#10-rollout-verification-and-rollback)
 
-The local Jenkins lab ends with a successful smoke test. Its Compose project is disposable, and it does not push images or require production credentials.
+The local Jenkins lab is designed to end with a successful smoke test. Its Compose project is disposable, and it does not push images or require production credentials.
+
+
+**Verification boundary:** the shell script passed 13 mocked control-flow tests. Docker, Redis, Maven and Jenkins were unavailable here; the runtime integration is not claimed tested. See [lab guide](../../docker-ci-cd/employee-delivery-lab.md).

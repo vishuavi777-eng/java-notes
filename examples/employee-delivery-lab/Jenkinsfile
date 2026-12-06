@@ -1,0 +1,69 @@
+pipeline {
+    // Trusted disposable agent only. Never grant Docker access to untrusted PR code.
+    agent { label 'docker-java17' }
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        skipStagesAfterUnstable()
+        timeout(time: 20, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+    environment {
+        LAB_DIR = 'examples/employee-delivery-lab'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                // Dedicated workspace: remove stale test results before checkout.
+                deleteDir()
+                script {
+                    def revision = checkout scm
+                    env.APP_IMAGE = "employee-delivery-lab:${revision.GIT_COMMIT}-${env.BUILD_NUMBER}"
+                }
+            }
+        }
+        stage('Verify and package') {
+            steps {
+                dir(env.LAB_DIR) {
+                    sh '''
+                        set -eu
+                        java -version
+                        if [ -f mvnw ]; then
+                            ./mvnw -B clean verify
+                        else
+                            mvn -B clean verify
+                        fi
+                        test -s target/employee-delivery-lab.jar
+                        ls target/surefire-reports/TEST-*.xml >/dev/null
+                    '''
+                }
+                archiveArtifacts artifacts: 'examples/employee-delivery-lab/target/employee-delivery-lab.jar', fingerprint: true
+            }
+            post {
+                always {
+                    junit testResults: 'examples/employee-delivery-lab/target/surefire-reports/TEST-*.xml', allowEmptyResults: true
+                }
+            }
+        }
+        stage('Build exact JAR image') {
+            steps {
+                dir(env.LAB_DIR) {
+                    sh 'docker buildx build --load --target runtime --tag "$APP_IMAGE" .'
+                }
+            }
+        }
+        stage('Smoke test') {
+            steps {
+                dir(env.LAB_DIR) {
+                    sh 'sh ci/smoke.sh'
+                }
+            }
+        }
+    }
+    post {
+        always {
+            // Remove only this build's tagged image; never prune shared resources.
+            sh 'if [ -n "${APP_IMAGE:-}" ]; then docker image rm "$APP_IMAGE" || true; fi'
+        }
+    }
+}

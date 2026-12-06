@@ -31,6 +31,7 @@ Your progress is saved in this browser using local storage. It is useful for dai
 - [Redis and Caching Progress](redis-caching-progress.md)
 - [Messaging Progress](messaging-progress.md)
 - [GenAI Progress](genai-progress.md)
+- [Docker and CI/CD Progress](docker-ci-cd-progress.md)
 - [SQL / MySQL Progress](sql-mysql-progress.md)
 - [DSA Progress](dsa-progress.md)
 - [Java Coding Problems Progress](java-coding-problems-progress.md)

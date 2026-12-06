@@ -62,6 +62,8 @@
 
 ## Docker and CI/CD
 
+- [Complete Docker, Jenkins and CI/CD learning path](../docker-ci-cd/index.md) includes internals, troubleshooting, multi-service pipelines, security and deployment.
+
 - [Deep Preparation Notes](docker-ci-cd/deep.md) explain images, networking, storage, Maven, Jenkins, quality gates, and releases. The [hands-on tutorial](docker-ci-cd/tutorial.md) builds Spring Boot with Redis and runs a Compose smoke test.
 - [Compact Interview Notes](docker-ci-cd/compact.md) explain the theory in simple technical English and include nine practice questions.
 - [Visual Revision](docker-ci-cd/diagrams.md) follows one commit through verification, image creation, and release in one diagram.

@@ -1,0 +1,10 @@
+.git
+.env
+target/*
+!target/employee-delivery-lab.jar
+.env.*
+**/*.pem
+**/*.key
+ci/
+Jenkinsfile
+README.md
