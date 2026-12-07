@@ -99,3 +99,27 @@ References verified: primary Liskov/Wing paper (https://www.cs.cmu.edu/~wing/pub
 Validation: all eight Java blocks compiled separately with JRE 21 compiler module using Java 17 source/target options. Seven executable programs checked: six exited successfully with expected output, including RectangleBefore's intentionally incorrect area; BirdBefore failed with the documented exception. An additional compile-negative test confirmed that Penguin cannot be passed to startFlight(Flyable). TaskReader shared contract checks, cache miss and cache outage fallback, and read-failure preservation passed. Cache/database and notification examples are explicitly simulated, not live Spring integrations. Strict JDK 17 and MkDocs build remain unverified. Repository source audit passed (441 Markdown pages, 1,815 internal relative links, 68 SVGs and all 325 non-index curriculum/answer pages tracked).
 
 Status: Parts 1.1–1.4 refactored; Parts 1.5–1.7 pending. No merge or deployment.
+
+## Part 1.5 — Interface Segregation Principle (ISP)
+
+Original source: main, docs/solid-principles/05-interface-segregation-principle.md, blob 55c207d60220494fe9dd654314b59db49158b6c2.
+Previous refactor: docs/deep-refactoring at e6beaca1ac3e981946fedd8125bc38fe448485df, same path, blob 8bbe089eb92b1cdc07d381ae10a6c0f2013b8e0b.
+
+| Original / previous concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Definition and role-based interfaces | Brief | Define client, capability, unnecessary dependencies and impact of changes |
+| Worker/Human/Robot, work/eat | Missing | Restore runnable before/after examples, dummy behavior and client separation; verify compile-time prevention |
+| Printer, scan, fax | Missing | Restore broad interface and focused capabilities with basic/multifunction device and distinct clients |
+| Task automation capabilities | Missing | Restore executable, schedulable, notifiable and reportable interfaces; qualify where independent services are more appropriate |
+| TaskReader, TaskWriter and ReportService | Stub | Complete shared in-memory implementation, narrow client types, found/missing output and focused fake-reader tests |
+| One class implementing multiple interfaces | Brief | Explain combined-interface inheritance, assignability and shared state |
+| Notification sender/status/admin roles | Brief | Retain client capability mapping |
+| Runtime authorization and invariants | Brief | Expand compile-time boundaries vs authorization; preserve atomic assignment requirements |
+| Spring framework application | Missing | Explain one shared bean injected through narrow interfaces and selective Spring Data repository methods |
+| Granularity, benefits and interview answer | Condensed | Expand change scenario, safe refactoring steps, trade-offs, default method and optional-operation caveats, spoken answers |
+
+References verified: Robert C. Martin, The Interface Segregation Principle (https://d3s.mff.cuni.cz/f/teaching/nprg043/extras/martin96-interface_segregation_principle.pdf), Spring Data defining repository interfaces (https://docs.spring.io/spring-data/commons/reference/repositories/definition.html). Existing lesson path, major headings, and when-to-split anchor retained. No navigation or dashboard changes.
+
+Validation: five complete Java programs (WorkerBefore, WorkerAfter, PrinterDemo, TaskCapabilitiesDemo and TaskRepositoryDemo) and four plain-Java fragments compiled with JRE 21 compiler module using Java 17 source/target options. All five programs produced expected output, including WorkerBefore's intentionally empty behavior and the focused report test. Three compile-negative tests confirmed that Robot cannot be passed to Eatable, BasicPrinter cannot be passed to Scannable, and TaskReader does not expose save(). The Spring configuration and repository fragments were not compiled or executed because they require framework dependencies and project setup. Strict JDK 17 and MkDocs verification remain pending. Repository source audit passed (441 Markdown pages, 1,822 internal relative links, 68 SVGs, all 325 non-index curriculum/answer pages tracked).
+
+Status: Parts 1.1–1.5 refactored; Parts 1.6–1.7 pending. No merge or deployment.
