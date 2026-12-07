@@ -75,3 +75,27 @@ References verified against Spring Framework 7.0 collection injection (https://d
 Validation: six documented Java programs (PaymentBefore, PaymentAfter, PaymentRegistryDemo, LoggerDemo, SchedulerDemo and AllocationDemo) and an additional check of the PayPal insertion in the original conditional compiled and ran with expected output using the JRE 21 compiler module with Java 17 source/target options. The logger-before sketch also compiled. Invalid and duplicate registration paths produced expected messages; allocation assertions passed. Spring configuration is a dependency-requiring fragment and was not executed. Strict JDK 17 and MkDocs build remain unverified. Repository source audit passed: 441 Markdown pages, 1,809 relative links, 68 SVGs and all 325 non-index curriculum/answer pages tracked.
 
 Status: Parts 1.1–1.3 refactored; Parts 1.4–1.7 pending. No merge or deployment.
+
+## Part 1.4 — Liskov Substitution Principle (LSP)
+
+Original source: main, docs/solid-principles/04-liskov-substitution-principle.md, blob d9a1d59ff46cfe8f73e8c8f56e8b9a3839314392.
+Previous refactor: docs/deep-refactoring at 663b702b656d7dc6ba3a5e4ce1673f60e7eaa1aa, same path, blob 2a31a4c87f196de13244faf244e0fa36fafa1c5a.
+
+| Original / previous concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Definition and substitution | Brief | Explain behavioral vs compiler compatibility using runnable Animal/Dog/Cat example |
+| Bird and Penguin | Missing | Restore example, intentional unsupported failure, inherited misleading behavior, corrected Bird/Flyable/Swimmable hierarchy and compile-time rejection |
+| Rectangle and Square | Condensed | Restore exact 5 x 10 versus 10 x 10 counterexample, state table and immutable Shape redesign; qualify mathematical relationship |
+| Behavior, return values, exceptions, logic | Partial | Explain preconditions, postconditions, invariants, history constraints and permitted failures with practical rules |
+| Payment processor and free orders | Missing | Restore positive-charge contract example; distinguish legitimate zero-cost checkout |
+| Task automation inheritance | Missing | Restore task capability and reuse example; connect to OCP scheduler |
+| DatabaseReader/CachedReader | Stub | Complete runnable fixed-data simulation with found/missing/invalid-ID tests, cache miss, outage fallback and preserved read failure |
+| Optional collection operations | Partial | Restore clear distinction with runnable mutable/unmodifiable list example and Java API reference |
+| Framework and Java overriding rules | Partial | Explain Spring Data findById contract, compiler rules and their limits |
+| Benefits, interview and traps | Condensed | Expanded detection/refactoring steps, trade-offs, contract testing and spoken answers |
+
+References verified: primary Liskov/Wing paper (https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf), Java 17 Language Specification section 8.4.8.3 (https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8.3), Java 17 Collection API (https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html), Spring Data Commons CrudRepository API (https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/repository/CrudRepository.html). Previous section anchor counterexample-and-redesign retained. No navigation or dashboard changes.
+
+Validation: all eight Java blocks compiled separately with JRE 21 compiler module using Java 17 source/target options. Seven executable programs checked: six exited successfully with expected output, including RectangleBefore's intentionally incorrect area; BirdBefore failed with the documented exception. An additional compile-negative test confirmed that Penguin cannot be passed to startFlight(Flyable). TaskReader shared contract checks, cache miss and cache outage fallback, and read-failure preservation passed. Cache/database and notification examples are explicitly simulated, not live Spring integrations. Strict JDK 17 and MkDocs build remain unverified. Repository source audit passed (441 Markdown pages, 1,815 internal relative links, 68 SVGs and all 325 non-index curriculum/answer pages tracked).
+
+Status: Parts 1.1–1.4 refactored; Parts 1.5–1.7 pending. No merge or deployment.
