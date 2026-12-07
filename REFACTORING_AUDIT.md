@@ -454,3 +454,7 @@ See [FINAL_QUALITY_AUDIT.md](FINAL_QUALITY_AUDIT.md) for the consolidated source
 ## Phase 1 — SOLID deep refactoring
 
 The seven-part teaching sequence is written, with original concept mapping and validation details in [SOLID_DEEP_REFACTORING_AUDIT.md](SOLID_DEEP_REFACTORING_AUDIT.md). The new practical Spring Boot lesson is docs/solid-principles/07-solid-in-spring-boot.md and its lab is examples/spring-task-solid. Content is complete for review; full Spring/MkDocs runtime validation remains pending.
+
+## Phase 2 — Design Patterns deep refactoring
+
+Part 2.1 (introduction, purpose, categories and applications) is written. See [DESIGN_PATTERNS_DEEP_REFACTORING_AUDIT.md](DESIGN_PATTERNS_DEEP_REFACTORING_AUDIT.md) for original coverage, Java example tests and validation limits. Individual patterns remain pending deep refactoring.
