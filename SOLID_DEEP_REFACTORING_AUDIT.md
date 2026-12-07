@@ -123,3 +123,28 @@ References verified: Robert C. Martin, The Interface Segregation Principle (http
 Validation: five complete Java programs (WorkerBefore, WorkerAfter, PrinterDemo, TaskCapabilitiesDemo and TaskRepositoryDemo) and four plain-Java fragments compiled with JRE 21 compiler module using Java 17 source/target options. All five programs produced expected output, including WorkerBefore's intentionally empty behavior and the focused report test. Three compile-negative tests confirmed that Robot cannot be passed to Eatable, BasicPrinter cannot be passed to Scannable, and TaskReader does not expose save(). The Spring configuration and repository fragments were not compiled or executed because they require framework dependencies and project setup. Strict JDK 17 and MkDocs verification remain pending. Repository source audit passed (441 Markdown pages, 1,822 internal relative links, 68 SVGs, all 325 non-index curriculum/answer pages tracked).
 
 Status: Parts 1.1–1.5 refactored; Parts 1.6–1.7 pending. No merge or deployment.
+
+## Part 1.6 — Dependency Inversion Principle (DIP)
+
+Original source: main, docs/solid-principles/06-dependency-inversion-principle.md, blob a4eb936011d3abfaf30d0bcd928f2294df484632.
+Previous refactor: docs/deep-refactoring at f01b7f99089df46b591356ec9c047d6c58d29406, same path, blob ca104e938d376353240e90c882512d6c35d4610f.
+
+| Original / previous concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Two-part DIP definition | Brief | Explain high-level policy, infrastructure details, source dependencies vs runtime collaboration |
+| MySQL OrderService, PostgreSQL replacement | Missing | Restore complete before/after programs, construction in composition root and step-by-step execution |
+| Database replacement and testability | Condensed | Add meaningful business-owned OrderRepository, in-memory fake, valid/invalid order checks and migration caveats |
+| PaymentGateway example | Missing | Restore order/payment provider boundary and business request/result contract |
+| Charger analogy | Missing | Restore with compatibility caveat |
+| SMS, email, WhatsApp notification adapters | Missing | Restore runnable example and recipient, provider acceptance and delivery semantics |
+| Admin/Candidate/Volunteer dashboard services | Missing | Restore runnable demo, distinguish interface selection from authorization |
+| EmployeeDirectory port and Feign adapter | Stub | Complete local and simulated HTTP implementations, shared contract tests, outage semantics and atomicity caveat |
+| Dependency direction diagram | Present | Retain and explain diagram and application-owned port, provide Task Service package layout |
+| DIP vs DI, IoC and OCP | Partial | Explain differences, show DI without DIP, manual composition and Spring configuration |
+| Benefits, limitations and interview answers | Condensed | Expand safe refactoring steps, trade-offs, traps and spoken answers |
+
+References verified: Robert C. Martin, Design Principles and Design Patterns (https://wnmurphy.com/assets/pdf/Robert_C._Martin_-_2000_-_Principles_and_Patterns.pdf); Spring Framework 7.0 dependency injection (https://docs.spring.io/spring-framework/reference/7.0/core/beans/dependencies/factory-collaborators.html) and qualifier selection (https://docs.spring.io/spring/reference/7.0/core/beans/annotation-config/autowired-qualifiers.html). Existing lesson path, major headings, dependency-direction anchor and diagram retained. No navigation or dashboard changes.
+
+Validation: six complete Java programs (OrderBefore, OrderAfter, OrderRepositoryDemo, NotificationDemo, DashboardDemo, EmployeeDirectoryDemo) and the concrete-injection fragment compiled with JRE 21 compiler module using Java 17 source/target options. All six produced expected output. Valid/invalid order tests, local/HTTP eligibility contract checks and outage preservation passed. Database, notification and HTTP adapters are explicitly simulations; Spring configuration fragment was not compiled or executed with framework dependencies. Strict JDK 17 and MkDocs verification remain pending. Repository source audit passed (441 Markdown pages, 1,827 internal relative links, 68 SVGs, all 325 non-index curriculum/answer pages tracked).
+
+Status: Parts 1.1–1.6 refactored; Part 1.7 pending. No merge or deployment.
