@@ -23,3 +23,24 @@ Validation: three Java code examples compiled with JRE 21 compiler module, Java 
 Existing introduction URL and all previous level-1/level-2 headings preserved. Navigation, dashboard, trackers and other lessons unchanged; introduction remains the existing overview. No merge or deployment.
 
 Status: Part 2.1 written and checked for review; next Part 2.2 — Singleton Pattern. The remaining priority and additional patterns are pending deep refactoring.
+
+## Part 2.2 — Singleton Design Pattern
+
+Canonical page: docs/design-patterns/01-singleton-pattern.md. Original main blob fbdb7423684a8286c59f43cfa2e73c65a0401753; previous deep-refactoring blob 4f9c390f0f86e86a458dab3a9509e1367474953d at 0491b41bd27ffd1bb479abbbe8a8fc1e9efc682a.
+
+| Concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Definition, motivation, analogy and reference identity | Brief | Scope, shared manager use cases, printer spooler, complete sequential example and object/reference explanation |
+| Basic lazy Singleton and race | Partial | Explicit interleaving showing two returned objects and unsafe publication |
+| Eager, synchronized, DCL, holder and enum | Condensed | Restore all six alternative implementations with initialization, mechanism and comparison |
+| Double-checked locking and JMM | Partial | Explain both checks, monitor and volatile happens-before; distinguish atomic creation from publication |
+| Serialization, reflection, cloning | Partial | Restore local demonstrations and readResolve; contrast enum guarantees, module access and limitations |
+| Environment and notification examples | Missing | Restore immutable configuration and print-only manager examples, production caveats |
+| Java APIs, Spring scopes and project connection | Partial | Runtime, Desktop qualification, actual Task Store bean and illustrative configuration, per-bean/per-container distinction |
+| Mutable state, distributed uniqueness, trade-offs | Partial | Atomic counter example, process scope, pool versus single connection and practical interview answers |
+
+Official Java 17 JLS, reflection, Enum, serialization and Java API references plus Spring Framework 7.0 scope documentation reviewed. Existing URL, level-1/level-2 headings and initialization-choices anchor preserved. No navigation or tracker changes.
+
+Validation: executable examples and strict site build intentionally not run at user's request to avoid unnecessary testing/token expenditure. Code and expected outputs are explanatory, not claimed executed; lightweight source/link audit only. No merge or deployment.
+
+Status: Part 2.2 written for review; next Part 2.3 — Factory Method and Simple Factory.
