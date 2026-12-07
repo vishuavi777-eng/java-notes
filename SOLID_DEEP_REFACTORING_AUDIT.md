@@ -51,3 +51,27 @@ Source: Robert C. Martin, [The Single Responsibility Principle](https://blog.cle
 Validation: all seven Java code blocks compiled separately with the JRE 21 compiler module using Java 17 source/target options. Three executable programs (ReportBefore, ReportAfter and InvoiceDemo) ran and matched documented output; the focused invoice calculation assertion passed. Stub storage/delivery and authentication examples are clearly labeled simulations. Strict JDK 17 compilation and strict MkDocs build remain unverified in this environment. Repository source audit passed: 441 Markdown pages, 1,801 internal relative links, 68 SVGs and all 325 non-index curriculum/answer pages tracked.
 
 Status: Parts 1.1 and 1.2 refactored; Parts 1.3–1.7 pending. No dashboard/navigation changes, merge or deployment.
+
+## Part 1.3 — Open/Closed Principle (OCP)
+
+Original source: main, docs/solid-principles/03-open-closed-principle.md, blob 51fcd36269c8898044114606ad75c80d44a7bc88.
+Previous refactor: docs/deep-refactoring at 0319d8502da4790dc58b430901e1b4f6575a8e20, same path, blob 5e14da94f153199df73304f2e84c086d504ac81b.
+
+| Original / previous concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Definition and meaning | Brief | Explain extension points, stable core, known directions of change and limits |
+| Payment if-else, Card/UPI/NetBanking, PayPal extension | Missing | Restore complete before/after programs, step-by-step interface, polymorphism and extension |
+| Logging and new destinations | Missing | Restore before/after examples with File/Database/Cloud implementations and runnable demo |
+| Email, SMS, CALL and REPORT scheduler | Missing | Restore all four task types and runnable scheduler; distinguish execution from scheduling and explain failure behavior |
+| Employee allocation policy | Present briefly | Complete least-loaded/highest-skill Java example with deterministic tie handling, contract and concurrent reservation caveat |
+| Runtime implementation selection | Partial | Working registry with unsupported/duplicate identifier checks, immutable registrations, composition root and selection trade-offs |
+| Strategy, Decorator, Observer, Factory | Partial | Restore all four pattern connections while distinguishing principle from pattern and simple factory from Factory Method |
+| Framework examples | Missing | Restore Spring Security providers, message converters and application payment interfaces; explain Spring collection injection with configuration example |
+| Benefits, traps, interviews, exercises | Brief | Restore advantages, limitations, solved exercise, safe refactoring steps and concise spoken answers |
+| LSP and contract tests | Present briefly | Retain and expand; extensibility alone does not establish correctness |
+
+References verified against Spring Framework 7.0 collection injection (https://docs.spring.io/spring-framework/reference/7.0/core/beans/annotation-config/autowired.html), Spring Security 7.0 servlet authentication architecture (https://docs.spring.io/spring-security/reference/7.0/servlet/authentication/architecture.html) and Spring Framework 7.0 message conversion (https://docs.spring.io/spring/reference/7.0/web/webmvc/message-converters.html). The prior lesson URL, major headings and practical-extension anchor remain unchanged. No navigation or dashboard changes.
+
+Validation: six documented Java programs (PaymentBefore, PaymentAfter, PaymentRegistryDemo, LoggerDemo, SchedulerDemo and AllocationDemo) and an additional check of the PayPal insertion in the original conditional compiled and ran with expected output using the JRE 21 compiler module with Java 17 source/target options. The logger-before sketch also compiled. Invalid and duplicate registration paths produced expected messages; allocation assertions passed. Spring configuration is a dependency-requiring fragment and was not executed. Strict JDK 17 and MkDocs build remain unverified. Repository source audit passed: 441 Markdown pages, 1,809 relative links, 68 SVGs and all 325 non-index curriculum/answer pages tracked.
+
+Status: Parts 1.1–1.3 refactored; Parts 1.4–1.7 pending. No merge or deployment.
