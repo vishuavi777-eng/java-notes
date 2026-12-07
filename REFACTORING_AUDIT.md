@@ -450,3 +450,7 @@ See [DOCKER_JENKINS_CI_CD_AUDIT.md](DOCKER_JENKINS_CI_CD_AUDIT.md) for source co
 ## Final quality audit and navigation reorganization
 
 See [FINAL_QUALITY_AUDIT.md](FINAL_QUALITY_AUDIT.md) for the consolidated source audit, six learning paths, dashboard consolidation, unique-topic tracking, expanded interview practice, offline regression checks and outstanding release gates. All historic document paths and confidence keys retained; no production release performed.
+
+## Phase 1 — SOLID deep refactoring
+
+The seven-part teaching sequence is written, with original concept mapping and validation details in [SOLID_DEEP_REFACTORING_AUDIT.md](SOLID_DEEP_REFACTORING_AUDIT.md). The new practical Spring Boot lesson is docs/solid-principles/07-solid-in-spring-boot.md and its lab is examples/spring-task-solid. Content is complete for review; full Spring/MkDocs runtime validation remains pending.

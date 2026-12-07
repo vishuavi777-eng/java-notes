@@ -809,3 +809,5 @@ OrderAfter is assembled from four code blocks as explained earlier. The concrete
 - Test both business behavior and infrastructure integration.
 
 **References:** [Robert C. Martin — Design Principles and Design Patterns](https://wnmurphy.com/assets/pdf/Robert_C._Martin_-_2000_-_Principles_and_Patterns.pdf) · [Spring Framework — Dependency Injection](https://docs.spring.io/spring-framework/reference/7.0/core/beans/dependencies/factory-collaborators.html) · [Spring Framework — Qualifiers](https://docs.spring.io/spring/reference/7.0/core/beans/annotation-config/autowired-qualifiers.html).
+
+Continue to [SOLID in a Real Spring Boot Application](07-solid-in-spring-boot.md) to apply all five principles together.

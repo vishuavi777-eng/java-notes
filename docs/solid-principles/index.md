@@ -444,6 +444,7 @@ SRP can guide the separation of controller, service and repository responsibilit
 3. [Liskov Substitution Principle](04-liskov-substitution-principle.md) — contracts, subtype behavior and broken assumptions.
 4. [Interface Segregation Principle](05-interface-segregation-principle.md) — focused interfaces and client needs.
 5. [Dependency Inversion Principle](06-dependency-inversion-principle.md) — direction of dependencies, dependency injection and testability.
+6. [SOLID in a Real Spring Boot Application](07-solid-in-spring-boot.md) — apply all five principles to a complete Task Assignment API with code and tests.
 
 In each lesson, study the definition, problem without the principle, improved Java implementation, explanation of the execution flow, real-world project connection, common mistakes and practical trade-offs.
 

@@ -148,3 +148,26 @@ References verified: Robert C. Martin, Design Principles and Design Patterns (ht
 Validation: six complete Java programs (OrderBefore, OrderAfter, OrderRepositoryDemo, NotificationDemo, DashboardDemo, EmployeeDirectoryDemo) and the concrete-injection fragment compiled with JRE 21 compiler module using Java 17 source/target options. All six produced expected output. Valid/invalid order tests, local/HTTP eligibility contract checks and outage preservation passed. Database, notification and HTTP adapters are explicitly simulations; Spring configuration fragment was not compiled or executed with framework dependencies. Strict JDK 17 and MkDocs verification remain pending. Repository source audit passed (441 Markdown pages, 1,827 internal relative links, 68 SVGs, all 325 non-index curriculum/answer pages tracked).
 
 Status: Parts 1.1–1.6 refactored; Part 1.7 pending. No merge or deployment.
+
+## Part 1.7 — SOLID Principles in a Real Spring Boot Application
+
+New canonical lesson: docs/solid-principles/07-solid-in-spring-boot.md, based on the five deep-refactored lessons and existing Employee Task LLD and Spring Employee API labs. No existing standalone page is replaced.
+
+| Learning requirement | Treatment |
+| --- | --- |
+| Real change pressures and before design | One Task Assignment API, before-design sketch, change table, eligibility and capacity rules |
+| SRP | Separate immutable domain models, ranker, service, atomic store, HTTP controller and advice |
+| OCP | ID-based strategy registry with duplicate detection; third policy extension and configuration example |
+| LSP | Non-empty candidate contract, selection validity, no side effects, tie handling, invalid implementation rejection |
+| ISP | TaskReader and AssignmentStore; same storage bean, read-only reporting client |
+| DIP and DI | Business-owned interfaces, explicit composition root, typed list injection and same bean identity |
+| REST behavior | Two real endpoints, seeded data, request/response steps, error table, curl commands |
+| Correctness | Atomic capacity and task update, concurrency check, in-memory limitations, no misleading distributed transaction claim |
+| Testing | 27 executable Java checks; separate JUnit random-port HTTP scenario; database contract-testing guidance |
+| Production and interview | MySQL conditional writes, cross-service reservation, outbox, authorization, idempotency and trade-offs, spoken answers |
+
+Added a Maven lab at examples/spring-task-solid (Java 17, Spring Boot 4.1.0, same baseline as existing Employee API lab) and a source dependency SVG. New page linked from SOLID overview, DIP, quick revision, MkDocs navigation and study tracker. Existing paths and dashboard scripts preserved. Official Spring Boot 4.1 system requirements, build systems, testing and embedded server docs and Spring Framework 7.0 DI and typed collection injection referenced in lesson.
+
+Validation: Java-only application and storage source compiled and 27 checks passed using JRE 21 compiler module with Java 17 source/target options; includes two competing tasks for one slot. Strict JDK 17 verification unavailable (no javac/ct.sym), Maven and dependencies are unavailable so Spring Boot compilation and HTTP integration test are not executed here. Strict MkDocs build unavailable. Repository source audit passed: 442 Markdown files, 443 nav entries (1 conditional), 1,844 relative links, 69 SVGs, all 326 non-index curriculum/answer pages tracked.
+
+Status: Phase 1 (Parts 1.1–1.7) content refactoring finished. Remaining release checks: strict JDK 17/Maven tests, strict MkDocs build and rendered-site validation, user learning-quality review. No merge or deployment.

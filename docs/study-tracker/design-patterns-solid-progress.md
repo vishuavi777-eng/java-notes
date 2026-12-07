@@ -9,6 +9,7 @@
 - [ ] [Liskov Substitution Principle](../solid-principles/04-liskov-substitution-principle.md)
 - [ ] [Interface Segregation Principle](../solid-principles/05-interface-segregation-principle.md)
 - [ ] [Dependency Inversion Principle](../solid-principles/06-dependency-inversion-principle.md)
+- [ ] [SOLID in a Real Spring Boot Application](../solid-principles/07-solid-in-spring-boot.md)
 
 ## Design patterns
 

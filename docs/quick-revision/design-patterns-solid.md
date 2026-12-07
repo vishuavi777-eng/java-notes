@@ -10,6 +10,8 @@
 | ISP | Clients depend only on capabilities they use. |
 | DIP | High-level policy and detail depend on business-owned interfaces; DI wires them. |
 
+For the complete practical walkthrough, see [SOLID in a Real Spring Boot Application](../solid-principles/07-solid-in-spring-boot.md).
+
 ## Common Patterns
 
 | Pattern | Intent |
