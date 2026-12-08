@@ -44,3 +44,20 @@ Official Java 17 JLS, reflection, Enum, serialization and Java API references pl
 Validation: executable examples and strict site build intentionally not run at user's request to avoid unnecessary testing/token expenditure. Code and expected outputs are explanatory, not claimed executed; lightweight source/link audit only. No merge or deployment.
 
 Status: Part 2.2 written for review; next Part 2.3 — Factory Method and Simple Factory.
+
+## Part 2.3 — Factory Method and Simple Factory
+
+Canonical page: docs/design-patterns/02-factory-method-pattern.md. Original main blob df2bb7d98fc97f56da26bc1ebdcfce658cf8345c; previous deep-refactoring blob eceebbc240fa3877c08abfaa52798846e5af0d47.
+
+| Concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Creation coupling and payment | Condensed/missing | Restore before design, complete payment example, invalid input and Wallet extension |
+| Simple Factory vs GoF | Partial | Complete subclass hook example, roles, dispatch, trade-offs and extension |
+| Notification and role dashboards | Missing | Restore original channels and role services; distinguish authorization |
+| Registry and Spring | Brief | Supplier registry, managed bean selection, duplicate IDs, Task Service connection |
+| Java and framework APIs | Partial | Restore Calendar, JDBC, SLF4J and BeanFactory distinctions |
+| Advantages, traps, interview | Brief | Practical comparison, lifecycle, decisions and concise revision |
+
+Official Java 17, SLF4J and Spring collection injection documentation reviewed. Existing URL and major headings retained. No executable tests or strict site build run, as requested; source/link audit only. No merge or deployment.
+
+Status: Part 2.3 written for review; next Part 2.4 — Builder Pattern.
