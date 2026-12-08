@@ -61,3 +61,21 @@ Canonical page: docs/design-patterns/02-factory-method-pattern.md. Original main
 Official Java 17, SLF4J and Spring collection injection documentation reviewed. Existing URL and major headings retained. No executable tests or strict site build run, as requested; source/link audit only. No merge or deployment.
 
 Status: Part 2.3 written for review; next Part 2.4 — Builder Pattern.
+
+## Part 2.4 — Builder Pattern
+
+Canonical page: docs/design-patterns/03-builder-pattern.md. Original main blob 98a883bcf09abbc57baa1dc888500929da67c673; previous deep-refactoring blob e20dcc7db7dfe02951a1c716fd6326c06a2fb64d.
+
+| Concept | Previous depth | New treatment |
+| --- | --- | --- |
+| Telescoping constructors and optional parameters | Partial | Restore User example, named parameters and alternatives |
+| Fluent builder | Brief | Complete User implementation, construction trace, validation |
+| Immutable request and collection copying | Partial | Retain TaskRequest, demonstrate builder reuse and snapshot isolation |
+| Classic GoF director | Brief | Complete text and CSV report construction example |
+| Notification, API and nutrition configuration | Missing | Restore practical examples and responsibilities, no nutrition recommendations |
+| JDK, Lombok and Spring | Brief | HTTP request, StringBuilder, defaults, validation, client configuration |
+| Trade-offs and interview | Brief | Thread safety, comparison and concise spoken answers |
+
+Official Java 17 HTTP, Lombok and Spring 7.0 REST client documentation reviewed. Existing path, major headings and fluent-construction-and-reuse anchor retained. Executable tests and strict site build skipped per user preference; source audit only. No merge or deployment.
+
+Status: Part 2.4 written for review; next Part 2.5 — Strategy Pattern.
